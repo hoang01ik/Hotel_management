@@ -1,0 +1,91 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\Expense;
+use App\Core\Database;
+use PDO;
+
+class SqlExpenseRepository implements IExpenseRepository
+{
+    private PDO $db;
+
+    public function __construct()
+    {
+        $this->db = Database::getConnection();
+    }
+
+    public function getAll(): array
+    {
+        $stmt = $this->db->query("SELECT * FROM expenses ORDER BY expense_date DESC");
+        $results = $stmt->fetchAll();
+        
+        $expenses = [];
+        foreach ($results as $row) {
+            $expenses[] = new Expense(
+                (int)$row['id'],
+                $row['expense_date'],
+                $row['category'],
+                (float)$row['amount'],
+                $row['description'] ?? '',
+                $row['status']
+            );
+        }
+        return $expenses;
+    }
+
+    public function getById(int $id): ?Expense
+    {
+        $stmt = $this->db->prepare("SELECT * FROM expenses WHERE id = ?");
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new Expense(
+            (int)$row['id'],
+            $row['expense_date'],
+            $row['category'],
+            (float)$row['amount'],
+            $row['description'] ?? '',
+            $row['status']
+        );
+    }
+
+    public function create(Expense $expense): void
+    {
+        $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status) VALUES (?, ?, ?, ?, ?)");
+        $stmt->execute([
+            $expense->date,
+            $expense->category,
+            $expense->amount,
+            $expense->description,
+            $expense->status
+        ]);
+    }
+
+    public function update(Expense $expense): void
+    {
+        $stmt = $this->db->prepare("UPDATE expenses SET expense_date = ?, category = ?, amount = ?, description = ?, status = ? WHERE id = ?");
+        $stmt->execute([
+            $expense->date,
+            $expense->category,
+            $expense->amount,
+            $expense->description,
+            $expense->status,
+            $expense->id
+        ]);
+    }
+
+    public function delete(int $id): void
+    {
+        $stmt = $this->db->prepare("DELETE FROM expenses WHERE id = ?");
+        $stmt->execute([$id]);
+    }
+
+    public function getStats(): array
+    {
+        $stmt = $this->db->query("SELECT status, SUM(amount) as total FROM expenses GROUP BY status");
+        return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+}

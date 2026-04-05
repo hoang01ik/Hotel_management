@@ -56,6 +56,18 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="index.php?controller=utility" class="nav-link <?= ($activePage == 'utilities' ? 'active' : '') ?>">
+                            <i class="fas fa-concierge-bell"></i>
+                            <span>Tiện ích</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.php?controller=expense" class="nav-link <?= ($activePage == 'expenses' ? 'active' : '') ?>">
+                            <i class="fas fa-wallet"></i>
+                            <span>Chi tiêu</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="index.php?controller=report" class="nav-link <?= ($activePage == 'reports' ? 'active' : '') ?>">
                             <i class="fas fa-file-invoice-dollar"></i>
                             <span>Báo cáo</span>

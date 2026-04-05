@@ -4,15 +4,17 @@ namespace App\Controllers;
 
 use App\Repositories\IRoomRepository;
 use App\Repositories\SqlRoomRepository;
+use App\Repositories\SqlUtilityRepository;
 
 class RoomController extends Controller
 {
     private IRoomRepository $roomRepo;
+    private SqlUtilityRepository $utilityRepo;
 
     public function __construct(?IRoomRepository $roomRepo = null)
     {
-        // Now using SqlRoomRepository as default
         $this->roomRepo = $roomRepo ?? new SqlRoomRepository();
+        $this->utilityRepo = new SqlUtilityRepository();
     }
 
     public function index(): void
@@ -31,10 +33,13 @@ class RoomController extends Controller
 
     public function create(): void
     {
+        $utilities = $this->utilityRepo->getAll();
+
         $data = [
             'title' => 'Thêm phòng mới - LuxHome',
             'activePage' => 'rooms',
-            'pageHeader' => 'Thêm phòng mới vào hệ thống'
+            'pageHeader' => 'Thêm phòng mới vào hệ thống',
+            'utilities' => $utilities
         ];
 
         $this->render('rooms.create', $data);
@@ -49,7 +54,7 @@ class RoomController extends Controller
                 $_POST['type'],
                 'Vacant',
                 $_POST['price'],
-                array_map('trim', explode(',', $_POST['utilities']))
+                $_POST['utilities'] ?? []
             );
             $this->roomRepo->create($room);
         }
@@ -74,12 +79,14 @@ class RoomController extends Controller
     {
         $id = (int)($_GET['id'] ?? 0);
         $room = $this->roomRepo->getById($id);
+        $utilities = $this->utilityRepo->getAll();
 
         $data = [
             'title' => 'Chỉnh sửa phòng ' . $room?->name . ' - LuxHome',
             'activePage' => 'rooms',
             'pageHeader' => 'Chỉnh sửa thông tin phòng',
-            'room' => $room
+            'room' => $room,
+            'utilities' => $utilities
         ];
 
         $this->render('rooms.edit', $data);
@@ -99,7 +106,7 @@ class RoomController extends Controller
             $room->name = $_POST['name'];
             $room->type = $_POST['type'];
             $room->price = $_POST['price'];
-            $room->utilities = array_map('trim', explode(',', $_POST['utilities']));
+            $room->utilities = $_POST['utilities'] ?? [];
 
             $this->roomRepo->update($room);
         }

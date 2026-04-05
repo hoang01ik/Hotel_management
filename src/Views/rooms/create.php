@@ -22,8 +22,16 @@
             </div>
 
             <div>
-                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Tiện ích (phân cách dấu phẩy)</label>
-                <input type="text" name="utilities" placeholder="Wifi, TV, Điều hòa..." class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 1rem; color: #94a3b8;">Tiện ích phòng</label>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+                    <?php foreach ($utilities as $u): ?>
+                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #cbd5e1; font-size: 0.9rem;">
+                        <input type="checkbox" name="utilities[]" value="<?= $u->name ?>" style="width: 16px; height: 16px; accent-color: var(--primary);">
+                        <i class="fas <?= $u->icon ?>" style="font-size: 0.8rem; color: var(--primary);"></i>
+                        <?= $u->name ?>
+                    </label>
+                    <?php endforeach; ?>
+                </div>
             </div>
         </div>
 
