@@ -86,7 +86,7 @@
                 </div>
                 
                 <div class="glass" style="padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; border-radius: 0.5rem;">
-                    <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
+                    <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-primary);">
                         AD
                     </div>
                     <div style="display: flex; flex-direction: column;">

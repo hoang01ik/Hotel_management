@@ -10,6 +10,7 @@ class Expense
         public string $category,
         public float $amount,
         public string $description,
-        public string $status // Paid, Pending
+        public string $status, // Paid, Pending
+        public string $type = 'Expense' // Income, Expense
     ) {}
 }

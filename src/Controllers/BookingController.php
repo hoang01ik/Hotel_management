@@ -7,18 +7,22 @@ use App\Repositories\SqlBookingRepository;
 use App\Repositories\SqlRoomRepository;
 use App\Repositories\SqlGuestRepository;
 use App\Models\Booking;
+use App\Models\Expense;
+use App\Repositories\SqlExpenseRepository;
 
 class BookingController extends Controller
 {
     private IBookingRepository $bookingRepo;
     private SqlRoomRepository $roomRepo;
     private SqlGuestRepository $guestRepo;
+    private SqlExpenseRepository $expenseRepo;
 
     public function __construct()
     {
         $this->bookingRepo = new SqlBookingRepository();
         $this->roomRepo = new SqlRoomRepository();
         $this->guestRepo = new SqlGuestRepository();
+        $this->expenseRepo = new SqlExpenseRepository();
     }
 
     public function index(): void
@@ -83,7 +87,22 @@ class BookingController extends Controller
     {
         $id = (int)($_GET['id'] ?? 0);
         if ($id > 0) {
-            $this->bookingRepo->updateStatus($id, 'CheckedOut');
+            $booking = $this->bookingRepo->getById($id);
+            if ($booking && $booking->status !== 'CheckedOut') {
+                $this->bookingRepo->updateStatus($id, 'CheckedOut');
+                
+                // Auto record to Expense (Income)
+                $expense = new Expense(
+                    null,
+                    date('Y-m-d'),
+                    'Thanh toán phòng',
+                    $booking->total_price,
+                    "Thanh toán cho booking #$id - Khách: {$booking->guest_name}",
+                    'Paid',
+                    'Income'
+                );
+                $this->expenseRepo->create($expense);
+            }
         }
         header('Location: index.php?controller=booking');
         exit;

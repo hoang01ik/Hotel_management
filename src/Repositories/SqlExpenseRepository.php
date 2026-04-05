@@ -28,7 +28,8 @@ class SqlExpenseRepository implements IExpenseRepository
                 $row['category'],
                 (float)$row['amount'],
                 $row['description'] ?? '',
-                $row['status']
+                $row['status'],
+                $row['type'] ?? 'Expense'
             );
         }
         return $expenses;
@@ -48,31 +49,34 @@ class SqlExpenseRepository implements IExpenseRepository
             $row['category'],
             (float)$row['amount'],
             $row['description'] ?? '',
-            $row['status']
+            $row['status'],
+            $row['type'] ?? 'Expense'
         );
     }
 
     public function create(Expense $expense): void
     {
-        $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status) VALUES (?, ?, ?, ?, ?)");
-        $stmt->execute([
-            $expense->date,
-            $expense->category,
-            $expense->amount,
-            $expense->description,
-            $expense->status
-        ]);
-    }
-
-    public function update(Expense $expense): void
-    {
-        $stmt = $this->db->prepare("UPDATE expenses SET expense_date = ?, category = ?, amount = ?, description = ?, status = ? WHERE id = ?");
+        $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status, type) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $expense->date,
             $expense->category,
             $expense->amount,
             $expense->description,
             $expense->status,
+            $expense->type
+        ]);
+    }
+
+    public function update(Expense $expense): void
+    {
+        $stmt = $this->db->prepare("UPDATE expenses SET expense_date = ?, category = ?, amount = ?, description = ?, status = ?, type = ? WHERE id = ?");
+        $stmt->execute([
+            $expense->date,
+            $expense->category,
+            $expense->amount,
+            $expense->description,
+            $expense->status,
+            $expense->type,
             $expense->id
         ]);
     }
@@ -85,7 +89,7 @@ class SqlExpenseRepository implements IExpenseRepository
 
     public function getStats(): array
     {
-        $stmt = $this->db->query("SELECT status, SUM(amount) as total FROM expenses GROUP BY status");
+        $stmt = $this->db->query("SELECT type, SUM(amount) as total FROM expenses GROUP BY type");
         return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
     }
 }

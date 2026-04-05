@@ -15,7 +15,7 @@
             <div style="display: flex; flex-direction: column; gap: 1.5rem;">
                 <div>
                     <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Chọn khách hàng</label>
-                    <select name="guest_id" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                    <select name="guest_id" required class="glass" style="width: 100%; padding: 0.75rem; ">
                         <?php foreach ($guests as $guest): ?>
                             <option value="<?= $guest->id ?>"><?= $guest->name ?> (<?= $guest->phone ?>)</option>
                         <?php endforeach; ?>
@@ -24,12 +24,12 @@
 
                 <div>
                     <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Ngày nhận phòng</label>
-                    <input type="date" name="check_in" value="<?= date('Y-m-d') ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                    <input type="date" name="check_in" value="<?= date('Y-m-d') ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
                 </div>
 
                 <div>
                     <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Ngày trả phòng (dự kiến)</label>
-                    <input type="date" name="check_out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                    <input type="date" name="check_out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
                 </div>
             </div>
         </div>

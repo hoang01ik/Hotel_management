@@ -32,7 +32,7 @@
     <div class="glass" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; position: relative; border-left: 4px solid <?= $statusColor ?>;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <div style="display: flex; flex-direction: column;">
-                <span style="font-size: 1.25rem; font-weight: 700; color: #fff;">Phòng <?= $room->name ?></span>
+                <span style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Phòng <?= $room->name ?></span>
                 <span style="color: var(--text-muted); font-size: 0.75rem; font-weight: 500; text-transform: uppercase;"><?= $room->type ?></span>
             </div>
             <span class="badge <?= $statusBadgeClass ?>" style="font-size: 0.6rem; padding: 0.2rem 0.6rem;"><?= $room->status ?></span>
@@ -42,13 +42,13 @@
              <!-- Utilities -->
              <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
                 <?php foreach ($room->utilities as $utility): ?>
-                <span style="font-size: 10px; padding: 0.1rem 0.4rem; background: #334155; color: #cbd5e1; border-radius: 2px;"><?= $utility ?></span>
+                <span style="font-size: 10px; padding: 0.1rem 0.4rem; background: #f1f5f9; color: var(--text-muted); border-radius: 2px; border: 1px solid var(--border-light);"><?= $utility ?></span>
                 <?php endforeach; ?>
              </div>
         </div>
 
         <div style="display: flex; align-items: baseline; gap: 0.25rem; margin-top: 0.25rem;">
-            <span style="font-size: 1.15rem; font-weight: 700; color: #fff;"><?= $room->price ?></span>
+            <span style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);"><?= $room->price ?></span>
             <span style="font-size: 0.75rem; color: var(--text-muted);">/ Đêm</span>
         </div>
 
@@ -58,7 +58,7 @@
             <?php elseif($room->status == 'Cleaning'): ?>
             <button class="btn-premium" onclick="location.href='/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--success); border-radius: 4px;">HOÀN TẤT</button>
             <?php else: ?>
-            <button class="glass" onclick="location.href='/index.php?controller=booking&action=index'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; color: #cbd5e1; border-color: var(--border-light); border-radius: 4px; background: transparent;">CHI TIẾT</button>
+            <button class="glass" onclick="location.href='/index.php?controller=booking&action=index'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; color: var(--text-muted); border-color: var(--border-light); border-radius: 4px; background: transparent;">CHI TIẾT</button>
             <?php endif; ?>
             <button class="glass" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); cursor: pointer; color: var(--text-muted); border-radius: 4px; background: transparent;"><i class="fas fa-ellipsis-v"></i></button>
         </div>

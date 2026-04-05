@@ -2,7 +2,7 @@
     <div style="display: flex; gap: 3rem;">
         <!-- Guest Profile Card -->
         <div class="glass" style="flex: 1; padding: 2rem; background: rgba(255,255,255,0.03); max-height: 400px; text-align: center;">
-            <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: #fff;">
+            <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--primary); margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: var(--text-primary);">
                 <?= substr($guest->name, 0, 1) ?>
             </div>
             <h2 style="font-size: 1.5rem; margin-bottom: 0.5rem;"><?= $guest->name ?></h2>

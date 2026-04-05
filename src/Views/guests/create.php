@@ -2,35 +2,35 @@
     <form action="/index.php?controller=guest&action=store" method="POST">
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div>
-                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Họ và tên khách hàng</label>
-                <input type="text" name="name" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Họ và tên khách hàng</label>
+                <input type="text" name="name" required class="glass" style="width: 100%; padding: 0.75rem; ">
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
                 <div>
-                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Số điện thoại</label>
-                    <input type="text" name="phone" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
+                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Số điện thoại</label>
+                    <input type="text" name="phone" required class="glass" style="width: 100%; padding: 0.75rem; ">
                 </div>
                 <div>
-                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">CCCD / Passport</label>
-                    <input type="text" name="id_card" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
+                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">CCCD / Passport</label>
+                    <input type="text" name="id_card" required class="glass" style="width: 100%; padding: 0.75rem; ">
                 </div>
             </div>
 
             <div>
-                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Email</label>
-                <input type="email" name="email" class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Email</label>
+                <input type="email" name="email" class="glass" style="width: 100%; padding: 0.75rem; ">
             </div>
 
             <div>
-                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Địa chỉ thường trú</label>
-                <textarea name="address" rows="3" class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;"></textarea>
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Địa chỉ thường trú</label>
+                <textarea name="address" rows="3" class="glass" style="width: 100%; padding: 0.75rem; "></textarea>
             </div>
         </div>
 
         <div style="display: flex; gap: 1rem; margin-top: 2.5rem; justify-content: flex-end;">
-            <button type="button" onclick="history.back()" class="glass" style="padding: 0.6rem 1.5rem; border-radius: 4px; cursor: pointer; color: #94a3b8; border: 1px solid var(--border-light); background: transparent;">HỦY</button>
-            <button type="submit" class="btn-premium" style="padding: 0.6rem 2.5rem; background: var(--primary); border: none; border-radius: 4px; color: #fff;">LƯU HỒ SƠ</button>
+            <button type="button" onclick="history.back()" class="glass" style="padding: 0.6rem 1.5rem; border-radius: 4px; cursor: pointer; color: var(--text-muted); border: 1px solid var(--border-light); background: transparent;">HỦY</button>
+            <button type="submit" class="btn-premium" style="padding: 0.6rem 2.5rem; background: var(--primary); border: none; border-radius: 4px; color: var(--text-primary);">LƯU HỒ SƠ</button>
         </div>
     </form>
 </div>

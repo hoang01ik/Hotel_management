@@ -4,11 +4,11 @@
     <input type="hidden" name="controller" value="guest">
     <input type="hidden" name="action" value="search">
     <i class="fas fa-search" style="color: var(--text-muted); align-self: center;"></i>
-    <input type="text" name="q" placeholder="Tìm tên hoặc số điện thoại..." style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 0.875rem;">
+    <input type="text" name="q" placeholder="Tìm tên hoặc số điện thoại..." style="flex: 1; background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 0.875rem;">
     <button type="submit" style="display: none;"></button>
 </form>
     
-    <button class="btn-premium" onclick="location.href='index.php?controller=guest&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
+    <button class="btn-premium" onclick="location.href='index.php?controller=guest&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: var(--text-primary); border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
         <i class="fas fa-user-plus"></i> Thêm khách mới
     </button>
 </div>
@@ -39,10 +39,10 @@
                 <?php foreach ($guests as $guest): ?>
                 <tr>
                     <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
+                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-primary);">
                             <?= substr($guest->name, 0, 1) ?>
                         </div>
-                        <span style="color: #fff; font-weight: 500;"><?= $guest->name ?></span>
+                        <span style="color: var(--text-primary); font-weight: 500;"><?= $guest->name ?></span>
                     </td>
                     <td><?= $guest->phone ?? '-' ?></td>
                     <td style="font-size: 0.875rem; color: var(--text-muted);"><?= $guest->email ?? '-' ?></td>

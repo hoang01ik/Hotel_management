@@ -1,6 +1,6 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <h2 style="font-size: 1.25rem; font-weight: 600;">Danh sách nhân sự</h2>
-    <button class="btn-premium" onclick="location.href='/index.php?controller=staff&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
+    <button class="btn-premium" onclick="location.href='/index.php?controller=staff&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: var(--text-primary); border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
         <i class="fas fa-plus"></i> Thêm nhân viên
     </button>
 </div>
@@ -30,14 +30,14 @@
                 <?php foreach ($staff as $member): ?>
                 <tr>
                     <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
+                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-primary);">
                             <?= substr($member->name, 0, 1) ?>
                         </div>
-                        <span style="color: #fff; font-weight: 500;"><?= $member->name ?></span>
+                        <span style="color: var(--text-primary); font-weight: 500;"><?= $member->name ?></span>
                     </td>
                     <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary); font-size: 0.65rem; padding: 0.2rem 0.6rem;"><?= $member->position ?></span></td>
                     <td><?= $member->phone ?></td>
-                    <td style="color: #fff; font-weight: 600;"><?= $member->salary ?></td>
+                    <td style="color: var(--text-primary); font-weight: 600;"><?= $member->salary ?></td>
                     <td><?= $member->join_date ?></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">

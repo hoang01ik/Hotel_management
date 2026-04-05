@@ -49,7 +49,7 @@
 <!-- Main Activity -->
 <div class="glass" style="padding: 1.5rem; margin-top: 1.5rem;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-        <h2 style="font-size: 1.1rem; font-weight: 700; color: #fff;">Đặt phòng gần đây</h2>
+        <h2 style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary);">Đặt phòng gần đây</h2>
         <a href="index.php?controller=booking" style="color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 600;">Xem tất cả <i class="fas fa-arrow-right" style="font-size: 0.75rem; margin-left: 0.25rem;"></i></a>
     </div>
 
@@ -69,7 +69,7 @@
                 <tr>
                     <td>
                         <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <div style="width: 28px; height: 28px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
+                            <div style="width: 28px; height: 28px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
                                 <?= substr($booking->guest_name, 0, 1) ?>
                             </div>
                             <span><?= $booking->guest_name ?></span>

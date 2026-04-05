@@ -26,7 +26,7 @@
 </div>
 
 <div class="glass" style="padding: 2rem; margin-top: 2rem; min-height: 400px;">
-    <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 2rem; color: #fff;">Phân tích doanh thu hàng tháng</h3>
+    <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 2rem; color: var(--text-primary);">Phân tích doanh thu hàng tháng</h3>
     <canvas id="revenueChart" style="max-height: 350px;"></canvas>
 </div>
 

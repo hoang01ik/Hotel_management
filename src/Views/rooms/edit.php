@@ -5,12 +5,12 @@
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Tên phòng / Số phòng</label>
-                <input type="text" name="name" value="<?= $room->name ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                <input type="text" name="name" value="<?= $room->name ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
             </div>
 
             <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Loại phòng</label>
-                <select name="type" class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                <select name="type" class="glass" style="width: 100%; padding: 0.75rem; ">
                     <option value="Phòng Đơn" <?= $room->type == 'Phòng Đơn' ? 'selected' : '' ?>>Phòng Đơn</option>
                     <option value="Phòng Đôi" <?= $room->type == 'Phòng Đôi' ? 'selected' : '' ?>>Phòng Đôi</option>
                     <option value="Phòng VIP" <?= $room->type == 'Phòng VIP' ? 'selected' : '' ?>>Phòng VIP</option>
@@ -20,7 +20,7 @@
 
             <div>
                 <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Giá đêm (VNĐ)</label>
-                <input type="text" name="price" value="<?= $room->price ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
+                <input type="text" name="price" value="<?= $room->price ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
             </div>
 
             <div>

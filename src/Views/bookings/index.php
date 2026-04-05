@@ -1,6 +1,6 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <h2 style="font-size: 1.25rem; font-weight: 600;">Lịch sử & Đặt phòng hiện tại</h2>
-    <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
+    <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: var(--text-primary); border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
         <i class="fas fa-calendar-plus"></i> Đặt phòng mới
     </button>
 </div>
@@ -32,7 +32,7 @@
                 <tr>
                     <td>
                         <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <div style="width: 28px; height: 28px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
+                            <div style="width: 28px; height: 28px; border-radius: 50%;  display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
                                 <?= substr($booking->guest_name, 0, 1) ?>
                             </div>
                             <span><?= $booking->guest_name ?></span>

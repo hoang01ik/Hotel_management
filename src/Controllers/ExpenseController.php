@@ -51,7 +51,8 @@ class ExpenseController extends Controller
                 $_POST['category'],
                 (float)$_POST['amount'],
                 $_POST['description'],
-                $_POST['status']
+                $_POST['status'],
+                $_POST['type'] ?? 'Expense'
             );
             $this->expenseRepo->create($expense);
         }
@@ -83,7 +84,8 @@ class ExpenseController extends Controller
                 $_POST['category'],
                 (float)$_POST['amount'],
                 $_POST['description'],
-                $_POST['status']
+                $_POST['status'],
+                $_POST['type'] ?? 'Expense'
             );
             $this->expenseRepo->update($expense);
         }

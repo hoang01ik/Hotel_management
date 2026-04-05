@@ -1,11 +1,16 @@
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
-    <div class="glass" style="padding: 1.5rem; border-left: 4px solid var(--success);">
-        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Đã thanh toán</span>
-        <h3 style="font-size: 1.75rem; margin-top: 0.5rem;"><?= number_format($stats['Paid'] ?? 0) ?> ₫</h3>
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="glass" style="padding: 1.5rem; border-top: 4px solid var(--success);">
+        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Tổng Thu (Incomes)</span>
+        <h3 style="font-size: 1.75rem; margin-top: 0.5rem; color: var(--success);"><?= number_format($stats['Income'] ?? 0) ?> ₫</h3>
     </div>
-    <div class="glass" style="padding: 1.5rem; border-left: 4px solid var(--warning);">
-        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Đang chờ xử lý</span>
-        <h3 style="font-size: 1.75rem; margin-top: 0.5rem;"><?= number_format($stats['Pending'] ?? 0) ?> ₫</h3>
+    <div class="glass" style="padding: 1.5rem; border-top: 4px solid var(--danger);">
+        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Tổng Chi (Expenses)</span>
+        <h3 style="font-size: 1.75rem; margin-top: 0.5rem; color: var(--danger);"><?= number_format($stats['Expense'] ?? 0) ?> ₫</h3>
+    </div>
+    <div class="glass" style="padding: 1.5rem; border-top: 4px solid var(--primary);">
+        <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase;">Lợi nhuận ròng</span>
+        <?php $balance = ($stats['Income'] ?? 0) - ($stats['Expense'] ?? 0); ?>
+        <h3 style="font-size: 1.75rem; margin-top: 0.5rem; color: <?= $balance >= 0 ? 'var(--success)' : 'var(--danger)' ?>;"><?= number_format($balance) ?> ₫</h3>
     </div>
 </div>
 
@@ -23,6 +28,7 @@
                 <tr>
                     <th>Ngày chi</th>
                     <th>Hạng mục</th>
+                    <th>Loại</th>
                     <th>Số tiền</th>
                     <th>Ghi chú</th>
                     <th>Trạng thái</th>
@@ -33,8 +39,15 @@
                 <?php foreach ($expenses as $e): ?>
                 <tr>
                     <td><?= $e->date ?></td>
-                    <td style="font-weight: 600; color: #fff;"><?= $e->category ?></td>
-                    <td style="font-weight: 700; color: var(--accent);"><?= number_format($e->amount) ?> ₫</td>
+                    <td style="font-weight: 600; color: var(--text-primary);"><?= $e->category ?></td>
+                    <td>
+                        <span class="badge <?= $e->type == 'Income' ? 'badge-success' : 'badge-danger' ?>" style="font-size: 0.6rem;">
+                            <?= $e->type == 'Income' ? 'THU' : 'CHI' ?>
+                        </span>
+                    </td>
+                    <td style="font-weight: 700; color: <?= $e->type == 'Income' ? 'var(--success)' : 'var(--danger)' ?>;">
+                        <?= $e->type == 'Income' ? '+' : '-' ?> <?= number_format($e->amount) ?> ₫
+                    </td>
                     <td style="color: var(--text-muted); font-style: italic;"><?= $e->description ?></td>
                     <td>
                         <span class="badge <?= $e->status == 'Paid' ? 'badge-success' : 'badge-warning' ?>">

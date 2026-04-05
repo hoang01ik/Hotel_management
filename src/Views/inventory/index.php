@@ -1,11 +1,11 @@
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
     <div class="glass" style="padding: 1.5rem;">
-        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; color: #fff;">Cảnh báo tồn kho thấp</h3>
+        <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary);">Cảnh báo tồn kho thấp</h3>
         <div style="display: flex; flex-direction: column; gap: 0.75rem;">
             <?php foreach ($items as $item): ?>
                 <?php if ($item->qty <= 50): ?>
                 <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.1); border-radius: 4px;">
-                    <span style="font-size: 0.875rem; color: #fff;"><?= $item->name ?></span>
+                    <span style="font-size: 0.875rem; color: var(--text-primary);"><?= $item->name ?></span>
                     <span class="badge badge-danger" style="font-size: 0.65rem; padding: 0.2rem 0.5rem;"><?= $item->qty ?> <?= $item->unit ?> còn lại</span>
                 </div>
                 <?php endif; ?>
@@ -34,7 +34,7 @@
             <tbody>
                 <?php foreach ($items as $item): ?>
                 <tr>
-                    <td style="font-weight: 600; color: #fff;"><?= $item->name ?></td>
+                    <td style="font-weight: 600; color: var(--text-primary);"><?= $item->name ?></td>
                     <td><?= $item->qty ?></td>
                     <td><?= $item->unit ?></td>
                     <td>
