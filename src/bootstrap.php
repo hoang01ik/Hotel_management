@@ -34,6 +34,7 @@ require_once __DIR__ . '/Repositories/SqlExpenseRepository.php';
 
 // Controllers (Base then concrete)
 require_once __DIR__ . '/Controllers/Controller.php';
+require_once __DIR__ . '/Controllers/AuthController.php';
 require_once __DIR__ . '/Controllers/DashboardController.php';
 require_once __DIR__ . '/Controllers/RoomController.php';
 require_once __DIR__ . '/Controllers/GuestController.php';

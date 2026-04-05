@@ -71,7 +71,7 @@ class SqlBookingRepository implements IBookingRepository
         );
     }
 
-    public function create(Booking $booking): void
+    public function create(Booking $booking): int
     {
         $stmt = $this->db->prepare("
             INSERT INTO bookings (guest_id, room_id, check_in, check_out, total_price, status) 
@@ -86,9 +86,13 @@ class SqlBookingRepository implements IBookingRepository
             $booking->status
         ]);
         
+        $newId = (int)$this->db->lastInsertId();
+
         // Update room status
         $stmt = $this->db->prepare("UPDATE rooms SET status = 'Occupied' WHERE id = ?");
         $stmt->execute([$booking->room_id]);
+
+        return $newId;
     }
 
     public function updateStatus(int $id, string $status): void

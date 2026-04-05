@@ -46,10 +46,11 @@ class SqlUtilityRepository implements IUtilityRepository
         );
     }
 
-    public function create(Utility $utility): void
+    public function create(Utility $utility): int
     {
         $stmt = $this->db->prepare("INSERT INTO utilities (name, icon) VALUES (?, ?)");
         $stmt->execute([$utility->name, $utility->icon]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Utility $utility): void

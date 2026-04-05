@@ -75,7 +75,7 @@ class SqlExpenseRepository implements IExpenseRepository
         );
     }
 
-    public function create(Expense $expense): void
+    public function create(Expense $expense): int
     {
         $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status, type) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([
@@ -86,6 +86,7 @@ class SqlExpenseRepository implements IExpenseRepository
             $expense->status,
             $expense->type
         ]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Expense $expense): void
@@ -112,5 +113,32 @@ class SqlExpenseRepository implements IExpenseRepository
     {
         $stmt = $this->db->query("SELECT type, SUM(amount) as total FROM expenses GROUP BY type");
         return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
+
+    public function getDailyStats(string $month): array
+    {
+        $stmt = $this->db->prepare("SELECT DAY(expense_date) as day, SUM(amount) as total FROM expenses WHERE expense_date LIKE ? GROUP BY day");
+        $stmt->execute([$month . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getWeeklyStats(string $month): array
+    {
+        $stmt = $this->db->prepare("SELECT WEEK(expense_date) as week, SUM(amount) as total FROM expenses WHERE expense_date LIKE ? GROUP BY week");
+        $stmt->execute([$month . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getMonthlyStats(string $year): array
+    {
+        $stmt = $this->db->prepare("SELECT MONTH(expense_date) as month, SUM(amount) as total FROM expenses WHERE expense_date LIKE ? GROUP BY month");
+        $stmt->execute([$year . '%']);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getYearlyStats(): array
+    {
+        $stmt = $this->db->query("SELECT YEAR(expense_date) as year, SUM(amount) as total FROM expenses GROUP BY year");
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }

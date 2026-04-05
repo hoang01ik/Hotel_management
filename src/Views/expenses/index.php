@@ -37,9 +37,17 @@
         <a href="index.php?controller=expense" class="glass" style="padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; color: var(--text-muted); display: flex; align-items: center;"><i class="fas fa-redo" style="margin-right: 0.4rem;"></i> Reset</a>
     </form>
     
-    <button class="btn-premium" onclick="location.href='/index.php?controller=expense&action=create'">
-        <i class="fas fa-plus"></i> Lập phiếu thu/chi
-    </button>
+    <div style="display: flex; gap: 0.75rem;">
+        <button class="glass" onclick="location.href='index.php?controller=expense&action=export'" title="Xuất Excel" style="padding: 0.6rem 1.25rem;">
+            <i class="fas fa-file-excel" style="color: #107c41; margin-right: 0.5rem;"></i> Xuất Excel
+        </button>
+        <button class="glass" onclick="location.href='index.php?controller=expense&action=stats'" title="Thống kê phân tích" style="padding: 0.6rem 1.25rem;">
+            <i class="fas fa-chart-pie" style="color: var(--primary); margin-right: 0.5rem;"></i> Thống kê
+        </button>
+        <button class="btn-premium" onclick="location.href='/index.php?controller=expense&action=create'">
+            <i class="fas fa-plus"></i> Lập phiếu thu/chi
+        </button>
+    </div>
 </div>
 
 <div class="glass" style="padding: 1rem;">

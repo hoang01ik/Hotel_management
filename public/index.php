@@ -1,11 +1,18 @@
 <?php
+session_start();
 
 require_once __DIR__ . '/../src/bootstrap.php';
 
-// Get parameters from URL (mapped by .htaccess or directly)
+// Get parameters from URL
 $controllerName = $_GET['controller'] ?? 'Dashboard';
 $actionName = $_GET['action'] ?? 'index';
 $id = $_GET['id'] ?? null;
+
+// Simple Auth Check
+if (!isset($_SESSION['user']) && $controllerName !== 'Auth') {
+    header('Location: index.php?controller=Auth&action=login');
+    exit();
+}
 
 // Mapping short names to full class names
 $controllerClass = "App\\Controllers\\" . ucfirst($controllerName) . "Controller";

@@ -12,6 +12,7 @@ class StaffController extends Controller
 
     public function __construct()
     {
+        $this->checkAccess(['admin']);
         $this->staffRepo = new SqlStaffRepository();
     }
 
@@ -43,13 +44,17 @@ class StaffController extends Controller
     public function store(): void
     {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $hashedPassword = !empty($_POST['password']) ? password_hash($_POST['password'], PASSWORD_DEFAULT) : null;
             $staff = new Staff(
                 null,
                 $_POST['name'],
                 $_POST['position'],
                 $_POST['phone'],
                 $_POST['salary'],
-                date('Y-m-d')
+                date('Y-m-d'),
+                $_POST['username'] ?? null,
+                $hashedPassword,
+                $_POST['role'] ?? 'receptionist'
             );
             $this->staffRepo->create($staff);
         }
@@ -82,12 +87,19 @@ class StaffController extends Controller
                 $member->position = $_POST['position'];
                 $member->phone = $_POST['phone'];
                 $member->salary = $_POST['salary'];
+                $member->username = $_POST['username'] ?? $member->username;
+                $member->role = $_POST['role'] ?? $member->role;
+                
+                if (!empty($_POST['password'])) {
+                    $member->password = password_hash($_POST['password'], PASSWORD_DEFAULT);
+                }
+                
                 $this->staffRepo->update($member);
             }
         }
         header('Location: index.php?controller=staff');
         exit;
-    }
+}
 
     public function delete(): void
     {

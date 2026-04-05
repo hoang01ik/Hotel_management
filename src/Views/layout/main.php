@@ -3,107 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $title ?? 'LuxHome - Quản lý Khách sạn' ?></title>
-    <link rel="stylesheet" href="/css/style.css">
+    <title>LuxHome - Quản Lý Khách Sạn</title>
+    <!-- Fonts - Modern Industrial Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <div class="app-container">
-        <!-- Sidebar -->
+        <!-- Sidebar Shell -->
         <aside class="sidebar">
-            <div class="sidebar-brand">
-                <i class="fas fa-hotel" style="font-size: 1.5rem; color: var(--primary);"></i>
-                <span>LUXHOME</span>
+            <div class="logo-container">
+                <span style="width: 32px; height: 32px; background: var(--slate-900); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px;">
+                    <i class="fas fa-h-square" style="color: #fff; font-size: 1.25rem;"></i>
+                </span>
+                <span class="logo-text">LuxHome</span>
             </div>
-            
-            <nav>
-                <ul class="nav-links">
-                    <li class="nav-item">
-                        <a href="index.php?controller=dashboard" class="nav-link <?= ($activePage == 'dashboard' ? 'active' : '') ?>">
-                            <i class="fas fa-chart-line"></i>
-                            <span>Tổng quan</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=room" class="nav-link <?= ($activePage == 'rooms' ? 'active' : '') ?>">
-                            <i class="fas fa-bed"></i>
-                            <span>Phòng & Sơ đồ</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=booking" class="nav-link <?= ($activePage == 'bookings' ? 'active' : '') ?>">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>Đặt phòng</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=calendar" class="nav-link <?= ($activePage == 'calendar' ? 'active' : '') ?>">
-                            <i class="fas fa-calendar-alt"></i>
-                            <span>Lịch đặt phòng</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=guest" class="nav-link <?= ($activePage == 'guests' ? 'active' : '') ?>">
-                            <i class="fas fa-users"></i>
-                            <span>Khách hàng</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=staff" class="nav-link <?= ($activePage == 'staff' ? 'active' : '') ?>">
-                            <i class="fas fa-user-tie"></i>
-                            <span>Nhân viên</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=inventory" class="nav-link <?= ($activePage == 'inventory' ? 'active' : '') ?>">
-                            <i class="fas fa-boxes"></i>
-                            <span>Kho & Vật tư</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=utility" class="nav-link <?= ($activePage == 'utilities' ? 'active' : '') ?>">
-                            <i class="fas fa-concierge-bell"></i>
-                            <span>Tiện ích</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=expense" class="nav-link <?= ($activePage == 'expenses' ? 'active' : '') ?>">
-                            <i class="fas fa-wallet"></i>
-                            <span>Chi tiêu</span>
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="index.php?controller=report" class="nav-link <?= ($activePage == 'reports' ? 'active' : '') ?>">
-                            <i class="fas fa-file-invoice-dollar"></i>
-                            <span>Báo cáo</span>
-                        </a>
-                    </li>
-                </ul>
+
+            <nav class="nav-section">
+                <p class="nav-label">Chính</p>
+                <a href="index.php?controller=dashboard" class="nav-link <?= ($_GET['controller'] ?? 'dashboard') == 'dashboard' ? 'active' : '' ?>">
+                    <i class="fas fa-th-large"></i>
+                    <span>Tổng quan</span>
+                </a>
+                <a href="index.php?controller=booking" class="nav-link <?= ($_GET['controller'] ?? '') == 'booking' ? 'active' : '' ?>">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Đặt phòng</span>
+                </a>
+                <a href="index.php?controller=room" class="nav-link <?= ($_GET['controller'] ?? '') == 'room' ? 'active' : '' ?>">
+                    <i class="fas fa-bed"></i>
+                    <span>Sơ đồ phòng</span>
+                </a>
+                <a href="index.php?controller=calendar" class="nav-link <?= ($_GET['controller'] ?? '') == 'calendar' ? 'active' : '' ?>">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Lịch phòng</span>
+                </a>
             </nav>
+
+            <nav class="nav-section">
+                <p class="nav-label">Quản lý</p>
+                <a href="index.php?controller=guest" class="nav-link <?= ($_GET['controller'] ?? '') == 'guest' ? 'active' : '' ?>">
+                    <i class="fas fa-users"></i>
+                    <span>Khách hàng</span>
+                </a>
+                <a href="index.php?controller=staff" class="nav-link <?= ($_GET['controller'] ?? '') == 'staff' ? 'active' : '' ?>">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Nhân viên</span>
+                </a>
+                <a href="index.php?controller=inventory" class="nav-link <?= ($_GET['controller'] ?? '') == 'inventory' ? 'active' : '' ?>">
+                    <i class="fas fa-boxes"></i>
+                    <span>Vật tư</span>
+                </a>
+            </nav>
+
+            <nav class="nav-section">
+                <p class="nav-label">Tài chính</p>
+                <a href="index.php?controller=expenses" class="nav-link <?= ($_GET['controller'] ?? '') == 'expenses' ? 'active' : '' ?>">
+                    <i class="fas fa-receipt"></i>
+                    <span>Chi phí</span>
+                </a>
+                <a href="index.php?controller=reports" class="nav-link <?= ($_GET['controller'] ?? '') == 'reports' ? 'active' : '' ?>">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Báo cáo</span>
+                </a>
+            </nav>
+            
+            <div style="margin-top: auto; padding: 1.5rem; border-top: var(--border-light);">
+                <div style="background: var(--slate-50); padding: 1rem; border-radius: 12px; border: var(--border-light);">
+                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--slate-900); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
+                            <?= substr($_SESSION['user']['name'] ?? 'U', 0, 1) ?>
+                        </div>
+                        <div style="flex: 1; overflow: hidden;">
+                            <p style="font-size: 0.8125rem; font-weight: 700; color: var(--slate-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= $_SESSION['user']['name'] ?? 'User' ?></p>
+                            <p style="font-size: 0.7rem; color: var(--slate-400); font-weight: 500; text-transform: capitalize;"><?= $_SESSION['user']['role'] ?? 'Staff' ?></p>
+                        </div>
+                        <a href="index.php?controller=Auth&action=logout" style="color: var(--slate-400); hover: color: var(--danger); transition: 0.2s;">
+                            <i class="fas fa-sign-out-alt" style="font-size: 0.875rem;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </aside>
 
-        <!-- Main Content -->
+        <!-- Main Workspace Shell -->
         <main class="main-content">
-            <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem;">
-                <div>
-                    <span style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Hệ thống quản lý</span>
-                    <h1 style="font-weight: 700; font-size: 1.75rem; margin-top: 0.25rem;"><?= $pageHeader ?? 'Bảng điều khiển' ?></h1>
+            <header class="header">
+                <div class="breadcrumb">
+                    <span style="opacity: 0.5;">LuxHome</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.6rem; opacity: 0.4;"></i>
+                    <span class="breadcrumb-active"><?= ucfirst($_GET['controller'] ?? 'dashboard') ?></span>
                 </div>
-                
-                <div class="glass" style="padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; border-radius: 0.5rem;">
-                    <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-primary);">
-                        AD
+
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; background: #fff; border: var(--border-main); border-radius: 8px; font-weight: 600; font-size: 0.8125rem; color: var(--slate-600); box-shadow: var(--shadow-sm);">
+                        <i class="far fa-clock" style="opacity: 0.5;"></i>
+                        <span><?= date('H:i, d M') ?></span>
                     </div>
-                    <div style="display: flex; flex-direction: column;">
-                        <span style="font-weight: 600; font-size: 0.85rem;">Admin Lux</span>
-                        <span style="font-size: 0.775rem; color: var(--text-muted);">Quản trị viên</span>
-                    </div>
+                    <button style="width: 38px; height: 38px; border-radius: 8px; background: #fff; border: var(--border-main); color: var(--slate-400); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-sm);">
+                        <i class="far fa-bell"></i>
+                    </button>
                 </div>
             </header>
 
-            <!-- Page Specific Content -->
-            <?= $content ?>
+            <div class="content-body">
+                <?php echo $content; ?>
+            </div>
         </main>
     </div>
 </body>

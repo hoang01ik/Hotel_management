@@ -56,7 +56,7 @@ class SqlGuestRepository implements IGuestRepository
         );
     }
 
-    public function create(Guest $guest): void
+    public function create(Guest $guest): int
     {
         $stmt = $this->db->prepare("INSERT INTO guests (name, phone, email, id_card, id_image_path, address) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([
@@ -67,6 +67,7 @@ class SqlGuestRepository implements IGuestRepository
             $guest->id_image_path,
             $guest->address
         ]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Guest $guest): void

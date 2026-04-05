@@ -27,6 +27,26 @@
                     <input type="text" name="salary" required class="glass" style="width: 100%; padding: 0.75rem; ">
                 </div>
             </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Tên đăng nhập</label>
+                    <input type="text" name="username" class="glass" style="width: 100%; padding: 0.75rem; ">
+                </div>
+                <div>
+                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Mật khẩu</label>
+                    <input type="password" name="password" class="glass" style="width: 100%; padding: 0.75rem; ">
+                </div>
+            </div>
+
+            <div>
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-muted);">Phân quyền</label>
+                <select name="role" class="glass" style="width: 100%; padding: 0.75rem; ">
+                    <option value="receptionist">Lễ tân</option>
+                    <option value="admin">Quản trị viên</option>
+                    <option value="maintenance">Kỹ thuật / Bảo trì</option>
+                </select>
+            </div>
         </div>
 
         <div style="display: flex; gap: 1rem; margin-top: 2rem; justify-content: flex-end;">

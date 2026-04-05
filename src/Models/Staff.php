@@ -10,6 +10,9 @@ class Staff
         public string $position,
         public string $phone,
         public string $salary,
-        public string $join_date
+        public string $join_date,
+        public ?string $username = null,
+        public ?string $password = null,
+        public string $role = 'receptionist'
     ) {}
 }

@@ -47,12 +47,12 @@
 
                 <div>
                     <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Ngày nhận phòng</label>
-                    <input type="date" name="check_in" value="<?= date('Y-m-d') ?>" required class="glass" style="width: 100%; padding: 0.75rem;">
+                    <input type="date" name="check_in" value="<?= date('Y-m-d') ?>" min="<?= date('Y-m-d') ?>" required class="glass" style="width: 100%; padding: 0.75rem;">
                 </div>
 
                 <div>
                     <label style="display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem;">Ngày trả phòng (dự kiến)</label>
-                    <input type="date" name="check_out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" required class="glass" style="width: 100%; padding: 0.75rem;">
+                    <input type="date" name="check_out" value="<?= date('Y-m-d', strtotime('+1 day')) ?>" min="<?= date('Y-m-d') ?>" required class="glass" style="width: 100%; padding: 0.75rem;">
                 </div>
             </div>
         </div>

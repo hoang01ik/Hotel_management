@@ -1,49 +1,70 @@
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-    <h2 style="font-size: 1.25rem; font-weight: 600;">Danh sách nhân sự</h2>
-    <button class="btn-premium" onclick="location.href='/index.php?controller=staff&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: var(--text-primary); border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
-        <i class="fas fa-plus"></i> Thêm nhân viên
-    </button>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;">
+    <div>
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.03em;">Đội ngũ nhân sự</h1>
+        <p style="color: var(--slate-500); font-size: 0.875rem; margin-top: 0.25rem;">Quản lý hồ sơ nhân viên và quyền truy cập hệ thống.</p>
+    </div>
+    <a href="/index.php?controller=staff&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);">
+        <i class="fas fa-plus" style="font-size: 0.75rem;"></i> 
+        <span>Thêm nhân viên</span>
+    </a>
 </div>
 
-<div class="glass" style="padding: 2rem;">
+<div class="card">
     <div class="table-container">
         <table>
             <thead>
                 <tr>
-                    <th>Nhân viên</th>
-                    <th>Chức vụ</th>
-                    <th>Số điện thoại</th>
-                    <th>Mức lương</th>
-                    <th>Ngày vào làm</th>
-                    <th>Hành động</th>
+                    <th style="padding-left: 2rem; width: 30%;">Hồ sơ nhân viên</th>
+                    <th>Vai trò chính</th>
+                    <th>Thông tin liên lạc</th>
+                    <th>Lương cơ bản</th>
+                    <th>Ngày gia nhập</th>
+                    <th style="text-align: right; padding-right: 2rem;">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($staff)): ?>
                 <tr>
-                    <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 3rem;">
-                        Chưa có dữ liệu nhân viên.
+                    <td colspan="6" style="text-align: center; color: var(--slate-400); padding: 6rem 0; font-size: 0.875rem; font-weight: 500;">
+                        Chưa có dữ liệu nhân sự trong hệ thống.
                     </td>
                 </tr>
                 <?php endif; ?>
 
                 <?php foreach ($staff as $member): ?>
                 <tr>
-                    <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-primary);">
-                            <?= substr($member->name, 0, 1) ?>
+                    <td style="padding-left: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 40px; height: 40px; background: var(--slate-100); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; color: var(--slate-600);">
+                                <?= substr($member->name, 0, 1) ?>
+                            </div>
+                            <div>
+                                <span style="font-weight: 600; color: var(--slate-900); display: block; font-size: 0.9375rem;"><?= $member->name ?></span>
+                                <span style="font-size: 0.75rem; color: var(--slate-400); font-weight: 500;">@<?= $member->username ?></span>
+                            </div>
                         </div>
-                        <span style="color: var(--text-primary); font-weight: 500;"><?= $member->name ?></span>
                     </td>
-                    <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary); font-size: 0.65rem; padding: 0.2rem 0.6rem;"><?= $member->position ?></span></td>
-                    <td><?= $member->phone ?></td>
-                    <td style="color: var(--text-primary); font-weight: 600;"><?= $member->salary ?></td>
-                    <td><?= $member->join_date ?></td>
                     <td>
-                        <div style="display: flex; gap: 0.5rem;">
-                            <a href="/index.php?controller=staff&action=edit&id=<?= $member->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
-                            <a href="/index.php?controller=staff&action=delete&id=<?= $member->id ?>" class="glass" onclick="return confirm('Xóa nhân viên này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
+                         <span class="badge" style="background: #f1f5f9; color: var(--slate-600);"><?= $member->role ?></span>
+                         <div style="color: var(--slate-700); font-size: 0.8125rem; font-weight: 600; margin-top: 0.5rem;"><?= $member->position ?></div>
+                    </td>
+                    <td>
+                        <div style="font-size: 0.875rem; color: var(--slate-600); font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="fas fa-phone" style="font-size: 0.75rem; opacity: 0.3;"></i>
+                            <?= $member->phone ?>
                         </div>
+                    </td>
+                    <td>
+                        <span style="color: var(--slate-900); font-weight: 700; font-size: 0.9375rem;"><?= number_format($member->salary, 0, ',', '.') ?> <small style="font-weight: 500; opacity: 0.5;">đ</small></span>
+                    </td>
+                    <td>
+                         <span style="color: var(--slate-400); font-size: 0.8125rem; font-weight: 500;"><?= date('d/m/Y', strtotime($member->join_date)) ?></span>
+                    </td>
+                    <td style="text-align: right; padding-right: 2rem;">
+                         <div style="display: flex; gap: 1rem; justify-content: flex-end; align-items: center;">
+                            <a href="/index.php?controller=staff&action=edit&id=<?= $member->id ?>" style="color: var(--slate-900); text-decoration: none; font-size: 0.8125rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 6px; hover: background: var(--slate-50);">Sửa</a>
+                            <a href="/index.php?controller=staff&action=delete&id=<?= $member->id ?>" onclick="return confirm('Bạn có chắc chắn muốn xóa nhân sự này?')" style="color: var(--danger); text-decoration: none; font-size: 0.8125rem; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 6px; hover: background: #fef2f2;">Xóa</a>
+                         </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>

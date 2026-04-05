@@ -31,6 +31,7 @@ class UtilityController extends Controller
 
     public function create(): void
     {
+        $this->checkAccess(['admin']);
         $data = [
             'title' => 'Thêm tiện ích mới - LuxHome',
             'activePage' => 'utilities',
@@ -42,6 +43,7 @@ class UtilityController extends Controller
 
     public function store(): void
     {
+        $this->checkAccess(['admin']);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $utility = new Utility(
                 null,
@@ -56,6 +58,7 @@ class UtilityController extends Controller
 
     public function edit(): void
     {
+        $this->checkAccess(['admin']);
         $id = (int)($_GET['id'] ?? 0);
         $utility = $this->utilityRepo->getById($id);
 
@@ -71,6 +74,7 @@ class UtilityController extends Controller
 
     public function update(): void
     {
+        $this->checkAccess(['admin']);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $utility = new Utility(
                 (int)$_POST['id'],
@@ -85,6 +89,7 @@ class UtilityController extends Controller
 
     public function delete(): void
     {
+        $this->checkAccess(['admin']);
         $id = (int)($_GET['id'] ?? 0);
         if ($id > 0) {
             $this->utilityRepo->delete($id);

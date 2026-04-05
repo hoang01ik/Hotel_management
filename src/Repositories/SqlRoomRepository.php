@@ -66,7 +66,7 @@ class SqlRoomRepository implements IRoomRepository
         );
     }
 
-    public function create(Room $room): void
+    public function create(Room $room): int
     {
         $stmt = $this->db->prepare("INSERT INTO rooms (name, type, status, price, utilities) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute([
@@ -76,6 +76,7 @@ class SqlRoomRepository implements IRoomRepository
             $room->price,
             json_encode($room->utilities)
         ]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Room $room): void

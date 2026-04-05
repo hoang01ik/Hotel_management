@@ -68,6 +68,16 @@ class BookingController extends Controller
         $roomId = (int)$_POST['room_id'];
         $checkIn = $_POST['check_in'];
         $checkOut = $_POST['check_out'];
+        $today = date('Y-m-d');
+
+        // Validation
+        if ($checkIn < $today) {
+            die("<div style='font-family:sans-serif; text-align:center; margin-top:50px;'><h1>Lỗi: Ngày nhận phòng không hợp lệ</h1><p>Bạn không thể nhận khách vào một ngày trong quá khứ ($checkIn). Hôm nay là $today.</p><a href='javascript:history.back()'>Quay lại</a></div>");
+        }
+
+        if ($checkOut < $checkIn) {
+            die("<div style='font-family:sans-serif; text-align:center; margin-top:50px;'><h1>Lỗi: Ngày trả phòng không hợp lệ</h1><p>Ngày trả phòng phải sau hoặc bằng ngày nhận phòng.</p><a href='javascript:history.back()'>Quay lại</a></div>");
+        }
 
         // Handle New Guest
         if ($guestId === 'new') {
@@ -90,13 +100,7 @@ class BookingController extends Controller
             }
 
             $newGuest = new Guest(null, $name, $phone, null, $idCard, $idImagePath);
-            $this->guestRepo->create($newGuest);
-            
-            // Get the last inserted ID
-            // Since we don't have a direct method, we can search by phone or just assume the last one
-            // Ideally Repo should return the ID
-            $stmt = \App\Core\Database::getConnection()->query("SELECT MAX(id) FROM guests");
-            $guestId = (int)$stmt->fetchColumn();
+            $guestId = $this->guestRepo->create($newGuest);
         }
 
         $guestId = (int)$guestId;

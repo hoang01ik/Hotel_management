@@ -28,7 +28,10 @@ class SqlStaffRepository implements IStaffRepository
                 $row['position'],
                 $row['phone'],
                 $row['salary'],
-                $row['join_date']
+                $row['join_date'],
+                $row['username'],
+                $row['password'],
+                $row['role']
             );
         }
         return $staff;
@@ -48,31 +51,41 @@ class SqlStaffRepository implements IStaffRepository
             $row['position'],
             $row['phone'],
             $row['salary'],
-            $row['join_date']
+            $row['join_date'],
+            $row['username'],
+            $row['password'],
+            $row['role']
         );
     }
 
-    public function create(Staff $staff): void
+    public function create(Staff $staff): int
     {
-        $stmt = $this->db->prepare("INSERT INTO staff (name, position, phone, salary, join_date) VALUES (?, ?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO staff (name, position, phone, salary, join_date, username, password, role) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $staff->name, 
             $staff->position, 
             $staff->phone, 
             $staff->salary,
-            $staff->join_date
+            $staff->join_date,
+            $staff->username,
+            $staff->password,
+            $staff->role
         ]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Staff $staff): void
     {
-        $stmt = $this->db->prepare("UPDATE staff SET name = ?, position = ?, phone = ?, salary = ?, join_date = ? WHERE id = ?");
+        $stmt = $this->db->prepare("UPDATE staff SET name = ?, position = ?, phone = ?, salary = ?, join_date = ?, username = ?, password = ?, role = ? WHERE id = ?");
         $stmt->execute([
             $staff->name,
             $staff->position,
             $staff->phone,
             $staff->salary,
             $staff->join_date,
+            $staff->username,
+            $staff->password,
+            $staff->role,
             $staff->id
         ]);
     }
@@ -81,5 +94,26 @@ class SqlStaffRepository implements IStaffRepository
     {
         $stmt = $this->db->prepare("DELETE FROM staff WHERE id = ?");
         $stmt->execute([$id]);
+    }
+
+    public function getByUsername(string $username): ?Staff
+    {
+        $stmt = $this->db->prepare("SELECT * FROM staff WHERE username = ?");
+        $stmt->execute([$username]);
+        $row = $stmt->fetch();
+
+        if (!$row) return null;
+
+        return new Staff(
+            (int)$row['id'],
+            $row['name'],
+            $row['position'],
+            $row['phone'],
+            $row['salary'],
+            $row['join_date'],
+            $row['username'],
+            $row['password'],
+            $row['role']
+        );
     }
 }

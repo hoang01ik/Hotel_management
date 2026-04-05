@@ -35,6 +35,7 @@ class RoomController extends Controller
 
     public function create(): void
     {
+        $this->checkAccess(['admin']);
         $utilities = $this->utilityRepo->getAll();
 
         $data = [
@@ -49,6 +50,7 @@ class RoomController extends Controller
 
     public function store(): void
     {
+        $this->checkAccess(['admin']);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $room = new \App\Models\Room(
                 null,
@@ -79,6 +81,7 @@ class RoomController extends Controller
 
     public function edit(): void
     {
+        $this->checkAccess(['admin']);
         $id = (int)($_GET['id'] ?? 0);
         $room = $this->roomRepo->getById($id);
         $utilities = $this->utilityRepo->getAll();
@@ -96,6 +99,7 @@ class RoomController extends Controller
 
     public function update(): void
     {
+        $this->checkAccess(['admin']);
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             header('Location: index.php?controller=room');
             exit;
@@ -119,6 +123,7 @@ class RoomController extends Controller
 
     public function delete(): void
     {
+        $this->checkAccess(['admin']);
         $id = (int)($_GET['id'] ?? 0);
         if ($id > 0) {
             $this->roomRepo->delete($id);

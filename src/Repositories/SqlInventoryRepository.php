@@ -50,10 +50,11 @@ class SqlInventoryRepository implements IInventoryRepository
         );
     }
 
-    public function create(Inventory $item): void
+    public function create(Inventory $item): int
     {
         $stmt = $this->db->prepare("INSERT INTO inventory (name, qty, unit, status) VALUES (?, ?, ?, ?)");
         $stmt->execute([$item->name, $item->qty, $item->unit, $item->status]);
+        return (int)$this->db->lastInsertId();
     }
 
     public function update(Inventory $item): void

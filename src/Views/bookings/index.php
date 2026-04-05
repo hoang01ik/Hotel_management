@@ -1,47 +1,61 @@
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-    <h2 style="font-size: 1.25rem; font-weight: 600;">Lịch sử & Đặt phòng hiện tại</h2>
-    <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: var(--text-primary); border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
-        <i class="fas fa-calendar-plus"></i> Đặt phòng mới
-    </button>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;">
+    <div>
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.03em;">Lịch sử đặt phòng</h1>
+        <p style="color: var(--slate-500); font-size: 0.875rem; margin-top: 0.25rem;">Quản lý hồ sơ đặt phòng, tình trạng nhận/trả phòng và doanh thu.</p>
+    </div>
+    <a href="/index.php?controller=booking&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);">
+        <i class="fas fa-plus" style="font-size: 0.75rem;"></i> 
+        <span>Tạo đặt phòng mới</span>
+    </a>
 </div>
 
-<div class="glass" style="padding: 2rem;">
+<div class="card">
     <div class="table-container">
         <table>
             <thead>
                 <tr>
-                    <th>Khách hàng</th>
+                    <th style="padding-left: 2rem; width: 25%;">Khách hàng</th>
                     <th>Phòng</th>
-                    <th>Check-in</th>
-                    <th>Check-out</th>
-                    <th>Tổng tiền</th>
+                    <th>Thời gian dự kiến</th>
+                    <th>Tổng giá trị</th>
                     <th>Trạng thái</th>
-                    <th>Hành động</th>
+                    <th style="text-align: right; padding-right: 2rem;">Thao tác</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($bookings)): ?>
                 <tr>
-                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 3rem;">
-                        Chưa có dữ liệu đặt phòng.
+                    <td colspan="6" style="text-align: center; color: var(--slate-400); padding: 6rem 0; font-size: 0.875rem; font-weight: 500;">
+                        Chưa có dữ liệu đặt phòng trong hệ thống.
                     </td>
                 </tr>
                 <?php endif; ?>
 
                 <?php foreach ($bookings as $booking): ?>
                 <tr>
-                    <td>
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
-                            <div style="width: 28px; height: 28px; border-radius: 50%;  display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
+                    <td style="padding-left: 2rem;">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <div style="width: 32px; height: 32px; background: var(--slate-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--slate-600);">
                                 <?= substr($booking->guest_name, 0, 1) ?>
                             </div>
-                            <span><?= $booking->guest_name ?></span>
+                            <div>
+                                <span style="font-weight: 600; color: var(--slate-900); display: block; font-size: 0.9375rem;"><?= $booking->guest_name ?></span>
+                                <span style="font-size: 0.75rem; color: var(--slate-400); font-weight: 500;">#RES-<?= $booking->id ?></span>
+                            </div>
                         </div>
                     </td>
-                    <td style="font-weight: 600;">P. <?= $booking->room_name ?></td>
-                    <td><?= $booking->check_in ?></td>
-                    <td><?= $booking->check_out ?></td>
-                    <td style="color: #059669; font-weight: 500;"><?= number_format($booking->total_price) ?> ₫</td>
+                    <td>
+                        <span style="font-weight: 700; color: var(--slate-900); font-size: 0.9375rem;">P.<?= $booking->room_name ?></span>
+                    </td>
+                    <td>
+                        <div style="display: flex; flex-direction: column; gap: 0.125rem;">
+                            <span style="font-size: 0.8125rem; color: var(--slate-600); font-weight: 600;">In: <?= date('d/m/Y H:i', strtotime($booking->check_in)) ?></span>
+                            <span style="font-size: 0.8125rem; color: var(--slate-400); font-weight: 500;">Out: <?= date('d/m/Y H:i', strtotime($booking->check_out)) ?></span>
+                        </div>
+                    </td>
+                    <td>
+                        <span style="color: var(--slate-900); font-weight: 700; font-size: 0.9375rem;"><?= number_format($booking->total_price, 0, ',', '.') ?> <small style="font-weight: 500; opacity: 0.5;">đ</small></span>
+                    </td>
                     <td>
                         <?php 
                         $badgeClass = match($booking->status) {
@@ -50,18 +64,24 @@
                             'CheckedOut' => 'badge-danger',
                             default => ''
                         };
+                        $statusText = match($booking->status) {
+                            'Confirmed' => 'Đã xác nhận',
+                            'CheckedIn' => 'Đang ở',
+                            'CheckedOut' => 'Đã trả phòng',
+                            default => $booking->status
+                        };
                         ?>
-                        <span class="badge <?= $badgeClass ?>"><?= $booking->status ?></span>
+                        <span class="badge <?= $badgeClass ?>"><?= $statusText ?></span>
                     </td>
-                    <td>
-                        <div style="display: flex; gap: 0.5rem;">
+                    <td style="text-align: right; padding-right: 2rem;">
+                         <div style="display: flex; gap: 1rem; justify-content: flex-end; align-items: center;">
                             <?php if ($booking->status == 'CheckedIn'): ?>
-                            <a href="index.php?controller=booking&action=checkout&id=<?= $booking->id ?>" class="glass" style="padding: 0.5rem 0.75rem; text-decoration: none; font-size: 0.75rem; color: var(--primary);">
-                                <i class="fas fa-sign-out-alt"></i> Trả phòng
-                            </a>
+                            <a href="/index.php?controller=booking&action=checkout&id=<?= $booking->id ?>" style="color: #ef4444; text-decoration: none; font-size: 0.8125rem; font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 8px; background: #fef2f2; border: 1px solid #fee2e2;">Trả phòng</a>
                             <?php endif; ?>
-                            <button class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-print"></i></button>
-                        </div>
+                            <button class="btn-secondary" style="width: 32px; height: 32px; border-radius: 8px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--slate-400);">
+                                <i class="fas fa-print" style="font-size: 0.875rem;"></i>
+                            </button>
+                         </div>
                     </td>
                 </tr>
                 <?php endforeach; ?>

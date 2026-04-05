@@ -1,40 +1,44 @@
-<div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; gap: 2rem; flex-wrap: wrap;">
+    <div>
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.03em;">Danh sách phòng</h1>
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
             <a href="index.php?controller=room" class="btn-filter <?= !isset($_GET['type']) && !isset($_GET['status']) ? 'active' : '' ?>">Tất cả</a>
             <a href="index.php?controller=room&type=Phòng đơn" class="btn-filter <?= ($_GET['type'] ?? '') == 'Phòng đơn' ? 'active' : '' ?>">Phòng đơn</a>
             <a href="index.php?controller=room&type=Phòng đôi" class="btn-filter <?= ($_GET['type'] ?? '') == 'Phòng đôi' ? 'active' : '' ?>">Phòng đôi</a>
-            <a href="index.php?controller=room&type=VIP Suite" class="btn-filter <?= ($_GET['type'] ?? '') == 'VIP Suite' ? 'active' : '' ?>">VIP Suite</a>
-            
-            <div style="width: 1px; height: 24px; background: var(--border-light); margin: 0 0.5rem; align-self: center;"></div>
-            
-            <a href="index.php?controller=room&status=Vacant" class="btn-filter <?= ($_GET['status'] ?? '') == 'Vacant' ? 'active' : '' ?>" style="color: var(--success);">Đang trống</a>
-            <a href="index.php?controller=room&status=Occupied" class="btn-filter <?= ($_GET['status'] ?? '') == 'Occupied' ? 'active' : '' ?>" style="color: var(--danger);">Đang ở</a>
+            <a href="index.php?controller=room&type=VIP Suite" class="btn-filter <?= ($_GET['type'] ?? '') == 'VIP Suite' ? 'active' : '' ?>">Suite cao cấp</a>
+        </div>
+    </div>
+    
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <div style="display: flex; align-items: center; padding: 0.625rem 1rem; gap: 0.75rem; border: var(--border-main); background: #fff; border-radius: var(--radius-sm); width: 220px; box-shadow: var(--shadow-sm);">
+            <i class="fas fa-search" style="color: var(--slate-300); font-size: 0.875rem;"></i>
+            <input type="text" id="room_search" placeholder="Tìm số phòng..." style="border: none; outline: none; font-size: 0.875rem; width: 100%; font-weight: 500; background: transparent;">
         </div>
         
-        <div style="display: flex; gap: 1rem; align-items: center;">
-            <div class="glass" style="display: flex; align-items: center; padding: 0.25rem 0.75rem; gap: 0.5rem; border-radius: 0.5rem;">
-                <i class="fas fa-search" style="color: var(--text-muted); font-size: 0.8rem;"></i>
-                <input type="text" id="room_search" placeholder="Số phòng..." class="glass" style="border: none; padding: 0.4rem; font-size: 0.85rem; width: 150px; background: transparent;">
-            </div>
-            
-            <button class="btn-premium" onclick="location.href='/index.php?controller=room&action=create'" style="background: var(--primary); border: none; border-radius: 0.5rem; padding: 0.6rem 1.25rem;">
-                <i class="fas fa-plus"></i> Thêm phòng mới
-            </button>
-        </div>
+        <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+        <a href="/index.php?controller=room&action=create" class="btn-premium" style="padding: 0.625rem 1.25rem; border-radius: var(--radius-sm);">
+            <i class="fas fa-plus" style="font-size: 0.75rem;"></i> <span>Thêm phòng</span>
+        </a>
+        <?php endif; ?>
     </div>
 </div>
 
-<!-- Sơ đồ phòng layout -->
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem;">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
     <?php foreach ($rooms as $room): ?>
     <?php 
         $statusColor = match($room->status) {
-            'Vacant' => 'var(--success)',
-            'Occupied' => 'var(--danger)',
-            'Cleaning' => 'var(--warning)',
-            'Stayover' => 'var(--primary)',
-            default => 'var(--text-muted)'
+            'Vacant' => '#10b981',
+            'Occupied' => '#ef4444',
+            'Cleaning' => '#f59e0b',
+            'Stayover' => '#3b82f6',
+            default => '#6b7280'
+        };
+        $statusLabel = match($room->status) {
+            'Vacant' => 'Sẵn sàng',
+            'Occupied' => 'Đang ở',
+            'Cleaning' => 'Đang dọn',
+            'Stayover' => 'Gia hạn',
+            default => 'Khác'
         };
         $statusBadgeClass = match($room->status) {
             'Vacant' => 'badge-success',
@@ -44,38 +48,40 @@
             default => ''
         };
     ?>
-    <div class="glass room-card" style="padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; position: relative; border-left: 4px solid <?= $statusColor ?>;">
+    <div class="room-card" style="background: #fff; border: var(--border-main); border-radius: var(--radius-md); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem; transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1); position: relative; box-shadow: var(--shadow-sm);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-            <div style="display: flex; flex-direction: column;">
-                <span class="room-name" style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);">Phòng <?= $room->name ?></span>
-                <span style="color: var(--text-muted); font-size: 0.75rem; font-weight: 500; text-transform: uppercase;"><?= $room->type ?></span>
+            <div>
+                <span class="room-name" style="font-size: 1.375rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.02em;">#<?= $room->name ?></span>
+                <span style="color: var(--slate-400); font-size: 0.8125rem; font-weight: 600; margin-top: 0.125rem; display: block;"><?= $room->type ?></span>
             </div>
-            <span class="badge <?= $statusBadgeClass ?>" style="font-size: 0.6rem; padding: 0.2rem 0.6rem;"><?= $room->status ?></span>
+            <span class="badge <?= $statusBadgeClass ?>" style="padding: 0.35rem 0.75rem;"><?= $statusLabel ?></span>
         </div>
 
-        <div style="padding-top: 0.5rem; border-top: 1px solid var(--border-light);">
-             <!-- Utilities -->
-             <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
-                <?php foreach ($room->utilities as $utility): ?>
-                <span style="font-size: 10px; padding: 0.1rem 0.4rem; background: #f1f5f9; color: var(--text-muted); border-radius: 2px; border: 1px solid var(--border-light);"><?= $utility ?></span>
-                <?php endforeach; ?>
-             </div>
+        <div style="padding: 1rem 0; border-top: var(--border-light); border-bottom: var(--border-light);">
+            <div style="display: flex; align-items: baseline; gap: 0.25rem;">
+                <span style="font-size: 1.5rem; font-weight: 700; color: var(--slate-900);"><?= number_format(floatval(str_replace(['.', ','], '', $room->price)), 0, ',', '.') ?></span>
+                <span style="font-size: 0.8125rem; color: var(--slate-400); font-weight: 600;">đ / đêm</span>
+            </div>
         </div>
 
-        <div style="display: flex; align-items: baseline; gap: 0.25rem; margin-top: 0.25rem;">
-            <span style="font-size: 1.15rem; font-weight: 700; color: var(--text-primary);"><?= $room->price ?></span>
-            <span style="font-size: 0.75rem; color: var(--text-muted);">/ Đêm</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <?php foreach ($room->utilities as $utility): ?>
+            <span style="font-size: 0.65rem; font-weight: 600; padding: 0.25rem 0.625rem; background: var(--slate-50); color: var(--slate-500); border-radius: 6px; border: 1px solid var(--slate-100);"><?= $utility ?></span>
+            <?php endforeach; ?>
         </div>
 
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+        <div style="display: flex; gap: 0.75rem; margin-top: auto;">
             <?php if($room->status == 'Vacant'): ?>
-            <button class="btn-premium" onclick="location.href='/index.php?controller=booking&action=create&room_id=<?= $room->id ?>'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--primary); border-radius: 4px;">ĐẶT PHÒNG</button>
+            <a href="/index.php?controller=booking&action=create&room_id=<?= $room->id ?>" class="btn-premium" style="flex: 1; padding: 0.75rem; justify-content: center; font-size: 0.8125rem; border-radius: 8px;">Nhận phòng</a>
             <?php elseif($room->status == 'Cleaning'): ?>
-            <button class="btn-premium" onclick="location.href='/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--success); border-radius: 4px;">HOÀN TẤT</button>
+            <a href="/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant" class="btn-secondary" style="flex: 1; padding: 0.75rem; text-align: center; font-size: 0.8125rem; border-radius: 8px; background: #ecfdf5; color: #059669; border-color: #dcfce7; font-weight: 700; text-decoration: none;">Hoàn tất</a>
             <?php else: ?>
-            <button class="glass" onclick="location.href='/index.php?controller=booking&action=index'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; color: var(--text-muted); border-color: var(--border-light); border-radius: 4px; background: transparent;">CHI TIẾT</button>
+            <a href="/index.php?controller=booking&action=index" class="btn-secondary" style="flex: 1; padding: 0.75rem; text-align: center; font-size: 0.8125rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Chi tiết</a>
             <?php endif; ?>
-            <button class="glass" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); cursor: pointer; color: var(--text-muted); border-radius: 4px; background: transparent;"><i class="fas fa-ellipsis-v"></i></button>
+            
+            <button class="btn-secondary" style="width: 42px; border-radius: 8px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--slate-300);">
+                <i class="fas fa-ellipsis-v" style="font-size: 0.875rem;"></i>
+            </button>
         </div>
     </div>
     <?php endforeach; ?>
@@ -92,23 +98,26 @@ document.getElementById('room_search').addEventListener('input', function() {
 </script>
 
 <style>
-.room-card:hover {
-    border-color: var(--primary) !important;
-}
 .btn-filter {
     padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.85rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    color: var(--text-muted);
+    color: var(--slate-500);
     text-decoration: none;
-    transition: all 0.3s;
-    background: rgba(255,255,255,0.5);
-    border: 1px solid var(--border-light);
+    background: transparent;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+.btn-filter:hover {
+    background: var(--slate-100);
+    color: var(--slate-900);
 }
 .btn-filter.active {
-    background: var(--primary);
-    color: white !important;
-    border-color: var(--primary);
+    background: var(--slate-900);
+    color: #fff !important;
+}
+.room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
 }
 </style>

@@ -8,7 +8,7 @@ interface IGuestRepository
 {
     public function getAll(): array;
     public function getById(int $id): ?Guest;
-    public function create(Guest $guest): void;
+    public function create(Guest $guest): int;
     public function update(Guest $guest): void;
     public function delete(int $id): void;
     public function search(string $query): array;

@@ -106,4 +106,53 @@ class ExpenseController extends Controller
         header('Location: /index.php?controller=expense');
         exit;
     }
+
+    public function stats(): void
+    {
+        $currentMonth = date('Y-m');
+        $currentYear = date('Y');
+        
+        $dailyStats = $this->expenseRepo->getDailyStats($currentMonth);
+        $monthlyStats = $this->expenseRepo->getMonthlyStats($currentYear);
+
+        $data = [
+            'title' => 'Thống kê chi tiêu - LuxHome',
+            'activePage' => 'expenses',
+            'pageHeader' => 'Phân tích chi tiêu',
+            'dailyStats' => $dailyStats,
+            'monthlyStats' => $monthlyStats,
+            'currentMonth' => $currentMonth,
+            'currentYear' => $currentYear
+        ];
+
+        $this->render('expenses.stats', $data);
+    }
+
+    public function export(): void
+    {
+        $expenses = $this->expenseRepo->getAll();
+        
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename=expenses_' . date('Y-m-d') . '.csv');
+        
+        $output = fopen('php://output', 'w');
+        fputs($output, $bom = (chr(0xEF) . chr(0xBB) . chr(0xBF)));
+        
+        fputcsv($output, ['ID', 'Ngày chi', 'Phân loại', 'Số tiền', 'Mô tả', 'Trạng thái', 'Loại']);
+        
+        foreach ($expenses as $e) {
+            fputcsv($output, [
+                $e->id,
+                $e->date,
+                $e->category,
+                $e->amount,
+                $e->description,
+                $e->status,
+                $e->type
+            ]);
+        }
+        
+        fclose($output);
+        exit();
+    }
 }
