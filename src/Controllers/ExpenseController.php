@@ -17,7 +17,11 @@ class ExpenseController extends Controller
 
     public function index(): void
     {
-        $expenses = $this->expenseRepo->getAll();
+        $type = $_GET['type'] ?? null;
+        $category = $_GET['category'] ?? null;
+        $month = $_GET['month'] ?? null;
+
+        $expenses = $this->expenseRepo->getAll($type, $category, $month);
         $stats = $this->expenseRepo->getStats();
 
         $data = [

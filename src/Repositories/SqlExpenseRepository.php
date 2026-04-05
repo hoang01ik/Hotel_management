@@ -15,9 +15,30 @@ class SqlExpenseRepository implements IExpenseRepository
         $this->db = Database::getConnection();
     }
 
-    public function getAll(): array
+    public function getAll(?string $type = null, ?string $category = null, ?string $month = null): array
     {
-        $stmt = $this->db->query("SELECT * FROM expenses ORDER BY expense_date DESC");
+        $sql = "SELECT * FROM expenses WHERE 1=1";
+        $params = [];
+        
+        if ($type) {
+            $sql .= " AND type = ?";
+            $params[] = $type;
+        }
+        
+        if ($category) {
+            $sql .= " AND category = ?";
+            $params[] = $category;
+        }
+        
+        if ($month) {
+            $sql .= " AND expense_date LIKE ?";
+            $params[] = $month . "%";
+        }
+
+        $sql .= " ORDER BY expense_date DESC";
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
         $results = $stmt->fetchAll();
         
         $expenses = [];

@@ -19,7 +19,9 @@ class RoomController extends Controller
 
     public function index(): void
     {
-        $rooms = $this->roomRepo->getAll();
+        $type = $_GET['type'] ?? null;
+        $status = $_GET['status'] ?? null;
+        $rooms = $this->roomRepo->getAll($type, $status);
 
         $data = [
             'title' => 'Quản lý phòng - LuxHome',

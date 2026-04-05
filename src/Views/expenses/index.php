@@ -14,10 +14,31 @@
     </div>
 </div>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-    <h2 style="font-size: 1.25rem;">Lịch sử chi tiêu</h2>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <form action="index.php" method="GET" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <input type="hidden" name="controller" value="expense">
+        
+        <select name="type" class="glass" style="padding: 0.5rem; border-radius: 0.5rem;" onchange="this.form.submit()">
+            <option value="">Tất cả loại hình</option>
+            <option value="Income" <?= ($_GET['type'] ?? '') == 'Income' ? 'selected' : '' ?>>Chỉ Thu (Income)</option>
+            <option value="Expense" <?= ($_GET['type'] ?? '') == 'Expense' ? 'selected' : '' ?>>Chỉ Chi (Expense)</option>
+        </select>
+        
+        <select name="category" class="glass" style="padding: 0.5rem; border-radius: 0.5rem;" onchange="this.form.submit()">
+            <option value="">Hạng mục (Tất cả)</option>
+            <option value="Thanh toán phòng" <?= ($_GET['category'] ?? '') == 'Thanh toán phòng' ? 'selected' : '' ?>>Thanh toán phòng</option>
+            <option value="Tiền điện" <?= ($_GET['category'] ?? '') == 'Tiền điện' ? 'selected' : '' ?>>Tiền điện</option>
+            <option value="Lương nhân viên" <?= ($_GET['category'] ?? '') == 'Lương nhân viên' ? 'selected' : '' ?>>Lương nhân viên</option>
+            <option value="Mua sắm tiện ích" <?= ($_GET['category'] ?? '') == 'Mua sắm tiện ích' ? 'selected' : '' ?>>Mua sắm tiện ích</option>
+        </select>
+
+        <input type="month" name="month" class="glass" style="padding: 0.5rem; border-radius: 0.5rem;" value="<?= $_GET['month'] ?? '' ?>" onchange="this.form.submit()">
+        
+        <a href="index.php?controller=expense" class="glass" style="padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; color: var(--text-muted); display: flex; align-items: center;"><i class="fas fa-redo" style="margin-right: 0.4rem;"></i> Reset</a>
+    </form>
+    
     <button class="btn-premium" onclick="location.href='/index.php?controller=expense&action=create'">
-        <i class="fas fa-plus"></i> Lập phiếu chi
+        <i class="fas fa-plus"></i> Lập phiếu thu/chi
     </button>
 </div>
 

@@ -91,8 +91,8 @@ class SqlGuestRepository implements IGuestRepository
 
     public function search(string $query): array
     {
-        $stmt = $this->db->prepare("SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ?");
-        $stmt->execute(["%$query%", "%$query%"]);
+        $stmt = $this->db->prepare("SELECT * FROM guests WHERE name LIKE ? OR phone LIKE ? OR id_card LIKE ?");
+        $stmt->execute(["%$query%", "%$query%", "%$query%"]);
         $results = $stmt->fetchAll();
 
         $guests = [];

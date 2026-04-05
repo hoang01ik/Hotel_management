@@ -15,9 +15,23 @@ class SqlRoomRepository implements IRoomRepository
         $this->db = Database::getConnection();
     }
 
-    public function getAll(): array
+    public function getAll(?string $type = null, ?string $status = null): array
     {
-        $stmt = $this->db->query("SELECT * FROM rooms");
+        $sql = "SELECT * FROM rooms WHERE 1=1";
+        $params = [];
+        
+        if ($type) {
+            $sql .= " AND type = ?";
+            $params[] = $type;
+        }
+        
+        if ($status) {
+            $sql .= " AND status = ?";
+            $params[] = $status;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
         $results = $stmt->fetchAll();
         
         $rooms = [];
