@@ -1,0 +1,12 @@
+{
+    "name": "hoang01ik/hotel-management",
+    "description": "Hotel Management Web App built with PHP and SOLID principles",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "require": {
+        "php": ">=8.0"
+    }
+}
