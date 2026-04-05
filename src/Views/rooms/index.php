@@ -34,10 +34,19 @@
             <span style="font-size: 1.25rem; font-weight: 700;"><?= $room->name ?></span>
             <span class="badge <?= $statusTextClass ?>"><?= $room->status ?></span>
         </div>
-        <div style="color: var(--text-muted); font-size: 0.875rem;">
-            <i class="fas fa-info-circle"></i> <?= $room->type ?>
+        <div style="color: var(--text-muted); font-size: 0.875rem; display: flex; flex-direction: column; gap: 0.25rem;">
+            <span><i class="fas fa-info-circle"></i> <?= $room->type ?></span>
+            <span><i class="fas fa-bolt" style="color: var(--warning);"></i> <?= number_format($room->electricity_price) ?> ₫ / kWh</span>
         </div>
-        <div style="font-weight: 600; font-size: 1rem; color: var(--accent); margin-top: auto;">
+        
+        <!-- Utilities -->
+        <div style="display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.5rem;">
+            <?php foreach ($room->utilities as $utility): ?>
+            <span class="badge" style="font-size: 10px; background: rgba(34, 211, 238, 0.1); color: var(--accent); white-space: nowrap;"><?= $utility ?></span>
+            <?php endforeach; ?>
+        </div>
+
+        <div style="font-weight: 600; font-size: 1rem; color: var(--accent); margin-top: auto; padding-top: 1rem;">
             <?= $room->price ?> <span style="font-size: 0.75rem; font-weight: normal; color: var(--text-muted);">/đêm</span>
         </div>
         <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">

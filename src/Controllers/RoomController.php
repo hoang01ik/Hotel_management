@@ -3,7 +3,7 @@
 namespace App\Controllers;
 
 use App\Repositories\IRoomRepository;
-use App\Repositories\MockRoomRepository;
+use App\Repositories\SqlRoomRepository;
 
 class RoomController extends Controller
 {
@@ -11,8 +11,8 @@ class RoomController extends Controller
 
     public function __construct(?IRoomRepository $roomRepo = null)
     {
-        // For simple demo, using default but allows injection
-        $this->roomRepo = $roomRepo ?? new MockRoomRepository();
+        // Now using SqlRoomRepository as default
+        $this->roomRepo = $roomRepo ?? new SqlRoomRepository();
     }
 
     public function index(): void
