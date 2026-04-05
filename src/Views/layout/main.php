@@ -38,6 +38,12 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a href="index.php?controller=calendar" class="nav-link <?= ($activePage == 'calendar' ? 'active' : '') ?>">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Lịch đặt phòng</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a href="index.php?controller=guest" class="nav-link <?= ($activePage == 'guests' ? 'active' : '') ?>">
                             <i class="fas fa-users"></i>
                             <span>Khách hàng</span>

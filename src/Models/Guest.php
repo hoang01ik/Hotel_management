@@ -10,6 +10,7 @@ class Guest
         public ?string $phone,
         public ?string $email,
         public ?string $id_card,
+        public ?string $id_image_path = null,
         public ?string $address = null,
         public ?string $last_visit = null
     ) {}

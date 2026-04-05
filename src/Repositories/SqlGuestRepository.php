@@ -28,6 +28,7 @@ class SqlGuestRepository implements IGuestRepository
                 $row['phone'],
                 $row['email'],
                 $row['id_card'],
+                $row['id_image_path'],
                 $row['address'],
                 $row['last_visit']
             );
@@ -49,6 +50,7 @@ class SqlGuestRepository implements IGuestRepository
             $row['phone'],
             $row['email'],
             $row['id_card'],
+            $row['id_image_path'],
             $row['address'],
             $row['last_visit']
         );
@@ -56,24 +58,26 @@ class SqlGuestRepository implements IGuestRepository
 
     public function create(Guest $guest): void
     {
-        $stmt = $this->db->prepare("INSERT INTO guests (name, phone, email, id_card, address) VALUES (?, ?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO guests (name, phone, email, id_card, id_image_path, address) VALUES (?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $guest->name, 
             $guest->phone, 
             $guest->email, 
             $guest->id_card, 
+            $guest->id_image_path,
             $guest->address
         ]);
     }
 
     public function update(Guest $guest): void
     {
-        $stmt = $this->db->prepare("UPDATE guests SET name = ?, phone = ?, email = ?, id_card = ?, address = ? WHERE id = ?");
+        $stmt = $this->db->prepare("UPDATE guests SET name = ?, phone = ?, email = ?, id_card = ?, id_image_path = ?, address = ? WHERE id = ?");
         $stmt->execute([
             $guest->name, 
             $guest->phone, 
             $guest->email, 
             $guest->id_card, 
+            $guest->id_image_path,
             $guest->address,
             $guest->id
         ]);
@@ -99,6 +103,7 @@ class SqlGuestRepository implements IGuestRepository
                 $row['phone'],
                 $row['email'],
                 $row['id_card'],
+                $row['id_image_path'],
                 $row['address'],
                 $row['last_visit']
             );

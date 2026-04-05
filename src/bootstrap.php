@@ -43,5 +43,6 @@ require_once __DIR__ . '/Controllers/ReportController.php';
 require_once __DIR__ . '/Controllers/InventoryController.php';
 require_once __DIR__ . '/Controllers/UtilityController.php';
 require_once __DIR__ . '/Controllers/ExpenseController.php';
+require_once __DIR__ . '/Controllers/CalendarController.php';
 
 // Optional: Add staff/report controllers if needed later.

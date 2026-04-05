@@ -7,6 +7,7 @@ use App\Repositories\SqlBookingRepository;
 use App\Repositories\SqlRoomRepository;
 use App\Repositories\SqlGuestRepository;
 use App\Models\Booking;
+use App\Models\Guest;
 use App\Models\Expense;
 use App\Repositories\SqlExpenseRepository;
 
@@ -63,10 +64,42 @@ class BookingController extends Controller
             exit;
         }
 
-        $guestId = (int)$_POST['guest_id'];
+        $guestId = $_POST['guest_id'];
         $roomId = (int)$_POST['room_id'];
         $checkIn = $_POST['check_in'];
         $checkOut = $_POST['check_out'];
+
+        // Handle New Guest
+        if ($guestId === 'new') {
+            $name = $_POST['new_guest_name'];
+            $phone = $_POST['new_guest_phone'];
+            $idCard = $_POST['new_guest_id_card'];
+            $idImagePath = null;
+
+            // Handle ID Image Upload
+            if (isset($_FILES['new_guest_id_image']) && $_FILES['new_guest_id_image']['error'] === UPLOAD_ERR_OK) {
+                $uploadDir = 'uploads/ids/';
+                if (!is_dir($uploadDir)) {
+                    mkdir($uploadDir, 0777, true);
+                }
+                $filename = time() . '_' . basename($_FILES['new_guest_id_image']['name']);
+                $targetPath = $uploadDir . $filename;
+                if (move_uploaded_file($_FILES['new_guest_id_image']['tmp_name'], $targetPath)) {
+                    $idImagePath = $targetPath;
+                }
+            }
+
+            $newGuest = new Guest(null, $name, $phone, null, $idCard, $idImagePath);
+            $this->guestRepo->create($newGuest);
+            
+            // Get the last inserted ID
+            // Since we don't have a direct method, we can search by phone or just assume the last one
+            // Ideally Repo should return the ID
+            $stmt = \App\Core\Database::getConnection()->query("SELECT MAX(id) FROM guests");
+            $guestId = (int)$stmt->fetchColumn();
+        }
+
+        $guestId = (int)$guestId;
         
         // Calculate initial price (estimated)
         $room = $this->roomRepo->getById($roomId);
