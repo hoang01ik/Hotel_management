@@ -64,6 +64,19 @@ class SqlStaffRepository implements IStaffRepository
         ]);
     }
 
+    public function update(Staff $staff): void
+    {
+        $stmt = $this->db->prepare("UPDATE staff SET name = ?, position = ?, phone = ?, salary = ?, join_date = ? WHERE id = ?");
+        $stmt->execute([
+            $staff->name,
+            $staff->position,
+            $staff->phone,
+            $staff->salary,
+            $staff->join_date,
+            $staff->id
+        ]);
+    }
+
     public function delete(int $id): void
     {
         $stmt = $this->db->prepare("DELETE FROM staff WHERE id = ?");

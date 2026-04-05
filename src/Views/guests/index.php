@@ -8,7 +8,7 @@
     <button type="submit" style="display: none;"></button>
 </form>
     
-    <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
+    <button class="btn-premium" onclick="location.href='index.php?controller=guest&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
         <i class="fas fa-user-plus"></i> Thêm khách mới
     </button>
 </div>
@@ -42,7 +42,7 @@
                         <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
                             <?= substr($guest->name, 0, 1) ?>
                         </div>
-                        <span><?= $guest->name ?></span>
+                        <span style="color: #fff; font-weight: 500;"><?= $guest->name ?></span>
                     </td>
                     <td><?= $guest->phone ?? '-' ?></td>
                     <td style="font-size: 0.875rem; color: var(--text-muted);"><?= $guest->email ?? '-' ?></td>
@@ -55,9 +55,9 @@
                     </td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <button onclick="location.href='index.php?controller=guest&action=show&id=<?= $guest->id ?>'" title="Xem chi tiết" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-eye"></i></button>
-                            <button title="Sửa" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-edit"></i></button>
-                            <button title="Xóa" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            <a href="index.php?controller=guest&action=show&id=<?= $guest->id ?>" class="glass" title="Xem chi tiết" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-eye"></i></a>
+                            <a href="index.php?controller=guest&action=edit&id=<?= $guest->id ?>" class="glass" title="Sửa" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
+                            <a href="index.php?controller=guest&action=delete&id=<?= $guest->id ?>" class="glass" onclick="return confirm('Xóa khách hàng này?')" title="Xóa" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
                         </div>
                     </td>
                 </tr>

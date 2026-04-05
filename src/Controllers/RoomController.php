@@ -29,6 +29,35 @@ class RoomController extends Controller
         $this->render('rooms.index', $data);
     }
 
+    public function create(): void
+    {
+        $data = [
+            'title' => 'Thêm phòng mới - LuxHome',
+            'activePage' => 'rooms',
+            'pageHeader' => 'Thêm phòng mới vào hệ thống'
+        ];
+
+        $this->render('rooms.create', $data);
+    }
+
+    public function store(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $room = new \App\Models\Room(
+                null,
+                $_POST['name'],
+                $_POST['type'],
+                'Vacant',
+                $_POST['price'],
+                (float)$_POST['electricity_price'],
+                array_map('trim', explode(',', $_POST['utilities']))
+            );
+            $this->roomRepo->create($room);
+        }
+        header('Location: index.php?controller=room');
+        exit;
+    }
+
     public function updateStatus(): void
     {
         $id = (int)($_GET['id'] ?? 0);

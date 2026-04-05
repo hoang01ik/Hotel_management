@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Repositories\IGuestRepository;
 use App\Repositories\SqlGuestRepository;
+use App\Models\Guest;
 
 class GuestController extends Controller
 {
@@ -11,7 +12,6 @@ class GuestController extends Controller
 
     public function __construct()
     {
-        // Defaulting to SQL repository for customer management
         $this->guestRepo = new SqlGuestRepository();
     }
 
@@ -57,5 +57,77 @@ class GuestController extends Controller
         ];
 
         $this->render('guests.show', $data);
+    }
+
+    public function create(): void
+    {
+        $data = [
+            'title' => 'Thêm khách hàng mới - LuxHome',
+            'activePage' => 'guests',
+            'pageHeader' => 'Hồ sơ khách hàng mới'
+        ];
+
+        $this->render('guests.create', $data);
+    }
+
+    public function store(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $guest = new Guest(
+                null,
+                $_POST['name'],
+                $_POST['phone'],
+                $_POST['email'],
+                $_POST['id_card'],
+                $_POST['address'],
+                date('Y-m-d')
+            );
+            $this->guestRepo->create($guest);
+        }
+        header('Location: index.php?controller=guest');
+        exit;
+    }
+
+    public function edit(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $guest = $this->guestRepo->getById($id);
+
+        $data = [
+            'title' => 'Chỉnh sửa khách hàng - LuxHome',
+            'activePage' => 'guests',
+            'pageHeader' => 'Cập nhật thông tin khách hàng',
+            'guest' => $guest
+        ];
+
+        $this->render('guests.edit', $data);
+    }
+
+    public function update(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = (int)$_POST['id'];
+            $guest = $this->guestRepo->getById($id);
+            if ($guest) {
+                $guest->name = $_POST['name'];
+                $guest->phone = $_POST['phone'];
+                $guest->email = $_POST['email'];
+                $guest->id_card = $_POST['id_card'];
+                $guest->address = $_POST['address'];
+                $this->guestRepo->update($guest);
+            }
+        }
+        header('Location: index.php?controller=guest');
+        exit;
+    }
+
+    public function delete(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id > 0) {
+            $this->guestRepo->delete($id);
+        }
+        header('Location: index.php?controller=guest');
+        exit;
     }
 }

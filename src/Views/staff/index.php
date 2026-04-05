@@ -30,18 +30,19 @@
                 <?php foreach ($staff as $member): ?>
                 <tr>
                     <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-muted);">
+                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
                             <?= substr($member->name, 0, 1) ?>
                         </div>
-                        <span><?= $member->name ?></span>
+                        <span style="color: #fff; font-weight: 500;"><?= $member->name ?></span>
                     </td>
-                    <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);"><?= $member->position ?></span></td>
+                    <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary); font-size: 0.65rem; padding: 0.2rem 0.6rem;"><?= $member->position ?></span></td>
+                    <td><?= $member->phone ?></td>
                     <td style="color: #fff; font-weight: 600;"><?= $member->salary ?></td>
                     <td><?= $member->join_date ?></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <button class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-edit"></i></button>
-                            <button class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--danger);"><i class="fas fa-trash"></i></button>
+                            <a href="index.php?controller=staff&action=edit&id=<?= $member->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
+                            <a href="index.php?controller=staff&action=delete&id=<?= $member->id ?>" class="glass" onclick="return confirm('Xóa nhân viên này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
                         </div>
                     </td>
                 </tr>
