@@ -23,31 +23,31 @@
             <nav>
                 <ul class="nav-links">
                     <li class="nav-item">
-                        <a href="index.php?controller=dashboard" class="nav-link <?= $activePage == 'dashboard' ? 'active' : '' ?>">
+                        <a href="/Dashboard/index" class="nav-link <?= ($activePage == 'dashboard' ? 'active' : '') ?>">
                             <i class="fas fa-th-large"></i>
                             <span>Tổng quan</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?controller=room" class="nav-link <?= $activePage == 'rooms' ? 'active' : '' ?>">
+                        <a href="/Room/index" class="nav-link <?= ($activePage == 'rooms' ? 'active' : '') ?>">
                             <i class="fas fa-bed"></i>
                             <span>Phòng & Sơ đồ</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?controller=booking" class="nav-link <?= $activePage == 'bookings' ? 'active' : '' ?>">
+                        <a href="/Booking/index" class="nav-link <?= ($activePage == 'bookings' ? 'active' : '') ?>">
                             <i class="fas fa-calendar-check"></i>
                             <span>Đặt phòng</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?controller=guest" class="nav-link <?= $activePage == 'guests' ? 'active' : '' ?>">
+                        <a href="/Guest/index" class="nav-link <?= ($activePage == 'guests' ? 'active' : '') ?>">
                             <i class="fas fa-user-friends"></i>
                             <span>Khách hàng</span>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.php?controller=staff" class="nav-link <?= $activePage == 'staff' ? 'active' : '' ?>">
+                        <a href="/Staff/index" class="nav-link <?= ($activePage == 'staff' ? 'active' : '') ?>">
                             <i class="fas fa-users-gear"></i>
                             <span>Nhân viên</span>
                         </a>

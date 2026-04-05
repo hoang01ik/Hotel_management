@@ -1,0 +1,9 @@
+RewriteEngine On
+RewriteBase /
+
+# Redirect to index.php if the file/dir doesn't exist
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Map /controller/action/id to index.php?controller=...&action=...&id=...
+RewriteRule ^([^/]+)/?([^/]+)?/?([^/]+)?$ index.php?controller=$1&action=$2&id=$3 [L,QSA]

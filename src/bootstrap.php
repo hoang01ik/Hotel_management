@@ -1,0 +1,35 @@
+<?php
+
+// Manual file includes (instead of autoloader.php)
+
+// Core
+require_once __DIR__ . '/Core/Database.php';
+
+// Models
+require_once __DIR__ . '/Models/Room.php';
+require_once __DIR__ . '/Models/Guest.php';
+require_once __DIR__ . '/Models/Booking.php';
+require_once __DIR__ . '/Models/Staff.php';
+
+// Repositories (Interfaces)
+require_once __DIR__ . '/Repositories/IRoomRepository.php';
+require_once __DIR__ . '/Repositories/IGuestRepository.php';
+require_once __DIR__ . '/Repositories/IBookingRepository.php';
+require_once __DIR__ . '/Repositories/IStaffRepository.php';
+
+// SQL Repositories
+require_once __DIR__ . '/Repositories/SqlRoomRepository.php';
+require_once __DIR__ . '/Repositories/SqlGuestRepository.php';
+require_once __DIR__ . '/Repositories/SqlBookingRepository.php';
+require_once __DIR__ . '/Repositories/SqlStaffRepository.php';
+
+// Controllers (Base then concrete)
+require_once __DIR__ . '/Controllers/Controller.php';
+require_once __DIR__ . '/Controllers/DashboardController.php';
+require_once __DIR__ . '/Controllers/RoomController.php';
+require_once __DIR__ . '/Controllers/GuestController.php';
+require_once __DIR__ . '/Controllers/BookingController.php';
+require_once __DIR__ . '/Controllers/StaffController.php';
+require_once __DIR__ . '/Controllers/ReportController.php';
+
+// Optional: Add staff/report controllers if needed later.

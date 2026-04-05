@@ -55,24 +55,26 @@
             <tbody>
                 <?php foreach ($recentBookings as $booking): ?>
                 <tr>
-                    <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: var(--text-muted);">
-                            <?= substr($booking['guest'], 0, 1) ?>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <div style="width: 28px; height: 28px; border-radius: 50%; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: var(--text-muted);">
+                                <?= substr($booking->guest_name, 0, 1) ?>
+                            </div>
+                            <span><?= $booking->guest_name ?></span>
                         </div>
-                        <span><?= $booking['guest'] ?></span>
                     </td>
-                    <td>Phòng <?= $booking['room'] ?></td>
-                    <td><?= $booking['checkIn'] ?></td>
+                    <td style="font-weight: 600;">P. <?= $booking->room_name ?></td>
+                    <td><?= $booking->check_in ?></td>
                     <td>
                         <?php 
-                        $badgeClass = match($booking['status']) {
-                            'Checked In' => 'badge-success',
+                        $badgeClass = match($booking->status) {
                             'Confirmed' => 'badge-warning',
-                            'Stayover' => 'badge-success',
+                            'CheckedIn' => 'badge-success',
+                            'Stayover' => 'badge-info',
                             default => ''
                         };
                         ?>
-                        <span class="badge <?= $badgeClass ?>"><?= $booking['status'] ?></span>
+                        <span class="badge <?= $badgeClass ?>"><?= $booking->status ?></span>
                     </td>
                     <td>
                         <button class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-ellipsis-h"></i></button>

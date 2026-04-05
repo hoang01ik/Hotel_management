@@ -1,8 +1,6 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <!-- Search Bar -->
-    <form action="index.php" method="GET" class="glass" style="display: flex; gap: 0.5rem; padding: 0.5rem 1rem; width: 400px; border-radius: 0.75rem;">
-        <input type="hidden" name="controller" value="guest">
-        <input type="hidden" name="action" value="search">
+    <form action="/Guest/search" method="GET" class="glass" style="display: flex; gap: 0.5rem; padding: 0.5rem 1rem; width: 400px; border-radius: 0.75rem;">
         <i class="fas fa-search" style="color: var(--text-muted); align-self: center;"></i>
         <input type="text" name="q" placeholder="Tìm tên hoặc số điện thoại..." style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 0.875rem;">
         <button type="submit" style="display: none;"></button>

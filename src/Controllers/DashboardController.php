@@ -6,21 +6,33 @@ class DashboardController extends Controller
 {
     public function index(): void
     {
+        $roomRepo = new \App\Repositories\SqlRoomRepository();
+        $bookingRepo = new \App\Repositories\SqlBookingRepository();
+        
+        $rooms = $roomRepo->getAll();
+        $bookings = $bookingRepo->getAll();
+        
+        $occupiedCount = 0;
+        foreach ($rooms as $r) {
+            if ($r->status === 'Occupied') $occupiedCount++;
+        }
+        
+        $totalRevenue = 0;
+        foreach ($bookings as $b) {
+            $totalRevenue += $b->total_price;
+        }
+
         $data = [
             'title' => 'Tổng quan - LuxHome',
             'activePage' => 'dashboard',
             'pageHeader' => 'Dashboard Tổng quan',
             'stats' => [
-                'totalRooms' => 120,
-                'occupiedRooms' => 85,
-                'availableRooms' => 35,
-                'dailyRevenue' => '5,250,500 ₫'
+                'totalRooms' => count($rooms),
+                'occupiedRooms' => $occupiedCount,
+                'availableRooms' => count($rooms) - $occupiedCount,
+                'dailyRevenue' => number_format($totalRevenue) . " ₫"
             ],
-            'recentBookings' => [
-                ['guest' => 'Nguyễn Văn A', 'room' => '101', 'checkIn' => '2026-04-05', 'status' => 'Checked In'],
-                ['guest' => 'Trần Thị B', 'room' => '205', 'checkIn' => '2026-04-05', 'status' => 'Confirmed'],
-                ['guest' => 'Lê Văn C', 'room' => '312', 'checkIn' => '2026-04-04', 'status' => 'Stayover'],
-            ]
+            'recentBookings' => array_slice($bookings, 0, 5) // Last 5
         ];
 
         $this->render('dashboard.index', $data);
