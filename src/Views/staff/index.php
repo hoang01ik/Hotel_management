@@ -36,8 +36,7 @@
                         <span><?= $member->name ?></span>
                     </td>
                     <td><span class="badge" style="background: rgba(99, 102, 241, 0.1); color: var(--primary);"><?= $member->position ?></span></td>
-                    <td><?= $member->phone ?></td>
-                    <td style="color: var(--accent); font-weight: 600;"><?= $member->salary ?></td>
+                    <td style="color: #fff; font-weight: 600;"><?= $member->salary ?></td>
                     <td><?= $member->join_date ?></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">

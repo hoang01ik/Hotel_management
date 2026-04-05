@@ -25,8 +25,49 @@
     </div>
 </div>
 
-<div class="glass" style="padding: 2rem; margin-top: 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px;">
-    <i class="fas fa-chart-pie" style="font-size: 5rem; color: var(--text-muted); margin-bottom: 2rem; opacity: 0.2;"></i>
-    <h2 style="font-weight: 500; color: var(--text-muted);">Biểu đồ đang được xử lý...</h2>
-    <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 1rem;">Hệ thống đang thu thập thêm dữ liệu để hiển thị biểu đồ trực quan.</p>
+<div class="glass" style="padding: 2rem; margin-top: 2rem; min-height: 400px;">
+    <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 2rem; color: #fff;">Phân tích doanh thu hàng tháng</h3>
+    <canvas id="revenueChart" style="max-height: 350px;"></canvas>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+                datasets: [{
+                    label: 'Doanh thu (Triệu VNĐ)',
+                    data: [12, 19, 15, 25, 22, 30],
+                    borderColor: '#4f46e5',
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#4f46e5'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#94a3b8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94a3b8' }
+                    }
+                }
+            }
+        });
+    });
+</script>

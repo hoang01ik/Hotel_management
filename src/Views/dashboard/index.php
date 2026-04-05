@@ -25,7 +25,7 @@
     <div class="stat-card glass">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <span class="stat-label">Phòng trống</span>
-            <i class="fas fa-door-open" style="color: var(--accent); font-size: 1.25rem;"></i>
+            <i class="fas fa-door-open" style="color: var(--primary); font-size: 1.25rem;"></i>
         </div>
         <span class="stat-value"><?= $stats['availableRooms'] ?></span>
         <div class="stat-trend trend-down">
@@ -36,20 +36,20 @@
     <div class="stat-card glass">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <span class="stat-label">Doanh thu</span>
-            <i class="fas fa-wallet" style="color: var(--warning); font-size: 1.25rem;"></i>
+            <i class="fas fa-dollar-sign" style="color: var(--warning); font-size: 1.25rem;"></i>
         </div>
         <span class="stat-value"><?= $stats['dailyRevenue'] ?></span>
-        <div class="stat-trend trend-up">
-            <i class="fas fa-caret-up"></i>
-            <span>+12% so với hôm qua</span>
+        <div style="display: flex; align-items: center; gap: 0.25rem; font-size: 0.75rem; color: var(--success); font-weight: 600; margin-top: 0.5rem;">
+            <i class="fas fa-arrow-up"></i>
+            <span>+12.4%</span>
         </div>
     </div>
 </div>
 
 <!-- Main Activity -->
-<div class="glass" style="padding: 2.5rem; margin-top: 2rem;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 700; font-family: 'Outfit', sans-serif;">Đặt phòng gần đây</h2>
+<div class="glass" style="padding: 1.5rem; margin-top: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 style="font-size: 1.1rem; font-weight: 700; color: #fff;">Đặt phòng gần đây</h2>
         <a href="index.php?controller=booking" style="color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 600;">Xem tất cả <i class="fas fa-arrow-right" style="font-size: 0.75rem; margin-left: 0.25rem;"></i></a>
     </div>
 

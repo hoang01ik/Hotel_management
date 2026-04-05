@@ -9,22 +9,19 @@
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
 </head>
 <body>
-    <div class="blob" style="top: -200px; left: -200px;"></div>
-    <div class="blob" style="bottom: -200px; right: -200px;"></div>
-
     <div class="app-container">
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-brand">
-                <i class="fas fa-hotel gradient-text" style="font-size: 2.5rem; margin-right: 0.5rem;"></i>
-                <span class="gradient-text">LUXHOME</span>
+                <i class="fas fa-hotel" style="font-size: 1.5rem; color: var(--primary);"></i>
+                <span>LUXHOME</span>
             </div>
             
             <nav>
                 <ul class="nav-links">
                     <li class="nav-item">
                         <a href="index.php?controller=dashboard" class="nav-link <?= ($activePage == 'dashboard' ? 'active' : '') ?>">
-                            <i class="fas fa-columns"></i>
+                            <i class="fas fa-chart-line"></i>
                             <span>Tổng quan</span>
                         </a>
                     </li>
@@ -36,31 +33,31 @@
                     </li>
                     <li class="nav-item">
                         <a href="index.php?controller=booking" class="nav-link <?= ($activePage == 'bookings' ? 'active' : '') ?>">
-                            <i class="fas fa-calendar-check"></i>
+                            <i class="fas fa-calendar-alt"></i>
                             <span>Đặt phòng</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="index.php?controller=guest" class="nav-link <?= ($activePage == 'guests' ? 'active' : '') ?>">
-                            <i class="fas fa-user-friends"></i>
+                            <i class="fas fa-users"></i>
                             <span>Khách hàng</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="index.php?controller=staff" class="nav-link <?= ($activePage == 'staff' ? 'active' : '') ?>">
-                            <i class="fas fa-id-badge"></i>
+                            <i class="fas fa-user-tie"></i>
                             <span>Nhân viên</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="index.php?controller=inventory" class="nav-link <?= ($activePage == 'inventory' ? 'active' : '') ?>">
-                            <i class="fas fa-warehouse"></i>
+                            <i class="fas fa-boxes"></i>
                             <span>Kho & Vật tư</span>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="index.php?controller=report" class="nav-link <?= ($activePage == 'reports' ? 'active' : '') ?>">
-                            <i class="fas fa-chart-pie"></i>
+                            <i class="fas fa-file-invoice-dollar"></i>
                             <span>Báo cáo</span>
                         </a>
                     </li>
@@ -70,21 +67,20 @@
 
         <!-- Main Content -->
         <main class="main-content">
-            <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem;">
+            <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem;">
                 <div>
-                    <span style="color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 500;">Hành chính</span>
-                    <h1 style="font-weight: 700; font-size: 2.25rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem;"><?= $pageHeader ?? 'Bảng điều khiển' ?></h1>
+                    <span style="color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">Hệ thống quản lý</span>
+                    <h1 style="font-weight: 700; font-size: 1.75rem; margin-top: 0.25rem;"><?= $pageHeader ?? 'Bảng điều khiển' ?></h1>
                 </div>
                 
-                <div class="glass" style="padding: 0.6rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; border-radius: 1.5rem;">
-                    <div style="width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: bold; color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                <div class="glass" style="padding: 0.5rem 1rem; display: flex; align-items: center; gap: 0.75rem; cursor: pointer; border-radius: 0.5rem;">
+                    <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
                         AD
                     </div>
                     <div style="display: flex; flex-direction: column;">
-                        <span style="font-weight: 600; font-size: 0.9rem;">Admin Lux</span>
-                        <span style="font-size: 0.7rem; color: var(--text-muted);">Quản trị viên</span>
+                        <span style="font-weight: 600; font-size: 0.85rem;">Admin Lux</span>
+                        <span style="font-size: 0.775rem; color: var(--text-muted);">Quản trị viên</span>
                     </div>
-                    <i class="fas fa-chevron-down" style="font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem;"></i>
                 </div>
             </header>
 

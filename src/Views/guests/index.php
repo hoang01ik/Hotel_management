@@ -39,7 +39,7 @@
                 <?php foreach ($guests as $guest): ?>
                 <tr>
                     <td style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold;">
+                        <div style="width: 32px; height: 32px; border-radius: 4px; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; color: #fff;">
                             <?= substr($guest->name, 0, 1) ?>
                         </div>
                         <span><?= $guest->name ?></span>

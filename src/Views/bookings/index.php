@@ -41,7 +41,7 @@
                     <td style="font-weight: 600;">P. <?= $booking->room_name ?></td>
                     <td><?= $booking->check_in ?></td>
                     <td><?= $booking->check_out ?></td>
-                    <td style="color: var(--accent); font-weight: 500;"><?= number_format($booking->total_price) ?> ₫</td>
+                    <td style="color: #059669; font-weight: 500;"><?= number_format($booking->total_price) ?> ₫</td>
                     <td>
                         <?php 
                         $badgeClass = match($booking->status) {
