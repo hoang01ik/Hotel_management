@@ -1,3 +1,5 @@
+<?php
+
 require_once __DIR__ . '/../src/autoloader.php';
 
 // Get controller and action from URL (default to Dashboard/index)
