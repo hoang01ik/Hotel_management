@@ -1,0 +1,256 @@
+{
+  "title": "Hotel Management System",
+  "overview": {
+    "description": "Detailed hotel operations and role-based permissions.",
+    "core_process_groups": [
+      "booking_and_arrival",
+      "stay_operations_and_services",
+      "payment_and_checkout",
+      "staff_and_asset_management",
+      "reporting_and_internal_control"
+    ]
+  },
+  "processes": {
+    "booking": {
+      "name": "Booking",
+      "steps": [
+        "Receive booking request (walk-in, phone, website, OTA).",
+        "Collect basic info (check-in/out dates, nights, guests, room type).",
+        "Check availability by date and room type.",
+        "Quote price and explain cancellation policy.",
+        "Confirm guest details (name, phone, email, ID).",
+        "Create reservation with price, room type, special requests.",
+        "Collect deposit if required and set status to Reserved.",
+        "Send booking confirmation (email/SMS/OTA)."
+      ]
+    },
+    "check_in": {
+      "name": "Check-in",
+      "steps": [
+        "Welcome guest at front desk.",
+        "Verify reservation and identity documents.",
+        "Confirm room readiness.",
+        "Collect deposit or verify guarantee if needed.",
+        "Have guest sign house rules and stay details.",
+        "Hand over room key and explain services.",
+        "Update room status to Checked-in."
+      ]
+    },
+    "stay": {
+      "name": "During Stay",
+      "steps": [
+        "Track service requests (food, laundry, spa, transport).",
+        "Log incidents and notify relevant departments.",
+        "Post incidental charges to guest account.",
+        "Handle room change if needed (confirm and update old/new rooms).",
+        "Maintain audit trail for key actions."
+      ]
+    },
+    "check_out": {
+      "name": "Check-out",
+      "steps": [
+        "Receive check-out request.",
+        "Consolidate charges (room + services).",
+        "Apply discounts/vouchers/corporate contracts if applicable.",
+        "Collect payment and confirm settlement.",
+        "Return deposit if conditions are met.",
+        "Issue invoice/receipt.",
+        "Update room status to Needs Cleaning."
+      ]
+    },
+    "housekeeping": {
+      "name": "Housekeeping",
+      "steps": [
+        "Receive room cleaning list from front office/manager.",
+        "Inspect room and record handover condition.",
+        "Clean room per standards (bed, bathroom, amenities).",
+        "Restock consumables.",
+        "Report incidents or missing items.",
+        "Update room status to Ready."
+      ]
+    },
+    "maintenance": {
+      "name": "Maintenance",
+      "steps": [
+        "Receive maintenance request.",
+        "Assess severity and prioritize.",
+        "Lock room or set temporary measures if required.",
+        "Perform repairs.",
+        "Update completion status and record costs.",
+        "Reopen room and set status to Ready."
+      ]
+    },
+    "cancellation_no_show": {
+      "name": "Cancellation / No-show",
+      "steps": [
+        "Receive cancellation or no-show notice.",
+        "Check cancellation policy.",
+        "Calculate fee or refund if applicable.",
+        "Update reservation status to Cancelled or No-show.",
+        "Release inventory back to sales channels."
+      ]
+    },
+    "inventory": {
+      "name": "Inventory and Supplies",
+      "steps": [
+        "Create inbound record for new stock.",
+        "Allocate supplies to departments.",
+        "Record outbound usage by requisition.",
+        "Perform periodic stock checks and reconciliation.",
+        "Report inventory levels and minimum stock alerts."
+      ]
+    },
+    "end_of_day_report": {
+      "name": "End of Day Report",
+      "steps": [
+        "Close front desk revenue.",
+        "Reconcile payments and cash.",
+        "Summarize occupancy.",
+        "Summarize incidents and key notes.",
+        "Send report to management."
+      ]
+    }
+  },
+  "roles": {
+    "hotel_owner": {
+      "name": "Hotel Owner",
+      "permissions": [
+        "Full system administration.",
+        "Access all financial and operational reports.",
+        "Approve pricing and promotion policies.",
+        "Create and revoke senior management access.",
+        "Access all transaction history."
+      ]
+    },
+    "general_manager": {
+      "name": "General Manager",
+      "permissions": [
+        "Operate the hotel end-to-end.",
+        "Approve large bookings or corporate contracts.",
+        "Manage department heads.",
+        "Adjust pricing within allowed limits.",
+        "View daily/weekly/monthly summary reports."
+      ]
+    },
+    "front_office_manager": {
+      "name": "Front Office Manager",
+      "permissions": [
+        "Create, edit, cancel reservations.",
+        "Check-in, check-out, extend stays.",
+        "Manage room pricing within allowed limits.",
+        "Update guest profiles.",
+        "View guest balances and stay history."
+      ]
+    },
+    "front_desk_staff": {
+      "name": "Front Desk Staff",
+      "permissions": [
+        "Create new reservations and update details.",
+        "Perform check-in/check-out per procedure.",
+        "Record service requests and incidentals.",
+        "Print pro-forma invoices.",
+        "Cannot delete completed transactions."
+      ]
+    },
+    "housekeeping_manager": {
+      "name": "Housekeeping Manager",
+      "permissions": [
+        "Manage room status and cleaning schedules.",
+        "Assign housekeeping staff.",
+        "Record room issues and damages.",
+        "Update room status after cleaning.",
+        "Inventory room supplies."
+      ]
+    },
+    "housekeeping_staff": {
+      "name": "Housekeeping Staff",
+      "permissions": [
+        "Update cleaning results.",
+        "Report incidents and losses.",
+        "Cannot edit booking data.",
+        "Cannot access room pricing."
+      ]
+    },
+    "service_manager": {
+      "name": "F&B and Service Manager",
+      "permissions": [
+        "Manage menus, pricing, and promotions.",
+        "Record and charge services.",
+        "Report service revenue.",
+        "Assign service staff."
+      ]
+    },
+    "accounting": {
+      "name": "Accounting",
+      "permissions": [
+        "Manage receivables and payment methods.",
+        "Reconcile revenue and costs.",
+        "Issue financial invoices.",
+        "Investigate abnormal transactions.",
+        "Close daily/monthly books."
+      ]
+    },
+    "marketing_sales": {
+      "name": "Marketing / Sales",
+      "permissions": [
+        "Create promotions.",
+        "Manage sales channels and corporate contracts.",
+        "Track channel performance.",
+        "Access channel revenue reports."
+      ]
+    },
+    "engineering_maintenance": {
+      "name": "Engineering and Maintenance",
+      "permissions": [
+        "Receive and handle maintenance requests.",
+        "Update repair status.",
+        "Track maintenance costs.",
+        "Report equipment condition."
+      ]
+    }
+  },
+  "functional_permissions": {
+    "room_management": [
+      "View room layout.",
+      "Update room status.",
+      "Change room type and pricing.",
+      "Lock rooms for maintenance."
+    ],
+    "reservation_management": [
+      "Create/edit reservations.",
+      "Cancel reservations based on policy.",
+      "Manage deposits and terms.",
+      "Group reservations."
+    ],
+    "guest_management": [
+      "Store guest profiles.",
+      "Stay history and preferences.",
+      "Internal notes and ratings."
+    ],
+    "payments_and_invoicing": [
+      "Add incidental services.",
+      "Apply discounts and vouchers.",
+      "Issue invoices and receipts.",
+      "Refunds per policy."
+    ],
+    "reporting": [
+      "Revenue reports.",
+      "Occupancy reports.",
+      "Guest reports.",
+      "Service reports."
+    ]
+  },
+  "controls_and_compliance": [
+    "Audit logs (who, when, what changed).",
+    "Lock accounts after repeated failed logins.",
+    "Principle of least privilege.",
+    "Regular data backups.",
+    "Deletion rights limited to senior roles."
+  ],
+  "notes": [
+    "Adjust roles to hotel size.",
+    "Each permission should have a clear description in the system.",
+    "Define approval flows for discounts, refunds, and large payments.",
+    "Reports should be access-controlled by confidentiality level."
+  ]
+}

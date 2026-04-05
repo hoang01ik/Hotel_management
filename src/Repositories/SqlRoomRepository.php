@@ -81,6 +81,12 @@ class SqlRoomRepository implements IRoomRepository
         ]);
     }
 
+    public function updateStatus(int $id, string $status): void
+    {
+        $stmt = $this->db->prepare("UPDATE rooms SET status = ? WHERE id = ?");
+        $stmt->execute([$status, $id]);
+    }
+
     public function delete(int $id): void
     {
         $stmt = $this->db->prepare("DELETE FROM rooms WHERE id = ?");

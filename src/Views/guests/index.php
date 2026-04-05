@@ -1,10 +1,12 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <!-- Search Bar -->
-    <form action="/Guest/search" method="GET" class="glass" style="display: flex; gap: 0.5rem; padding: 0.5rem 1rem; width: 400px; border-radius: 0.75rem;">
-        <i class="fas fa-search" style="color: var(--text-muted); align-self: center;"></i>
-        <input type="text" name="q" placeholder="Tìm tên hoặc số điện thoại..." style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 0.875rem;">
-        <button type="submit" style="display: none;"></button>
-    </form>
+<form action="index.php" method="GET" class="glass" style="display: flex; gap: 0.5rem; padding: 0.5rem 1rem; width: 400px; border-radius: 0.75rem;">
+    <input type="hidden" name="controller" value="guest">
+    <input type="hidden" name="action" value="search">
+    <i class="fas fa-search" style="color: var(--text-muted); align-self: center;"></i>
+    <input type="text" name="q" placeholder="Tìm tên hoặc số điện thoại..." style="flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 0.875rem;">
+    <button type="submit" style="display: none;"></button>
+</form>
     
     <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
         <i class="fas fa-user-plus"></i> Thêm khách mới
@@ -53,7 +55,7 @@
                     </td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <button title="Xem chi tiết" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-eye"></i></button>
+                            <button onclick="location.href='index.php?controller=guest&action=show&id=<?= $guest->id ?>'" title="Xem chi tiết" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-eye"></i></button>
                             <button title="Sửa" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--text-muted);"><i class="fas fa-edit"></i></button>
                             <button title="Xóa" class="glass" style="padding: 0.5rem; border: none; cursor: pointer; color: var(--danger);"><i class="fas fa-trash"></i></button>
                         </div>

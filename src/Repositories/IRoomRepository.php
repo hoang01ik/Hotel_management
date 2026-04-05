@@ -10,5 +10,6 @@ interface IRoomRepository
     public function getById(int $id): ?Room;
     public function create(Room $room): void;
     public function update(Room $room): void;
+    public function updateStatus(int $id, string $status): void;
     public function delete(int $id): void;
 }

@@ -1,7 +1,10 @@
 <!-- Stats Grid -->
 <div class="stats-grid">
     <div class="stat-card glass">
-        <span class="stat-label">Tổng số phòng</span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <span class="stat-label">Tổng số phòng</span>
+            <i class="fas fa-bed" style="color: var(--primary); font-size: 1.25rem;"></i>
+        </div>
         <span class="stat-value"><?= $stats['totalRooms'] ?></span>
         <div class="stat-trend trend-up">
             <i class="fas fa-caret-up"></i>
@@ -9,7 +12,10 @@
         </div>
     </div>
     <div class="stat-card glass">
-        <span class="stat-label">Phòng đang có khách</span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <span class="stat-label">Đang có khách</span>
+            <i class="fas fa-user-check" style="color: var(--success); font-size: 1.25rem;"></i>
+        </div>
         <span class="stat-value"><?= $stats['occupiedRooms'] ?></span>
         <div class="stat-trend trend-up">
             <i class="fas fa-caret-up"></i>
@@ -17,7 +23,10 @@
         </div>
     </div>
     <div class="stat-card glass">
-        <span class="stat-label">Phòng trống</span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <span class="stat-label">Phòng trống</span>
+            <i class="fas fa-door-open" style="color: var(--accent); font-size: 1.25rem;"></i>
+        </div>
         <span class="stat-value"><?= $stats['availableRooms'] ?></span>
         <div class="stat-trend trend-down">
             <i class="fas fa-caret-down"></i>
@@ -25,7 +34,10 @@
         </div>
     </div>
     <div class="stat-card glass">
-        <span class="stat-label">Doanh thu hôm nay</span>
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <span class="stat-label">Doanh thu</span>
+            <i class="fas fa-wallet" style="color: var(--warning); font-size: 1.25rem;"></i>
+        </div>
         <span class="stat-value"><?= $stats['dailyRevenue'] ?></span>
         <div class="stat-trend trend-up">
             <i class="fas fa-caret-up"></i>
@@ -35,10 +47,10 @@
 </div>
 
 <!-- Main Activity -->
-<div class="glass" style="padding: 2rem; margin-top: 2rem;">
+<div class="glass" style="padding: 2.5rem; margin-top: 2rem;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-        <h2 style="font-size: 1.25rem; font-weight: 600;">Đặt phòng gần đây</h2>
-        <a href="/bookings" style="color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 500;">Xem tất cả</a>
+        <h2 style="font-size: 1.25rem; font-weight: 700; font-family: 'Outfit', sans-serif;">Đặt phòng gần đây</h2>
+        <a href="index.php?controller=booking" style="color: var(--primary); text-decoration: none; font-size: 0.875rem; font-weight: 600;">Xem tất cả <i class="fas fa-arrow-right" style="font-size: 0.75rem; margin-left: 0.25rem;"></i></a>
     </div>
 
     <div class="table-container">

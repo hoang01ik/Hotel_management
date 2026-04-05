@@ -43,4 +43,19 @@ class GuestController extends Controller
 
         $this->render('guests.index', $data);
     }
+
+    public function show(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $guest = $this->guestRepo->getById($id);
+
+        $data = [
+            'title' => 'Thông tin khách hàng: ' . $guest?->name . ' - LuxHome',
+            'activePage' => 'guests',
+            'pageHeader' => 'Hồ sơ lưu trú',
+            'guest' => $guest
+        ];
+
+        $this->render('guests.show', $data);
+    }
 }

@@ -31,5 +31,6 @@ require_once __DIR__ . '/Controllers/GuestController.php';
 require_once __DIR__ . '/Controllers/BookingController.php';
 require_once __DIR__ . '/Controllers/StaffController.php';
 require_once __DIR__ . '/Controllers/ReportController.php';
+require_once __DIR__ . '/Controllers/InventoryController.php';
 
 // Optional: Add staff/report controllers if needed later.

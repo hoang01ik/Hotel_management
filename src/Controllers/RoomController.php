@@ -28,4 +28,66 @@ class RoomController extends Controller
 
         $this->render('rooms.index', $data);
     }
+
+    public function updateStatus(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $status = $_GET['status'] ?? 'Vacant';
+
+        if ($id > 0) {
+            $this->roomRepo->updateStatus($id, $status);
+        }
+
+        header('Location: index.php?controller=room');
+        exit;
+    }
+
+    public function edit(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $room = $this->roomRepo->getById($id);
+
+        $data = [
+            'title' => 'Chỉnh sửa phòng ' . $room?->name . ' - LuxHome',
+            'activePage' => 'rooms',
+            'pageHeader' => 'Chỉnh sửa thông tin phòng',
+            'room' => $room
+        ];
+
+        $this->render('rooms.edit', $data);
+    }
+
+    public function update(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            header('Location: index.php?controller=room');
+            exit;
+        }
+
+        $id = (int)$_POST['id'];
+        $room = $this->roomRepo->getById($id);
+        
+        if ($room) {
+            $room->name = $_POST['name'];
+            $room->type = $_POST['type'];
+            $room->price = $_POST['price'];
+            $room->electricity_price = (float)$_POST['electricity_price'];
+            $room->utilities = array_map('trim', explode(',', $_POST['utilities']));
+
+            $this->roomRepo->update($room);
+        }
+
+        header('Location: index.php?controller=room');
+        exit;
+    }
+
+    public function delete(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        if ($id > 0) {
+            $this->roomRepo->delete($id);
+        }
+        header('Location: index.php?controller=room');
+        exit;
+    }
 }
