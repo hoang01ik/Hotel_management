@@ -49,7 +49,6 @@ class RoomController extends Controller
                 $_POST['type'],
                 'Vacant',
                 $_POST['price'],
-                (float)$_POST['electricity_price'],
                 array_map('trim', explode(',', $_POST['utilities']))
             );
             $this->roomRepo->create($room);
@@ -100,7 +99,6 @@ class RoomController extends Controller
             $room->name = $_POST['name'];
             $room->type = $_POST['type'];
             $room->price = $_POST['price'];
-            $room->electricity_price = (float)$_POST['electricity_price'];
             $room->utilities = array_map('trim', explode(',', $_POST['utilities']));
 
             $this->roomRepo->update($room);

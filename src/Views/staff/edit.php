@@ -1,5 +1,5 @@
 <div class="glass" style="max-width: 600px; margin: 0 auto; padding: 2rem; border-radius: 8px; border: 1px solid var(--border-light);">
-    <form action="index.php?controller=staff&action=update" method="POST">
+    <form action="/index.php?controller=staff&action=update" method="POST">
         <input type="hidden" name="id" value="<?= $member->id ?>">
         
         <div style="display: flex; flex-direction: column; gap: 1.25rem;">

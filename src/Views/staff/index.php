@@ -1,6 +1,6 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <h2 style="font-size: 1.25rem; font-weight: 600;">Danh sách nhân sự</h2>
-    <button class="glass" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 0.75rem; font-weight: 600; cursor: pointer;">
+    <button class="btn-premium" onclick="location.href='/index.php?controller=staff&action=create'" style="padding: 0.75rem 1.5rem; background: var(--primary); color: #fff; border: none; border-radius: 4px; font-weight: 600; cursor: pointer;">
         <i class="fas fa-plus"></i> Thêm nhân viên
     </button>
 </div>
@@ -41,8 +41,8 @@
                     <td><?= $member->join_date ?></td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <a href="index.php?controller=staff&action=edit&id=<?= $member->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
-                            <a href="index.php?controller=staff&action=delete&id=<?= $member->id ?>" class="glass" onclick="return confirm('Xóa nhân viên này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
+                            <a href="/index.php?controller=staff&action=edit&id=<?= $member->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
+                            <a href="/index.php?controller=staff&action=delete&id=<?= $member->id ?>" class="glass" onclick="return confirm('Xóa nhân viên này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
                         </div>
                     </td>
                 </tr>

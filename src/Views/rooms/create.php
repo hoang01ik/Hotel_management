@@ -1,5 +1,5 @@
 <div class="glass" style="max-width: 600px; margin: 0 auto; padding: 2.5rem; border-radius: 8px; border: 1px solid var(--border-light);">
-    <form action="index.php?controller=room&action=store" method="POST">
+    <form action="/index.php?controller=room&action=store" method="POST">
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div>
                 <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Tên phòng / Số phòng</label>
@@ -16,15 +16,9 @@
                 </select>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
-                <div>
-                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Giá đêm (VNĐ)</label>
-                    <input type="text" name="price" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
-                </div>
-                <div>
-                    <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Giá điện (/kWh)</label>
-                    <input type="number" step="0.01" name="electricity_price" value="3500" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
-                </div>
+            <div>
+                <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Giá đêm (VNĐ)</label>
+                <input type="text" name="price" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border: 1px solid var(--border-light); border-radius: 4px; color: #fff;">
             </div>
 
             <div>

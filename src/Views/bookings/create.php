@@ -1,5 +1,5 @@
 <div class="glass" style="max-width: 800px; margin: 0 auto; padding: 3rem; border-radius: 2rem;">
-    <form action="index.php?controller=booking&action=store" method="POST">
+    <form action="/index.php?controller=booking&action=store" method="POST">
         <input type="hidden" name="room_id" value="<?= $room->id ?>">
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">

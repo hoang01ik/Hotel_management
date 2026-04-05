@@ -28,7 +28,6 @@ class SqlRoomRepository implements IRoomRepository
                 $row['type'],
                 $row['status'],
                 $row['price'],
-                (float)($row['electricity_price'] ?? 0.0),
                 json_decode($row['utilities'] ?? '[]', true)
             );
         }
@@ -49,33 +48,30 @@ class SqlRoomRepository implements IRoomRepository
             $row['type'],
             $row['status'],
             $row['price'],
-            (float)($row['electricity_price'] ?? 0.0),
             json_decode($row['utilities'] ?? '[]', true)
         );
     }
 
     public function create(Room $room): void
     {
-        $stmt = $this->db->prepare("INSERT INTO rooms (name, type, status, price, electricity_price, utilities) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO rooms (name, type, status, price, utilities) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute([
             $room->name,
             $room->type,
             $room->status,
             $room->price,
-            $room->electricity_price,
             json_encode($room->utilities)
         ]);
     }
 
     public function update(Room $room): void
     {
-        $stmt = $this->db->prepare("UPDATE rooms SET name = ?, type = ?, status = ?, price = ?, electricity_price = ?, utilities = ? WHERE id = ?");
+        $stmt = $this->db->prepare("UPDATE rooms SET name = ?, type = ?, status = ?, price = ?, utilities = ? WHERE id = ?");
         $stmt->execute([
             $room->name, 
             $room->type, 
             $room->status, 
             $room->price, 
-            $room->electricity_price, 
             json_encode($room->utilities), 
             $room->id
         ]);

@@ -5,7 +5,7 @@
         <button class="nav-link" style="padding: 0.5rem 1rem; border: none; border-radius: 4px;">Phòng đôi</button>
         <button class="nav-link" style="padding: 0.5rem 1rem; border: none; border-radius: 4px;">VIP Suite</button>
     </div>
-    <button class="btn-premium" style="background: var(--primary); border: none; border-radius: 4px; padding: 0.6rem 1.25rem;">
+    <button class="btn-premium" onclick="location.href='/index.php?controller=room&action=create'" style="background: var(--primary); border: none; border-radius: 4px; padding: 0.6rem 1.25rem;">
         <i class="fas fa-plus"></i> Thêm phòng mới
     </button>
 </div>
@@ -39,10 +39,6 @@
         </div>
 
         <div style="padding-top: 0.5rem; border-top: 1px solid var(--border-light);">
-             <div style="color: var(--text-muted); font-size: 0.8rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-                <i class="fas fa-bolt" style="color: var(--warning); font-size: 0.7rem;"></i> 
-                <span>Điện: <b style="color: #fff;"><?= number_format($room->electricity_price) ?> ₫</b></span>
-             </div>
              <!-- Utilities -->
              <div style="display: flex; flex-wrap: wrap; gap: 0.25rem;">
                 <?php foreach ($room->utilities as $utility): ?>
@@ -58,11 +54,11 @@
 
         <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
             <?php if($room->status == 'Vacant'): ?>
-            <button class="btn-premium" onclick="location.href='index.php?controller=booking&action=create&room_id=<?= $room->id ?>'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--primary); border-radius: 4px;">ĐẶT PHÒNG</button>
+            <button class="btn-premium" onclick="location.href='/index.php?controller=booking&action=create&room_id=<?= $room->id ?>'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--primary); border-radius: 4px;">ĐẶT PHÒNG</button>
             <?php elseif($room->status == 'Cleaning'): ?>
-            <button class="btn-premium" onclick="location.href='index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--success); border-radius: 4px;">HOÀN TẤT</button>
+            <button class="btn-premium" onclick="location.href='/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; background: var(--success); border-radius: 4px;">HOÀN TẤT</button>
             <?php else: ?>
-            <button class="glass" onclick="location.href='index.php?controller=booking&action=index'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; color: #cbd5e1; border-color: var(--border-light); border-radius: 4px; background: transparent;">CHI TIẾT</button>
+            <button class="glass" onclick="location.href='/index.php?controller=booking&action=index'" style="flex: 1; justify-content: center; font-size: 0.8rem; height: 38px; color: #cbd5e1; border-color: var(--border-light); border-radius: 4px; background: transparent;">CHI TIẾT</button>
             <?php endif; ?>
             <button class="glass" style="width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); cursor: pointer; color: var(--text-muted); border-radius: 4px; background: transparent;"><i class="fas fa-ellipsis-v"></i></button>
         </div>

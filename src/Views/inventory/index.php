@@ -13,7 +13,7 @@
         </div>
     </div>
     <div class="glass" style="padding: 1.5rem; display: flex; align-items: center; justify-content: center;">
-        <button class="btn-premium" onclick="location.href='index.php?controller=inventory&action=create'" style="background: var(--primary); border: none; border-radius: 4px; padding: 0.75rem 1.5rem;">
+        <button class="btn-premium" onclick="location.href='/index.php?controller=inventory&action=create'" style="background: var(--primary); border: none; border-radius: 4px; padding: 0.75rem 1.5rem;">
             <i class="fas fa-plus"></i> Nhập kho mới
         </button>
     </div>
@@ -48,8 +48,8 @@
                     </td>
                     <td>
                         <div style="display: flex; gap: 0.5rem;">
-                            <a href="index.php?controller=inventory&action=edit&id=<?= $item->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
-                            <a href="index.php?controller=inventory&action=delete&id=<?= $item->id ?>" class="glass" onclick="return confirm('Xóa vật tư này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
+                            <a href="/index.php?controller=inventory&action=edit&id=<?= $item->id ?>" class="glass" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--primary);"><i class="fas fa-edit"></i></a>
+                            <a href="/index.php?controller=inventory&action=delete&id=<?= $item->id ?>" class="glass" onclick="return confirm('Xóa vật tư này?')" style="padding: 0.5rem; border: 1px solid var(--border-light); border-radius: 4px; color: var(--danger);"><i class="fas fa-trash"></i></a>
                         </div>
                     </td>
                 </tr>

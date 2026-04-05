@@ -1,5 +1,5 @@
 <div class="glass" style="max-width: 700px; margin: 0 auto; padding: 2.5rem; border-radius: 8px; border: 1px solid var(--border-light);">
-    <form action="index.php?controller=guest&action=store" method="POST">
+    <form action="/index.php?controller=guest&action=store" method="POST">
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
             <div>
                 <label style="display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; color: #94a3b8;">Họ và tên khách hàng</label>

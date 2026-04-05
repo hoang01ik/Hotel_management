@@ -1,5 +1,5 @@
 <div class="glass" style="max-width: 600px; margin: 0 auto; padding: 3rem; border-radius: 2rem;">
-    <form action="index.php?controller=room&action=update" method="POST">
+    <form action="/index.php?controller=room&action=update" method="POST">
         <input type="hidden" name="id" value="<?= $room->id ?>">
         
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
@@ -18,15 +18,9 @@
                 </select>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <div>
-                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Giá đêm (VNĐ)</label>
-                    <input type="text" name="price" value="<?= $room->price ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
-                </div>
-                <div>
-                    <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Giá điện (/kWh)</label>
-                    <input type="number" step="0.01" name="electricity_price" value="<?= $room->electricity_price ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
-                </div>
+            <div>
+                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Giá đêm (VNĐ)</label>
+                <input type="text" name="price" value="<?= $room->price ?>" required class="glass" style="width: 100%; padding: 0.75rem; background: #0f172a; border-radius: 0.75rem; color: #fff; border-color: var(--glass-border);">
             </div>
 
             <div>

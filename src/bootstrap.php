@@ -10,18 +10,21 @@ require_once __DIR__ . '/Models/Room.php';
 require_once __DIR__ . '/Models/Guest.php';
 require_once __DIR__ . '/Models/Booking.php';
 require_once __DIR__ . '/Models/Staff.php';
+require_once __DIR__ . '/Models/Inventory.php';
 
 // Repositories (Interfaces)
 require_once __DIR__ . '/Repositories/IRoomRepository.php';
 require_once __DIR__ . '/Repositories/IGuestRepository.php';
 require_once __DIR__ . '/Repositories/IBookingRepository.php';
 require_once __DIR__ . '/Repositories/IStaffRepository.php';
+require_once __DIR__ . '/Repositories/IInventoryRepository.php';
 
 // SQL Repositories
 require_once __DIR__ . '/Repositories/SqlRoomRepository.php';
 require_once __DIR__ . '/Repositories/SqlGuestRepository.php';
 require_once __DIR__ . '/Repositories/SqlBookingRepository.php';
 require_once __DIR__ . '/Repositories/SqlStaffRepository.php';
+require_once __DIR__ . '/Repositories/SqlInventoryRepository.php';
 
 // Controllers (Base then concrete)
 require_once __DIR__ . '/Controllers/Controller.php';
