@@ -9,101 +9,165 @@
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* Page Load Transitions */
+        .page-loader-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(to right, #4f46e5, #818cf8);
+            z-index: 9999;
+            width: 0;
+            opacity: 0;
+            transition: width 0.4s cubic-bezier(0.1, 0.7, 0.1, 1), opacity 0.3s;
+            pointer-events: none;
+        }
+        .page-loader-bar.loading {
+            width: 70%;
+            opacity: 1;
+        }
+        .page-loader-bar.complete {
+            width: 100%;
+            opacity: 0;
+        }
+        
+        .content-body {
+            opacity: 0;
+            transform: translateY(10px) scale(0.99);
+            animation: pageEntry 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            animation-delay: 0.1s;
+        }
+        
+        @keyframes pageEntry {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Card micro-animation delay */
+        .card {
+            opacity: 0;
+            animation: cardFadeIn 0.6s ease forwards;
+        }
+        @keyframes cardFadeIn {
+            to { opacity: 1; }
+        }
+        .card:nth-child(1) { animation-delay: 0.15s; }
+        .card:nth-child(2) { animation-delay: 0.25s; }
+        .card:nth-child(3) { animation-delay: 0.35s; }
+    </style>
 </head>
 <body>
+    <div id="loader-bar" class="page-loader-bar"></div>
     <div class="app-container">
         <!-- Sidebar Shell -->
-        <aside class="sidebar">
-            <div class="logo-container">
-                <span style="width: 32px; height: 32px; background: var(--slate-900); border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; margin-right: 12px;">
-                    <i class="fas fa-h-square" style="color: #fff; font-size: 1.25rem;"></i>
+        <!-- Sidebar Shell -->
+        <aside class="sidebar" style="background: var(--slate-900); color: #fff; border: none; box-shadow: var(--shadow-lg);">
+            <div class="logo-container" style="border-bottom: 1px solid rgba(255,255,255,0.05); height: 90px;">
+                <span style="width: 38px; height: 38px; background: #fff; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-right: 14px; box-shadow: 0 0 20px rgba(255,255,255,0.15);">
+                    <i class="fas fa-crown" style="color: var(--slate-900); font-size: 1.125rem;"></i>
                 </span>
-                <span class="logo-text">LuxHome</span>
+                <span class="logo-text" style="color: #fff; font-size: 1.375rem; letter-spacing: -0.04em;">Lux<span style="opacity: 0.6; font-weight: 500;">Home</span></span>
             </div>
 
-            <nav class="nav-section">
-                <p class="nav-label">Chính</p>
-                <a href="index.php?controller=dashboard" class="nav-link <?= ($_GET['controller'] ?? 'dashboard') == 'dashboard' ? 'active' : '' ?>">
-                    <i class="fas fa-th-large"></i>
-                    <span>Tổng quan</span>
-                </a>
-                <a href="index.php?controller=booking" class="nav-link <?= ($_GET['controller'] ?? '') == 'booking' ? 'active' : '' ?>">
-                    <i class="fas fa-calendar-check"></i>
-                    <span>Đặt phòng</span>
-                </a>
-                <a href="index.php?controller=room" class="nav-link <?= ($_GET['controller'] ?? '') == 'room' ? 'active' : '' ?>">
-                    <i class="fas fa-bed"></i>
-                    <span>Sơ đồ phòng</span>
-                </a>
-                <a href="index.php?controller=calendar" class="nav-link <?= ($_GET['controller'] ?? '') == 'calendar' ? 'active' : '' ?>">
-                    <i class="fas fa-calendar-alt"></i>
-                    <span>Lịch phòng</span>
-                </a>
-            </nav>
+            <div style="flex: 1; padding: 1.75rem 0.75rem; display: flex; flex-direction: column; gap: 2rem; overflow-y: auto;">
+                <nav class="nav-section">
+                    <p class="nav-label">PHÂN TÍCH</p>
+                    <a href="index.php?controller=dashboard" class="nav-link <?= ($_GET['controller'] ?? 'dashboard') == 'dashboard' ? 'active' : '' ?>">
+                        <i class="fas fa-th-large"></i>
+                        <span>Tổng quan</span>
+                    </a>
+                    <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
+                    <a href="index.php?controller=report" class="nav-link <?= ($_GET['controller'] ?? '') == 'report' ? 'active' : '' ?>">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Báo cáo</span>
+                    </a>
+                    <?php endif; ?>
+                </nav>
 
-            <nav class="nav-section">
-                <p class="nav-label">Quản lý</p>
-                <a href="index.php?controller=guest" class="nav-link <?= ($_GET['controller'] ?? '') == 'guest' ? 'active' : '' ?>">
-                    <i class="fas fa-users"></i>
-                    <span>Khách hàng</span>
-                </a>
-                <a href="index.php?controller=staff" class="nav-link <?= ($_GET['controller'] ?? '') == 'staff' ? 'active' : '' ?>">
-                    <i class="fas fa-user-tie"></i>
-                    <span>Nhân viên</span>
-                </a>
-                <a href="index.php?controller=inventory" class="nav-link <?= ($_GET['controller'] ?? '') == 'inventory' ? 'active' : '' ?>">
-                    <i class="fas fa-boxes"></i>
-                    <span>Vật tư</span>
-                </a>
-            </nav>
+                <nav class="nav-section">
+                    <p class="nav-label">VẬN HÀNH</p>
+                    <a href="index.php?controller=booking" class="nav-link <?= ($_GET['controller'] ?? '') == 'booking' ? 'active' : '' ?>">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Đặt phòng</span>
+                    </a>
+                    <a href="index.php?controller=room" class="nav-link <?= ($_GET['controller'] ?? '') == 'room' ? 'active' : '' ?>">
+                        <i class="fas fa-door-open"></i>
+                        <span>Sơ đồ phòng</span>
+                    </a>
+                    <a href="index.php?controller=calendar" class="nav-link <?= ($_GET['controller'] ?? '') == 'calendar' ? 'active' : '' ?>">
+                        <i class="fas fa-stream"></i>
+                        <span>Lịch tuần</span>
+                    </a>
+                </nav>
 
-            <nav class="nav-section">
-                <p class="nav-label">Tài chính</p>
-                <a href="index.php?controller=expenses" class="nav-link <?= ($_GET['controller'] ?? '') == 'expenses' ? 'active' : '' ?>">
-                    <i class="fas fa-receipt"></i>
-                    <span>Chi phí</span>
-                </a>
-                <a href="index.php?controller=reports" class="nav-link <?= ($_GET['controller'] ?? '') == 'reports' ? 'active' : '' ?>">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Báo cáo</span>
-                </a>
-            </nav>
-            
-            <div style="margin-top: auto; padding: 1.5rem; border-top: var(--border-light);">
-                <div style="background: var(--slate-50); padding: 1rem; border-radius: 12px; border: var(--border-light);">
-                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <div style="width: 32px; height: 32px; border-radius: 50%; background: var(--slate-900); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700;">
-                            <?= substr($_SESSION['user']['name'] ?? 'U', 0, 1) ?>
-                        </div>
-                        <div style="flex: 1; overflow: hidden;">
-                            <p style="font-size: 0.8125rem; font-weight: 700; color: var(--slate-900); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= $_SESSION['user']['name'] ?? 'User' ?></p>
-                            <p style="font-size: 0.7rem; color: var(--slate-400); font-weight: 500; text-transform: capitalize;"><?= $_SESSION['user']['role'] ?? 'Staff' ?></p>
-                        </div>
-                        <a href="index.php?controller=Auth&action=logout" style="color: var(--slate-400); hover: color: var(--danger); transition: 0.2s;">
-                            <i class="fas fa-sign-out-alt" style="font-size: 0.875rem;"></i>
-                        </a>
+                <nav class="nav-section">
+                    <p class="nav-label">QUẢN TRỊ</p>
+                    <a href="index.php?controller=guest" class="nav-link <?= ($_GET['controller'] ?? '') == 'guest' ? 'active' : '' ?>">
+                        <i class="fas fa-users"></i>
+                        <span>Khách hàng</span>
+                    </a>
+                    <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
+                    <a href="index.php?controller=staff" class="nav-link <?= ($_GET['controller'] ?? '') == 'staff' ? 'active' : '' ?>">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Nhân sự</span>
+                    </a>
+                    <?php endif; ?>
+                    <a href="index.php?controller=inventory" class="nav-link <?= ($_GET['controller'] ?? '') == 'inventory' ? 'active' : '' ?>">
+                        <i class="fas fa-boxes"></i>
+                        <span>Vật tư</span>
+                    </a>
+                    <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
+                    <a href="index.php?controller=expense" class="nav-link <?= ($_GET['controller'] ?? '') == 'expense' ? 'active' : '' ?>">
+                        <i class="fas fa-wallet"></i>
+                        <span>Thu chi</span>
+                    </a>
+                    <?php endif; ?>
+                </nav>
+            </div>
+
+            <!-- Profile Area -->
+            <div style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-top: 1px solid rgba(255,255,255,0.05);">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 38px; height: 38px; border-radius: 12px; background: linear-gradient(135deg, #4f46e5, #312e81); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; border: 1px solid rgba(255,255,255,0.1);">
+                        <?= substr($_SESSION['user']['name'] ?? 'U', 0, 1) ?>
                     </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <p style="font-size: 0.8125rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><?= $_SESSION['user']['name'] ?? 'User' ?></p>
+                        <p style="font-size: 0.65rem; color: var(--slate-400); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.125rem;"><?= ($_SESSION['user']['role'] ?? '') === 'admin' ? 'Quản trị viên' : 'Nhân viên' ?></p>
+                    </div>
+                    <a href="index.php?controller=Auth&action=logout" style="color: var(--slate-500); hover: color: #fff; transition: 0.2s; padding: 0.5rem; border-radius: 8px;">
+                        <i class="fas fa-power-off" style="font-size: 0.875rem;"></i>
+                    </a>
                 </div>
             </div>
         </aside>
 
         <!-- Main Workspace Shell -->
         <main class="main-content">
-            <header class="header">
-                <div class="breadcrumb">
-                    <span style="opacity: 0.5;">LuxHome</span>
-                    <i class="fas fa-chevron-right" style="font-size: 0.6rem; opacity: 0.4;"></i>
-                    <span class="breadcrumb-active"><?= ucfirst($_GET['controller'] ?? 'dashboard') ?></span>
+            <header class="header" style="height: 72px; padding: 0 2.5rem; background: rgba(255,255,255,0.95); box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+                <div class="breadcrumb" style="font-size: 0.875rem; font-weight: 600;">
+                    <span style="opacity: 0.4;">Quản trị</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.625rem; opacity: 0.1; margin: 0 0.25rem;"></i>
+                    <span class="breadcrumb-active" style="color: var(--slate-900); font-weight: 700;"><?= ucfirst($_GET['controller'] ?? 'dashboard') ?></span>
                 </div>
 
-                <div style="display: flex; gap: 1rem; align-items: center;">
-                    <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.75rem; background: #fff; border: var(--border-main); border-radius: 8px; font-weight: 600; font-size: 0.8125rem; color: var(--slate-600); box-shadow: var(--shadow-sm);">
-                        <i class="far fa-clock" style="opacity: 0.5;"></i>
-                        <span><?= date('H:i, d M') ?></span>
+                <div style="display: flex; gap: 1.5rem; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 1rem; background: var(--slate-50); border: 1px solid var(--slate-100); border-radius: 10px; font-weight: 700; font-size: 0.75rem; color: var(--slate-600);">
+                        <i class="far fa-calendar-alt" style="color: var(--primary); opacity: 0.6;"></i>
+                        <span><?= date('D, d M Y') ?></span>
                     </div>
-                    <button style="width: 38px; height: 38px; border-radius: 8px; background: #fff; border: var(--border-main); color: var(--slate-400); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: var(--shadow-sm);">
-                        <i class="far fa-bell"></i>
-                    </button>
+                    
+                    <div style="width: 1px; height: 1.5rem; background: var(--slate-100);"></div>
+                    
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button style="width: 40px; height: 40px; border-radius: 12px; background: #fff; border: 1px solid var(--slate-200); color: var(--slate-500); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; position: relative;">
+                            <i class="far fa-bell"></i>
+                            <span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid #fff;"></span>
+                        </button>
+                    </div>
                 </div>
             </header>
 
@@ -112,5 +176,38 @@
             </div>
         </main>
     </div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const loader = document.getElementById('loader-bar');
+        
+        // Show completion on load
+        loader.classList.add('complete');
+        setTimeout(() => {
+            loader.classList.remove('complete');
+            loader.style.width = '0';
+        }, 500);
+
+        // Intercept clicks on links
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a');
+            if (link && 
+                link.href && 
+                link.href.startsWith(window.location.origin) && 
+                !link.target && 
+                !link.href.includes('#') &&
+                !link.getAttribute('onclick')) {
+                
+                // Exclude some links if needed
+                if (link.getAttribute('href').includes('logout')) return;
+                
+                loader.classList.remove('complete');
+                loader.classList.add('loading');
+                
+                // Allow some time for animation before browser starts navigating
+                // But don't preventDefault as we want real navigation
+            }
+        });
+    });
+</script>
 </body>
 </html>

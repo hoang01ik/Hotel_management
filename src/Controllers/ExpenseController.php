@@ -12,6 +12,7 @@ class ExpenseController extends Controller
 
     public function __construct()
     {
+        $this->checkAccess(['admin']);
         $this->expenseRepo = new SqlExpenseRepository();
     }
 

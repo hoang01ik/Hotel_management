@@ -70,29 +70,65 @@
             <?php endforeach; ?>
         </div>
 
-        <div style="display: flex; gap: 0.75rem; margin-top: auto;">
+        <div style="display: flex; gap: 0.625rem; margin-top: auto; align-items: stretch;">
             <?php if($room->status == 'Vacant'): ?>
-            <a href="/index.php?controller=booking&action=create&room_id=<?= $room->id ?>" class="btn-premium" style="flex: 1; padding: 0.75rem; justify-content: center; font-size: 0.8125rem; border-radius: 8px;">Nhận phòng</a>
+            <a href="/index.php?controller=booking&action=create&room_id=<?= $room->id ?>" class="btn-premium" style="flex: 1; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; border-radius: 10px; text-decoration: none;">Nhận phòng</a>
             <?php elseif($room->status == 'Cleaning'): ?>
-            <a href="/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant" class="btn-secondary" style="flex: 1; padding: 0.75rem; text-align: center; font-size: 0.8125rem; border-radius: 8px; background: #ecfdf5; color: #059669; border-color: #dcfce7; font-weight: 700; text-decoration: none;">Hoàn tất</a>
+            <a href="/index.php?controller=room&action=updateStatus&id=<?= $room->id ?>&status=Vacant" class="btn-secondary" style="flex: 1; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; border-radius: 10px; background: #ecfdf5; color: #059669; border: 1px solid #dcfce7; font-weight: 700; text-decoration: none;">Hoàn tất dọn</a>
             <?php else: ?>
-            <a href="/index.php?controller=booking&action=index" class="btn-secondary" style="flex: 1; padding: 0.75rem; text-align: center; font-size: 0.8125rem; border-radius: 8px; text-decoration: none; font-weight: 600;">Chi tiết</a>
+            <a href="/index.php?controller=booking&action=index" class="btn-secondary" style="flex: 1; height: 46px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; border-radius: 10px; text-decoration: none; font-weight: 600; color: var(--slate-600);">CHI TIẾT</a>
             <?php endif; ?>
             
-            <button class="btn-secondary" style="width: 42px; border-radius: 8px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--slate-300);">
-                <i class="fas fa-ellipsis-v" style="font-size: 0.875rem;"></i>
-            </button>
+            <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+            <div class="admin-actions-dropdown" style="position: relative; display: flex;">
+                <button class="btn-secondary admin-toggle" style="width: 46px; height: 46px; border-radius: 10px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--slate-400); cursor: pointer; background: #fff; border: 1px solid var(--slate-200); transition: 0.2s;">
+                    <i class="fas fa-cog" style="font-size: 1rem;"></i>
+                </button>
+                <div class="admin-menu" style="display: none; position: absolute; bottom: calc(100% + 10px); right: 0; background: #fff; border: var(--border-main); border-radius: 12px; box-shadow: var(--shadow-lg); z-index: 100; min-width: 180px; padding: 0.5rem;">
+                    <div style="padding: 0.5rem 1rem; font-size: 0.65rem; font-weight: 800; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--slate-50); margin-bottom: 0.25rem;">Quản trị phòng</div>
+                    <a href="index.php?controller=room&action=edit&id=<?= $room->id ?>" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: var(--slate-700); text-decoration: none; font-size: 0.8125rem; font-weight: 600; border-radius: 8px; transition: 0.2s; background: transparent;" onmouseover="this.style.background='var(--slate-50)'" onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-edit" style="color: var(--slate-400); width: 14px;"></i> Chỉnh sửa
+                    </a>
+                    <a href="index.php?controller=room&action=delete&id=<?= $room->id ?>" onclick="return confirm('Xóa phòng này khỏi hệ thống?')" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; color: var(--danger); text-decoration: none; font-size: 0.8125rem; font-weight: 600; border-radius: 8px; transition: 0.2s; background: transparent;" onmouseover="this.style.background='#fef2f2'" onmouseout="this.style.background='transparent'">
+                        <i class="fas fa-trash-alt" style="width: 14px;"></i> Xóa phòng
+                    </a>
+                </div>
+            </div>
+            <?php endif; ?>
         </div>
     </div>
     <?php endforeach; ?>
 </div>
 
 <script>
-document.getElementById('room_search').addEventListener('input', function() {
-    const val = this.value.toLowerCase();
-    document.querySelectorAll('.room-card').forEach(card => {
-        const roomName = card.querySelector('.room-name').innerText.toLowerCase();
-        card.style.display = roomName.includes(val) ? 'flex' : 'none';
+document.addEventListener('DOMContentLoaded', function() {
+    // Room search toggle
+    document.getElementById('room_search').addEventListener('input', function() {
+        const val = this.value.toLowerCase();
+        document.querySelectorAll('.room-card').forEach(card => {
+            const roomName = card.querySelector('.room-name').innerText.toLowerCase();
+            card.style.display = roomName.includes(val) ? 'flex' : 'none';
+        });
+    });
+
+    // Admin menu toggle
+    document.querySelectorAll('.admin-toggle').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const menu = this.nextElementSibling;
+            const isVisible = menu.style.display === 'block';
+            
+            // Close all other menus
+            document.querySelectorAll('.admin-menu').forEach(m => m.style.display = 'none');
+            
+            // Toggle current menu
+            menu.style.display = isVisible ? 'none' : 'block';
+        });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', function() {
+        document.querySelectorAll('.admin-menu').forEach(m => m.style.display = 'none');
     });
 });
 </script>

@@ -1,47 +1,55 @@
-<div class="glass" style="max-width: 600px; margin: 0 auto; padding: 3rem; border-radius: 2rem;">
-    <form action="/index.php?controller=room&action=update" method="POST">
-        <input type="hidden" name="id" value="<?= $room->id ?>">
-        
-        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
-            <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Tên phòng / Số phòng</label>
-                <input type="text" name="name" value="<?= $room->name ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
+<div style="max-width: 700px; margin: 0 auto;">
+    <div style="margin-bottom: 2.5rem; text-align: center;">
+        <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.04em;">Cấu hình phòng #<?= $room->name ?></h1>
+        <p style="color: var(--slate-500); font-size: 0.8125rem; font-weight: 600; margin-top: 0.35rem; text-transform: uppercase; letter-spacing: 0.05em;">Chỉnh sửa thông tin cơ bản và tiện ích</p>
+    </div>
+
+    <div class="card" style="padding: 3rem; box-shadow: var(--shadow-lg);">
+        <form action="/index.php?controller=room&action=update" method="POST">
+            <input type="hidden" name="id" value="<?= $room->id ?>">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem;">
+                <div style="grid-column: span 2;">
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Tên hiển thị / Số hiệu</label>
+                    <input type="text" name="name" value="<?= $room->name ?>" required placeholder="Ví dụ: 101, Deluxe 01" style="font-size: 1rem; font-weight: 700; height: 52px; border-radius: 12px;">
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Phân loại phòng</label>
+                    <select name="type" style="height: 52px; font-weight: 600; border-radius: 12px; cursor: pointer;">
+                        <option value="Phòng đơn" <?= $room->type == 'Phòng đơn' ? 'selected' : '' ?>>Phòng đơn (Standard)</option>
+                        <option value="Phòng đôi" <?= $room->type == 'Phòng đôi' ? 'selected' : '' ?>>Phòng đôi (Twin/Double)</option>
+                        <option value="VIP Suite" <?= $room->type == 'VIP Suite' ? 'selected' : '' ?>>VIP Suite (Executive)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Giá thuê (VNĐ / Đêm)</label>
+                    <input type="text" name="price" value="<?= $room->price ?>" required placeholder="750.000" style="height: 52px; font-weight: 700; font-size: 1rem; color: var(--primary); border-radius: 12px;">
+                </div>
             </div>
 
-            <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Loại phòng</label>
-                <select name="type" class="glass" style="width: 100%; padding: 0.75rem; ">
-                    <option value="Phòng Đơn" <?= $room->type == 'Phòng Đơn' ? 'selected' : '' ?>>Phòng Đơn</option>
-                    <option value="Phòng Đôi" <?= $room->type == 'Phòng Đôi' ? 'selected' : '' ?>>Phòng Đôi</option>
-                    <option value="Phòng VIP" <?= $room->type == 'Phòng VIP' ? 'selected' : '' ?>>Phòng VIP</option>
-                    <option value="Phòng Gia Đình" <?= $room->type == 'Phòng Gia Đình' ? 'selected' : '' ?>>Phòng Gia Đình</option>
-                </select>
-            </div>
-
-            <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 0.5rem;">Giá đêm (VNĐ)</label>
-                <input type="text" name="price" value="<?= $room->price ?>" required class="glass" style="width: 100%; padding: 0.75rem; ">
-            </div>
-
-            <div>
-                <label style="display: block; font-weight: 600; margin-bottom: 1rem;">Tiện ích phòng</label>
-                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem;">
+            <div style="margin-bottom: 3rem;">
+                <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; border-bottom: var(--border-light); padding-bottom: 0.75rem; margin-bottom: 1.5rem; letter-spacing: 0.05em;">Danh bạ Tiện ích & Trang thiết bị</label>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
                     <?php foreach ($utilities as $u): ?>
-                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; color: #cbd5e1; font-size: 0.9rem;">
+                    <label style="display: flex; align-items: center; gap: 0.875rem; cursor: pointer; padding: 1rem; border: var(--border-main); border-radius: 12px; transition: 0.2s;" onmouseover="this.style.background='var(--slate-50)'" onmouseout="this.style.background='transparent'">
                         <input type="checkbox" name="utilities[]" value="<?= $u->name ?>" 
                                <?= in_array($u->name, $room->utilities) ? 'checked' : '' ?>
-                               style="width: 16px; height: 16px; accent-color: var(--primary);">
-                        <i class="fas <?= $u->icon ?>" style="font-size: 0.8rem; color: var(--primary);"></i>
-                        <?= $u->name ?>
+                               style="width: 18px; height: 18px; accent-color: var(--primary);">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--slate-700); font-size: 0.875rem;">
+                            <i class="fas <?= $u->icon ?>" style="font-size: 0.8125rem; color: var(--slate-400);"></i>
+                            <?= $u->name ?>
+                        </div>
                     </label>
                     <?php endforeach; ?>
                 </div>
             </div>
-        </div>
 
-        <div style="display: flex; gap: 1rem; margin-top: 3rem; justify-content: flex-end;">
-            <button type="button" onclick="history.back()" class="glass" style="padding: 0.75rem 2rem; border-radius: 1rem; cursor: pointer; color: var(--text-muted); border: none;">HỦY</button>
-            <button type="submit" class="btn-premium" style="padding: 0.75rem 3rem;">LƯU THAY ĐỔI</button>
-        </div>
-    </form>
+            <div style="display: flex; gap: 1rem; padding-top: 2rem; border-top: var(--border-light);">
+                <button type="button" onclick="history.back()" style="flex: 1; height: 52px; border-radius: 12px; border: var(--border-main); background: #fff; font-weight: 700; color: var(--slate-400); cursor: pointer; transition: 0.2s;">HỦY BỎ</button>
+                <button type="submit" class="btn-premium" style="flex: 2; height: 52px; border-radius: 12px; font-weight: 700; letter-spacing: 0.05em;">CẬP NHẬT CẤU HÌNH</button>
+            </div>
+        </form>
+    </div>
 </div>
