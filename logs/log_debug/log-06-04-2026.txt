@@ -1,0 +1,15 @@
+[08:52:01] [DEBUG] [GET /index.php?controller=Auth&action=login] - Executing: App\Controllers\AuthController::login 
+[08:52:11] [DEBUG] [POST /index.php?controller=Auth&action=login] - Executing: App\Controllers\AuthController::login 
+[08:52:11] [DEBUG] [GET /index.php?controller=Dashboard] - Executing: App\Controllers\DashboardController::index 
+[08:52:14] [DEBUG] [GET /index.php?controller=dashboard] - Executing: App\Controllers\DashboardController::index 
+[08:52:18] [DEBUG] [GET /index.php?controller=report] - Executing: App\Controllers\ReportController::index 
+[08:52:19] [DEBUG] [GET /index.php?controller=booking] - Executing: App\Controllers\BookingController::index 
+[08:52:19] [DEBUG] [GET /index.php?controller=room] - Executing: App\Controllers\RoomController::index 
+[08:52:21] [DEBUG] [GET /index.php?controller=calendar] - Executing: App\Controllers\CalendarController::index 
+[08:54:51] [DEBUG] [GET /index.php?controller=calendar] - Executing: App\Controllers\CalendarController::index 
+[08:54:53] [DEBUG] [GET /index.php?controller=dashboard] - Executing: App\Controllers\DashboardController::index 
+[08:54:57] [DEBUG] [GET /index.php?controller=dashboard] - Executing: App\Controllers\DashboardController::index 
+[08:55:01] [DEBUG] [GET /index.php?controller=Auth&action=logout] - Executing: App\Controllers\AuthController::logout 
+[08:55:01] [DEBUG] [GET /index.php?controller=Auth&action=login] - Executing: App\Controllers\AuthController::login 
+[08:55:03] [DEBUG] [GET /index.php?controller=Auth&action=login] - Executing: App\Controllers\AuthController::login 
+[08:55:10] [DEBUG] [POST /index.php?controller=Auth&action=login] - Executing: App\Controllers\AuthController::login 

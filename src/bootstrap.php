@@ -52,4 +52,23 @@ require_once __DIR__ . '/Controllers/UtilityController.php';
 require_once __DIR__ . '/Controllers/ExpenseController.php';
 require_once __DIR__ . '/Controllers/CalendarController.php';
 
+
 // Optional: Add staff/report controllers if needed later.
+
+// Auto-create default admin account if no admin exists
+try {
+    $db = \App\Core\Database::getConnection();
+    $stmt = $db->query("SELECT COUNT(*) FROM staff WHERE role = 'admin'");
+    $adminCount = $stmt->fetchColumn();
+
+    if ($adminCount == 0) {
+        $defaultPassword = password_hash('admin123', PASSWORD_DEFAULT);
+        $sql = "INSERT INTO staff (name, position, phone, salary, join_date, username, password, role) 
+                VALUES ('Administrator', 'Quản lý', '0123456789', 0, CURDATE(), 'admin', ?, 'admin')";
+        $stmt = $db->prepare($sql);
+        $stmt->execute([$defaultPassword]);
+    }
+} catch (\Exception $e) {
+    // Log error but don't stop the application
+    \App\Utils\Logger::logError("Failed to initialize default admin: " . $e->getMessage());
+}
