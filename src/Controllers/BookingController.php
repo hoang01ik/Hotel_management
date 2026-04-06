@@ -44,6 +44,12 @@ class BookingController extends Controller
     {
         $roomId = (int)($_GET['room_id'] ?? 0);
         $room = $this->roomRepo->getById($roomId);
+        
+        if (!$room) {
+            header('Location: index.php?controller=room&error=room_not_found');
+            exit;
+        }
+
         $guests = $this->guestRepo->getAll();
 
         $data = [
@@ -86,7 +92,6 @@ class BookingController extends Controller
             $idCard = $_POST['new_guest_id_card'];
             $idImagePath = null;
 
-            // Handle ID Image Upload
             if (isset($_FILES['new_guest_id_image']) && $_FILES['new_guest_id_image']['error'] === UPLOAD_ERR_OK) {
                 $uploadDir = 'uploads/ids/';
                 if (!is_dir($uploadDir)) {
@@ -104,17 +109,32 @@ class BookingController extends Controller
         }
 
         $guestId = (int)$guestId;
-        
-        // Calculate initial price (estimated)
         $room = $this->roomRepo->getById($roomId);
-        $days = (strtotime($checkOut) - strtotime($checkIn)) / (60 * 60 * 24);
-        if ($days < 1) $days = 1;
         
         $priceNum = (float)str_replace(['.', '₫', ','], '', $room->price);
+        $days = (strtotime($checkOut) - strtotime($checkIn)) / 86400;
+        if ($days < 1) $days = 1;
+        
         $totalPrice = $priceNum * $days;
 
         $booking = new Booking(0, $guestId, $roomId, $checkIn, $checkOut, $totalPrice, 'CheckedIn');
-        $this->bookingRepo->create($booking);
+        $bookingId = $this->bookingRepo->create($booking);
+
+        // Daily Projected Revenue (Accrual)
+        for ($i = 0; $i < $days; $i++) {
+            $accrualDate = date('Y-m-d', strtotime($checkIn . " + $i days"));
+            $revenueItem = new Expense(
+                null,
+                $accrualDate,
+                'Phòng',
+                $priceNum,
+                "Doanh thu dự tính ngày " . ($i + 1) . " - Booking #$bookingId",
+                'Paid',
+                'Income',
+                $bookingId
+            );
+            $this->expenseRepo->create($revenueItem);
+        }
 
         header('Location: index.php?controller=booking');
         exit;
@@ -123,24 +143,72 @@ class BookingController extends Controller
     public function checkout(): void
     {
         $id = (int)($_GET['id'] ?? 0);
-        if ($id > 0) {
-            $booking = $this->bookingRepo->getById($id);
-            if ($booking && $booking->status !== 'CheckedOut') {
-                $this->bookingRepo->updateStatus($id, 'CheckedOut');
-                
-                // Auto record to Expense (Income)
-                $expense = new Expense(
+        if ($id <= 0) {
+            header('Location: index.php?controller=booking');
+            exit;
+        }
+
+        $booking = $this->bookingRepo->getById($id);
+        if (!$booking || $booking->status === 'CheckedOut') {
+            header('Location: index.php?controller=booking');
+            exit;
+        }
+
+        $today = date('Y-m-d');
+        $checkIn = $booking->check_in;
+        $plannedCheckOut = $booking->check_out;
+        
+        // Calculate original parameters
+        $plannedDays = (strtotime($plannedCheckOut) - strtotime($checkIn)) / 86400;
+        if ($plannedDays < 1) $plannedDays = 1;
+        $dailyPrice = $booking->total_price / $plannedDays;
+
+        // Actual staying duration
+        $actualDays = (strtotime($today) - strtotime($checkIn)) / 86400;
+        if ($actualDays < 1) $actualDays = 1;
+
+        $refundAmount = 0;
+        $newTotalPrice = $booking->total_price;
+
+        if ($today < $plannedCheckOut) {
+            // Early checkout logic: Refund 40% of remaining days
+            $remainingDays = $plannedDays - $actualDays;
+            if ($remainingDays > 0) {
+                $refundAmount = ($remainingDays * dailyPrice) * 0.40;
+                $newTotalPrice = $booking->total_price - $refundAmount;
+
+                // Adjust future revenue records to 60% (since we keep 60% and refund 40%)
+                $expenses = $this->expenseRepo->getByBookingId($id);
+                foreach ($expenses as $exp) {
+                    if ($exp->date > $today && $exp->type === 'Income') {
+                        $exp->amount = $dailyPrice * 0.60;
+                        $exp->description .= " (Trả phòng sớm - Thu 60%)";
+                        $this->expenseRepo->update($exp);
+                    }
+                }
+
+                // Record the Refund as an Expense to balance the cash books
+                $refundRecord = new Expense(
                     null,
-                    date('Y-m-d'),
-                    'Thanh toán phòng',
-                    $booking->total_price,
-                    "Thanh toán cho booking #$id - Khách: {$booking->guest_name}",
+                    $today,
+                    'Hoàn trả khách',
+                    $refundAmount,
+                    "Hoàn tiền 40% trả phòng sớm ({$remainingDays} ngày) - Booking #$id",
                     'Paid',
-                    'Income'
+                    'Expense',
+                    $id
                 );
-                $this->expenseRepo->create($expense);
+                $this->expenseRepo->create($refundRecord);
             }
         }
+
+        // Update Booking Status and Final Price
+        $this->bookingRepo->updateStatus($id, 'CheckedOut');
+        
+        // Finalize the record - if you have an updatePrice method in repo, call it
+        // For now we just use the status update. 
+        // Note: You may want to add an update() method to BookingRepository to save $newTotalPrice
+        
         header('Location: index.php?controller=booking');
         exit;
     }

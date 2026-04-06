@@ -20,6 +20,9 @@ $controllerClass = "App\\Controllers\\" . ucfirst($controllerName) . "Controller
 if (class_exists($controllerClass)) {
     $controller = new $controllerClass();
     
+    // Log the execution
+    \App\Utils\Logger::debug("Executing: {$controllerClass}::{$actionName}");
+
     if (method_exists($controller, $actionName)) {
         // Pass $id if any action needs it
         $controller->$actionName($id);

@@ -1,0 +1,4 @@
+[17:42:09] [ERROR] [GET /index.php?controller=booking&action=create] - PHP Error [2]: Attempt to read property "id" on null in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\bookings\create.php on line 3 
+[17:42:09] [ERROR] [GET /index.php?controller=booking&action=create] - PHP Error [2]: Attempt to read property "name" on null in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\bookings\create.php on line 9 
+[17:42:09] [ERROR] [GET /index.php?controller=booking&action=create] - PHP Error [2]: Attempt to read property "type" on null in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\bookings\create.php on line 10 
+[17:42:09] [ERROR] [GET /index.php?controller=booking&action=create] - PHP Error [2]: Attempt to read property "price" on null in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\bookings\create.php on line 11 

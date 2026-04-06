@@ -1,14 +1,14 @@
 <div class="glass" style="max-width: 800px; margin: 0 auto; padding: 3rem; border-radius: 2rem;">
     <form action="/index.php?controller=booking&action=store" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="room_id" value="<?= $room->id ?>">
+        <input type="hidden" name="room_id" value="<?= $room->id ?? 0 ?>">
         
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
             <!-- Room Info -->
             <div class="glass" style="padding: 1.5rem; background: rgba(255,255,255,0.03);">
                 <h3 style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 1rem;">Thông tin phòng</h3>
-                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">ROM <?= $room->name ?></div>
-                <div style="color: var(--text-muted);"><?= $room->type ?></div>
-                <div style="margin-top: 1rem; font-weight: 700; color: var(--accent);"><?= $room->price ?> / đêm</div>
+                <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary);">ROM <?= $room->name ?? 'N/A' ?></div>
+                <div style="color: var(--text-muted);"><?= $room->type ?? 'N/A' ?></div>
+                <div style="margin-top: 1rem; font-weight: 700; color: var(--accent);"><?= $room->price ?? '0' ?> / đêm</div>
             </div>
 
             <!-- Selection -->

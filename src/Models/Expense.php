@@ -11,6 +11,7 @@ class Expense
         public float $amount,
         public string $description,
         public string $status, // Paid, Pending
-        public string $type = 'Expense' // Income, Expense
+        public string $type = 'Expense', // Income, Expense
+        public ?int $booking_id = null
     ) {}
 }

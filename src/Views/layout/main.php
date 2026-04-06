@@ -61,10 +61,25 @@
 </head>
 <body>
     <div id="loader-bar" class="page-loader-bar"></div>
+    
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <button id="sidebar-toggle" class="mobile-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="logo-wrapper">
+             <span class="logo-text" style="color: var(--slate-900); font-size: 1.1rem; letter-spacing: -0.04em;">Lux<span style="opacity: 0.6; font-weight: 500;">Home</span></span>
+        </div>
+        <div style="width: 40px;"></div>
+    </div>
+
+    <!-- Mobile Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
     <div class="app-container">
         <!-- Sidebar Shell -->
         <!-- Sidebar Shell -->
-        <aside class="sidebar" style="background: var(--slate-900); color: #fff; border: none; box-shadow: var(--shadow-lg);">
+        <aside id="sidebar" class="sidebar" style="background: var(--slate-900); color: #fff; border: none; box-shadow: var(--shadow-lg);">
             <div class="logo-container" style="border-bottom: 1px solid rgba(255,255,255,0.05); height: 90px;">
                 <span style="width: 38px; height: 38px; background: #fff; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; margin-right: 14px; box-shadow: 0 0 20px rgba(255,255,255,0.15);">
                     <i class="fas fa-crown" style="color: var(--slate-900); font-size: 1.125rem;"></i>
@@ -208,6 +223,36 @@
             }
         });
     });
+
+    // --- Mobile Sidebar Toggle Implementation ---
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    if (toggleBtn && sidebar && overlay) {
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+
+        // Close sidebar when clicking overlay
+        overlay.addEventListener('click', () => {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // Close sidebar on link click (for mobile SPA feel)
+        const sidebarLinks = sidebar.querySelectorAll('.nav-link');
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    sidebar.classList.remove('active');
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    }
 </script>
 </body>
 </html>

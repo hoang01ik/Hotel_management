@@ -1,6 +1,12 @@
 <?php
 
 // Manual file includes (instead of autoloader.php)
+require_once __DIR__ . '/Utils/Logger.php';
+use App\Utils\Logger;
+
+// Register Global Error/Exception Handlers
+set_exception_handler([Logger::class, 'handleException']);
+set_error_handler([Logger::class, 'handleError']);
 
 // Core
 require_once __DIR__ . '/Core/Database.php';

@@ -77,21 +77,7 @@ class SqlExpenseRepository implements IExpenseRepository
 
     public function create(Expense $expense): int
     {
-        $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status, type) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->execute([
-            $expense->date,
-            $expense->category,
-            $expense->amount,
-            $expense->description,
-            $expense->status,
-            $expense->type
-        ]);
-        return (int)$this->db->lastInsertId();
-    }
-
-    public function update(Expense $expense): void
-    {
-        $stmt = $this->db->prepare("UPDATE expenses SET expense_date = ?, category = ?, amount = ?, description = ?, status = ?, type = ? WHERE id = ?");
+        $stmt = $this->db->prepare("INSERT INTO expenses (expense_date, category, amount, description, status, type, booking_id) VALUES (?, ?, ?, ?, ?, ?, ?)");
         $stmt->execute([
             $expense->date,
             $expense->category,
@@ -99,8 +85,46 @@ class SqlExpenseRepository implements IExpenseRepository
             $expense->description,
             $expense->status,
             $expense->type,
+            $expense->booking_id ?? null
+        ]);
+        return (int)$this->db->lastInsertId();
+    }
+
+    public function update(Expense $expense): void
+    {
+        $stmt = $this->db->prepare("UPDATE expenses SET expense_date = ?, category = ?, amount = ?, description = ?, status = ?, type = ?, booking_id = ? WHERE id = ?");
+        $stmt->execute([
+            $expense->date,
+            $expense->category,
+            $expense->amount,
+            $expense->description,
+            $expense->status,
+            $expense->type,
+            $expense->booking_id ?? null,
             $expense->id
         ]);
+    }
+
+    public function getByBookingId(int $bookingId): array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM expenses WHERE booking_id = ? ORDER BY expense_date ASC");
+        $stmt->execute([$bookingId]);
+        $results = $stmt->fetchAll();
+        
+        $expenses = [];
+        foreach ($results as $row) {
+            $expenses[] = new Expense(
+                (int)$row['id'],
+                $row['expense_date'],
+                $row['category'],
+                (float)$row['amount'],
+                $row['description'] ?? '',
+                $row['status'],
+                $row['type'] ?? 'Expense',
+                (int)$row['booking_id']
+            );
+        }
+        return $expenses;
     }
 
     public function delete(int $id): void
