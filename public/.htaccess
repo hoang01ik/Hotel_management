@@ -5,5 +5,5 @@ RewriteBase /
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 
-# Map /controller/action/id to index.php?controller=...&action=...&id=...
-RewriteRule ^([^/]+)/?([^/]+)?/?([^/]+)?$ index.php?controller=$1&action=$2&id=$3 [L,QSA]
+# Route all requests to index.php
+RewriteRule ^(.*)$ index.php [L,QSA]

@@ -1,0 +1,163 @@
+\chapter{CƠ SỞ LÝ THUYẾT}
+
+\section{Khảo sát thực trạng và Nhu cầu thực tế}
+\subsection{Tầm quan trọng của ngành dịch vụ lưu trú}
+Ngành du lịch và khách sạn đóng vai trò là một trong những trụ cột kinh tế quan trọng. Sự gia tăng nhu cầu du lịch, công tác đòi hỏi các cơ sở lưu trú phải không ngừng nâng cao chất lượng dịch vụ. Quản lý khách sạn không chỉ đơn thuần là việc cho thuê phòng mà còn bao gồm một chuỗi các quy trình phức tạp từ tiếp đón, phục vụ, quản trị nhân sự đến hạch toán tài chính.
+
+\subsection{Thực trạng quản lý tại các khách sạn vừa và nhỏ}
+Qua khảo sát thực tế tại nhiều cơ sở lưu trú quy mô vừa và nhỏ (Mini Hotel, Boutique Hotel), chúng tôi nhận thấy các phương thức quản lý hiện nay vẫn còn tồn tại nhiều bất cập:
+\begin{itemize}
+    \item \textbf{Quản lý bằng sổ sách:} Dữ liệu về khách hàng và phòng được ghi chép thủ công, dẫn đến việc tra cứu thông tin chậm trễ và dễ xảy ra sai sót khi tính toán hóa đơn.
+    \item \textbf{Sử dụng bảng tính Excel rời rạc:} Mặc dù có ứng dụng CNTT nhưng dữ liệu không được tập trung, khó khăn trong việc phối hợp giữa các ca làm việc và giữa các bộ phận (Lễ tân - Buồng phòng).
+    \item \textbf{Thiếu tính báo cáo kịp thời:} Chủ khách sạn thường phải mất nhiều thời gian để tổng hợp doanh thu, chi phí hàng tháng, không thể theo dõi biến động tài chính theo thời gian thực.
+\end{itemize}
+
+\subsection{Nhu cầu về một hệ thống quản lý hiện đại (PMS)}
+Từ những hạn chế trên, nhu cầu về một Hệ thống quản lý tài sản khách sạn (Property Management System - PMS) trở nên cấp thiết hơn bao giờ hết. Một hệ thống như LuxHome cần đáp ứng:
+\begin{itemize}
+    \item \textbf{Tính tập trung:} Toàn bộ dữ liệu được lưu trữ trong một cơ sở dữ liệu duy nhất, đảm bảo tính nhất quán.
+    \item \textbf{Giao diện trực quan:} Sơ đồ phòng thời gian thực giúp nhân viên nắm bắt tình hình kinh doanh chỉ trong một cái nhìn.
+    \item \textbf{Quy trình tự động:} Tự động hóa việc tính tiền, quản lý lương và kiểm kê kho vật tư để giảm bớt gánh nặng hành chính.
+    \item \textbf{Bảo mật cao:} Phân quyền rõ ràng để bảo vệ thông tin nhạy cảm của khách hàng và doanh nghiệp.
+\end{itemize}
+
+\section{Tổng quan về ngôn ngữ lập trình PHP 8}
+\subsection{Sự tiến hóa và vị thế của PHP trong phát triển Web}
+PHP (viết tắt hồi quy của PHP: Hypertext Preprocessor) là một ngôn ngữ kịch bản mã nguồn mở, đa mục đích, được sử dụng rộng rãi và đặc biệt thích hợp cho phát triển web. Kể từ khi ra đời vào năm 1994, PHP đã trải qua nhiều giai đoạn phát triển quan trọng, từ một công cụ đơn giản để quản lý trang cá nhân thành một ngôn ngữ mạnh mẽ hỗ trợ các hệ thống quy mô lớn như Facebook, Wikipedia và WordPress.
+
+Trong dự án LuxHome, việc lựa chọn PHP 8.2 làm nền tảng chính dựa trên sự cân bằng giữa hiệu năng, tính linh hoạt và cộng đồng hỗ trợ rộng lớn. PHP 8 mang lại những cải tiến mang tính cách mạng so với các phiên bản 5.x hay 7.x tiền nhiệm, giúp xây dựng các ứng dụng web theo hướng chuyên nghiệp và an toàn hơn.
+
+\subsection{Cơ chế thực thi và JIT (Just-In-Time) Compiler}
+Điểm nhấn kỹ thuật lớn nhất của PHP 8 chính là việc tích hợp cơ chế JIT vào Zend Engine.
+\begin{itemize}
+    \item \textbf{Zend Engine:} Là lõi thực thi của PHP, chịu trách nhiệm thông dịch mã PHP thành Opcode và thực thi chúng. Trong phiên bản 8, Zend Engine đã được tối ưu hóa để quản lý bộ nhớ tốt hơn.
+    \item \textbf{Cơ chế JIT:} Thay vì thông dịch Opcode mỗi khi có yêu cầu, JIT biên dịch các đoạn mã được sử dụng thường xuyên (hot code) trực tiếp thành mã máy (CPU instruction). Đối với các tác vụ xử lý logic nghiệp vụ phức tạp như tính toán doanh thu hay lương nhân viên trong dự án, JIT giúp tăng tốc độ xử lý đáng kể.
+\end{itemize}
+
+\subsection{Các tính năng lập trình hướng đối tượng (OOP) nâng cao}
+Dự án LuxHome tận dụng triệt để các tính năng hiện đại của PHP 8 để viết mã sạch (Clean Code):
+\begin{enumerate}
+    \item \textbf{Constructor Property Promotion:} Giúp rút gọn việc khai báo thuộc tính và gán giá trị trong hàm khởi tạo.
+    \item \textbf{Union Types:} Cho phép một biến có thể nhận nhiều kiểu dữ liệu (ví dụ: \texttt{int|float}), giúp tăng tính linh hoạt nhưng vẫn đảm bảo kiểu dữ liệu nghiêm ngặt.
+    \item \textbf{Match Expression:} Cung cấp cú pháp kiểm tra điều kiện an toàn và ngắn gọn hơn \texttt{switch-case}.
+    \item \textbf{Attributes:} Cho phép thêm metadata vào các lớp và phương thức, mở ra khả năng cấu hình hệ thống theo hướng Declarative Programming.
+\end{enumerate}
+
+\section{Kiến trúc phần mềm và Mẫu thiết kế (Design Patterns)}
+\subsection{Mô hình Model-View-Controller (MVC)}
+Kiến trúc MVC là nền tảng tổ chức mã nguồn của dự án LuxHome, giúp tách biệt hoàn toàn giữa dữ liệu, giao diện và điều hướng.
+\begin{itemize}
+    \item \textbf{Model:} Đại diện cho cấu trúc dữ liệu và logic nghiệp vụ. Trong dự án, các Model như \texttt{Room}, \texttt{Booking}, \texttt{Staff} là các Plain Old PHP Objects (POPO) đơn giản, chỉ chứa các thuộc tính và phương thức getter/setter.
+    \item \textbf{View:} Là thành phần hiển thị. Chúng ta sử dụng PHP thuần làm template engine, kết hợp với Layout Pattern để tái sử dụng khung sườn giao diện (header, sidebar, footer).
+    \item \textbf{Controller:} Đóng vai trò bộ não điều phối. Controller tiếp nhận yêu cầu từ Router, tương tác với các Repository để lấy dữ liệu, xử lý logic và quyết định View nào sẽ được hiển thị.
+\end{itemize}
+
+\subsection{Repository Pattern}
+Đây là mẫu thiết kế quan trọng nhất giúp dự án tuân thủ nguyên tắc SOLID. Repository đóng vai trò là một lớp trung gian giữa tầng Business Logic và tầng Data Access (SQL).
+\begin{itemize}
+    \item \textbf{Tách biệt mã SQL:} Mọi câu lệnh \texttt{SELECT}, \texttt{INSERT}, \texttt{UPDATE} đều nằm trong các lớp thực thi Repository (ví dụ: \texttt{SqlRoomRepository}).
+    \item \textbf{Dễ dàng kiểm thử:} Có thể thay thế cơ sở dữ liệu thật bằng một \texttt{MockRepository} (lưu dữ liệu trong mảng tạm) để chạy unit test mà không cần kết nối MySQL.
+\end{itemize}
+
+\subsection{Singleton Pattern}
+Được áp dụng tại lớp \texttt{App\textbackslash Core\textbackslash Database} để quản lý kết nối PDO. Singleton đảm bảo rằng trong suốt một vòng đời request, hệ thống chỉ tạo ra một kết nối duy nhất tới cơ sở dữ liệu, giúp tiết kiệm tài nguyên máy chủ và tránh lỗi quá tải kết nối.
+
+\subsection{Front Controller Pattern}
+Mọi yêu cầu từ trình duyệt đều được hướng về tệp \texttt{public/index.php}. Cơ chế này giúp tập trung hóa các tác vụ chung như:
+\begin{itemize}
+    \item Khởi tạo Auto-loader (Composer).
+    \item Thiết lập cấu hình Error/Exception Handler toàn cục.
+    \item Kiểm tra xác thực (Authentication) và phân quyền (Authorization) trước khi vào các trang chức năng.
+\end{itemize}
+
+\section{Phân tích sâu về 5 nguyên tắc thiết kế SOLID}
+Việc áp dụng SOLID giúp hệ thống LuxHome có thể mở rộng thêm tính năng (ví dụ: thêm loại phòng mới, thêm phương thức thanh toán) mà không làm hỏng các phần code cũ.
+
+\subsection{S - Single Responsibility Principle (Đơn trách nhiệm)}
+Mỗi lớp chỉ nên có một lý do duy nhất để thay đổi. 
+\textit{Ví dụ trong dự án:} Lớp \texttt{Logger} chỉ lo việc ghi nhật ký ra tệp, không quan tâm đến việc tính tiền phòng. Lớp \texttt{SqlBookingRepository} chỉ lo truy vấn dữ liệu đặt phòng, không lo việc render HTML.
+
+\subsection{O - Open/Closed Principle (Đóng/Mở)}
+Phần mềm nên mở cho việc mở rộng nhưng đóng cho việc sửa đổi. 
+\textit{Ví dụ:} Chúng ta định nghĩa \texttt{interface IRoomRepository}. Khi muốn thay đổi từ lưu trữ MySQL sang lưu trữ bằng File hay Redis, ta chỉ cần tạo lớp thực thi mới mà không cần sửa code trong \texttt{RoomController}.
+
+\subsection{L - Liskov Substitution Principle (Thay thế Liskov)}
+Các đối tượng của lớp con phải có thể thay thế cho lớp cha mà không làm hỏng tính đúng đắn của chương trình.
+\textit{Ví dụ:} \texttt{MockRoomRepository} thực thi \texttt{IRoomRepository} phải đảm bảo trả về đúng định dạng dữ liệu như \texttt{SqlRoomRepository} để \texttt{RoomController} vẫn hoạt động bình thường.
+
+\subsection{I - Interface Segregation Principle (Phân tách giao diện)}
+Thay vì một interface lớn chứa quá nhiều phương thức, nên chia nhỏ thành nhiều interface chuyên biệt.
+\textit{Ví dụ:} Thay vì \texttt{IHotelManager} chung cho tất cả, ta chia thành \texttt{IBookingRepo}, \texttt{IStaffRepo}, \texttt{IInventoryRepo}.
+
+\subsection{D - Dependency Inversion Principle (Đảo ngược phụ thuộc)}
+Các module cấp cao không nên phụ thuộc vào các module cấp thấp, cả hai nên phụ thuộc vào sự trừu tượng.
+\textit{Ví dụ:} \texttt{BookingController} không khởi tạo trực tiếp \texttt{new SqlBookingRepository()}, thay vào đó nó nhận một đối tượng thực thi interface thông qua cơ chế Dependency Injection (DI) tại constructor.
+
+\section{Lý thuyết Cơ sở dữ liệu quan hệ và MySQL}
+\subsection{Hệ quản trị cơ sở dữ liệu MySQL}
+MySQL được lựa chọn nhờ tính ổn định, hiệu năng cao và hỗ trợ tốt cho kiến trúc web PHP.
+\begin{itemize}
+    \item \textbf{InnoDB Storage Engine:} Được sử dụng để hỗ trợ các giao dịch (Transactions), đảm bảo tính an toàn dữ liệu khi có nhiều nhân viên cùng thực hiện đặt phòng đồng thời.
+    \item \textbf{Foreign Keys:} Sử dụng ràng buộc khóa ngoại để duy trì tính nhất quán dữ liệu giữa bảng khách hàng, phòng và đặt phòng.
+\end{itemize}
+
+\subsection{Lý thuyết chuẩn hóa (Normalization)}
+Cơ sở dữ liệu của dự án được thiết kế đạt chuẩn 3NF:
+\begin{itemize}
+    \item \textbf{1NF:} Loại bỏ các nhóm dữ liệu lặp lại. Mọi cột trong các bảng như \texttt{guests}, \texttt{rooms} đều chứa giá trị nguyên tố.
+    \item \textbf{2NF:} Đảm bảo mọi thuộc tính không khóa phải phụ thuộc hoàn toàn vào khóa chính.
+    \item \textbf{3NF:} Loại bỏ các phụ thuộc bắc cầu. Ví dụ: Thông tin loại phòng (tên loại, mô tả) nên được tách riêng khỏi bảng phòng cụ thể nếu thông tin đó quá phức tạp, tuy nhiên trong dự án này chúng ta tối ưu bằng cách lưu trực tiếp các thông tin cơ bản để tăng tốc độ truy vấn.
+\end{itemize}
+
+\subsection{Cơ chế Transactions và tính ACID}
+Khi một giao dịch đặt phòng diễn ra, hệ thống phải đảm bảo tính ACID:
+\begin{enumerate}
+    \item \textbf{Atomicity:} Nếu việc tạo booking thành công nhưng cập nhật trạng thái phòng thất bại, toàn bộ giao dịch sẽ bị hủy bỏ (Rollback).
+    \item \textbf{Consistency:} Dữ liệu luôn tuân thủ các quy tắc ràng buộc sau mỗi giao dịch.
+    \item \textbf{Isolation:} Các giao dịch đồng thời không được nhìn thấy dữ liệu trung gian của nhau.
+    \item \textbf{Durability:} Dữ liệu đã lưu sẽ tồn tại vĩnh viễn kể cả khi mất điện đột ngột.
+\end{enumerate}
+
+\section{Bảo mật ứng dụng Web hiện đại}
+\subsection{Phòng chống SQL Injection với PDO}
+Chúng ta không bao giờ nối chuỗi trực tiếp dữ liệu người dùng vào câu lệnh SQL. Thay vào đó, dự án sử dụng \textbf{Prepared Statements} và \textbf{Parameter Binding}. Dữ liệu được gửi tới MySQL như một tham số riêng biệt, khiến hacker không thể chèn mã độc vào câu lệnh thực thi.
+
+\subsection{Mã hóa mật khẩu và xác thực}
+Hệ thống sử dụng thuật toán \textbf{BCRYPT} (thông qua hàm \texttt{password\_hash} của PHP) để lưu trữ mật khẩu nhân viên. Đây là thuật toán có cơ chế "salt" tự động và khả năng chống lại các cuộc tấn công Brute-force/Rainbow table hiệu quả.
+
+\subsection{Quản lý phiên làm việc và CSRF}
+\begin{itemize}
+    \item \textbf{Session Management:} Sử dụng PHP Native Session để lưu trạng thái đăng nhập trên server, chỉ lưu Session ID tại Cookie của trình duyệt.
+    \item \textbf{XSS (Cross-Site Scripting):} Sử dụng hàm \texttt{htmlspecialchars} khi hiển thị bất kỳ dữ liệu nào từ người dùng ra View để ngăn chặn việc thực thi mã JavaScript độc hại.
+\end{itemize}
+
+\section{Công nghệ giao diện và Trải nghiệm người dùng (UI/UX)}
+\subsection{Thiết kế đáp ứng (Responsive Design)}
+Sử dụng HTML5 và CSS3 với các kỹ thuật như Flexbox và CSS Grid để đảm bảo giao diện quản trị hoạt động tốt trên cả máy tính bảng và máy tính để bàn.
+
+\subsection{CSS Modern và Kiến trúc BEM}
+\begin{itemize}
+    \item \textbf{CSS Variables:} Sử dụng biến để quản lý bảng màu chủ đạo (Slate-900, Indigo-600), giúp dễ dàng thay đổi thương hiệu của hệ thống.
+    \item \textbf{Phương pháp BEM (Block - Element - Modifier):} Cách đặt tên class CSS có cấu trúc (ví dụ: \texttt{.card}, \texttt{.card\_\_header}, \texttt{.card--highlight}) giúp mã CSS không bị xung đột và dễ bảo trì.
+\end{itemize}
+
+\section{Quy trình phát triển và Công cụ hỗ trợ}
+\subsection{Quản lý phụ thuộc với Composer}
+Composer được sử dụng để quản lý các thư viện bên thứ ba và thực hiện tự động nạp lớp (Autoloading) theo tiêu chuẩn PSR-4. Điều này giúp loại bỏ hoàn toàn các lệnh \texttt{require\_once} thủ công, làm cho cấu trúc mã nguồn chuyên nghiệp và rõ ràng.
+
+\subsection{Tiêu chuẩn mã nguồn PSR}
+Dự án tuân thủ các khuyến nghị từ PHP-FIG:
+\begin{itemize}
+    \item \textbf{PSR-1/PSR-12:} Quy chuẩn về cách trình bày mã nguồn (thụt lề, đặt tên biến, dấu ngoặc).
+    \item \textbf{PSR-4:} Quy chuẩn về cấu trúc thư mục và đặt tên không gian tên (Namespace).
+\end{itemize}
+
+\subsection{Mô hình phát triển Agile/Scrum}
+Hệ thống được phát triển theo tư duy Agile, chia nhỏ các tính năng thành từng Sprint (chu kỳ) ngắn:
+\begin{enumerate}
+    \item Phân tích yêu cầu và thiết kế prototype.
+    \item Lập trình chức năng cốt lõi (Core & DB).
+    \item Kiểm thử và lấy phản hồi từ người dùng.
+    \item Hoàn thiện và đóng gói.
+\end{enumerate}
+\newpage

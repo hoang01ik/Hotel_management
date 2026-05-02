@@ -19,6 +19,10 @@ require_once __DIR__ . '/Models/Staff.php';
 require_once __DIR__ . '/Models/Inventory.php';
 require_once __DIR__ . '/Models/Utility.php';
 require_once __DIR__ . '/Models/Expense.php';
+require_once __DIR__ . '/Models/Notification.php';
+require_once __DIR__ . '/Models/Message.php';
+require_once __DIR__ . '/Models/Payroll.php';
+
 
 // Repositories (Interfaces)
 require_once __DIR__ . '/Repositories/IRoomRepository.php';
@@ -28,6 +32,7 @@ require_once __DIR__ . '/Repositories/IStaffRepository.php';
 require_once __DIR__ . '/Repositories/IInventoryRepository.php';
 require_once __DIR__ . '/Repositories/IUtilityRepository.php';
 require_once __DIR__ . '/Repositories/IExpenseRepository.php';
+require_once __DIR__ . '/Repositories/INotificationRepository.php';
 
 // SQL Repositories
 require_once __DIR__ . '/Repositories/SqlRoomRepository.php';
@@ -37,6 +42,10 @@ require_once __DIR__ . '/Repositories/SqlStaffRepository.php';
 require_once __DIR__ . '/Repositories/SqlInventoryRepository.php';
 require_once __DIR__ . '/Repositories/SqlUtilityRepository.php';
 require_once __DIR__ . '/Repositories/SqlExpenseRepository.php';
+require_once __DIR__ . '/Repositories/SqlNotificationRepository.php';
+require_once __DIR__ . '/Repositories/SqlMessageRepository.php';
+require_once __DIR__ . '/Repositories/SqlPayrollRepository.php';
+
 
 // Controllers (Base then concrete)
 require_once __DIR__ . '/Controllers/Controller.php';
@@ -51,6 +60,11 @@ require_once __DIR__ . '/Controllers/InventoryController.php';
 require_once __DIR__ . '/Controllers/UtilityController.php';
 require_once __DIR__ . '/Controllers/ExpenseController.php';
 require_once __DIR__ . '/Controllers/CalendarController.php';
+require_once __DIR__ . '/Controllers/GuideController.php';
+require_once __DIR__ . '/Controllers/NotificationController.php';
+require_once __DIR__ . '/Controllers/ChatController.php';
+require_once __DIR__ . '/Controllers/FinanceController.php';
+
 
 
 // Optional: Add staff/report controllers if needed later.

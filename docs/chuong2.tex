@@ -1,0 +1,216 @@
+\chapter{PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG}
+
+\section{Phân tích yêu cầu hệ thống chi tiết}
+Dựa trên khảo sát thực tế quy trình vận hành khách sạn, hệ thống LuxHome được phân tách thành các phân hệ chức năng chuyên biệt, đảm bảo tính liên kết chặt chẽ nhưng vẫn giữ được sự độc lập trong xử lý dữ liệu.
+
+\subsection{Phân hệ Quản lý Lưu trú (Booking Management)}
+Đây là phân hệ cốt lõi, xử lý toàn bộ vòng đời của một khách lưu trú:
+\begin{itemize}
+\item \textbf{Sơ đồ phòng (Room Map):} Hiển thị trực quan tình trạng tất cả các phòng. Hỗ trợ lọc theo loại phòng và trạng thái.
+\item \textbf{Check-in (Nhận phòng):}
+  \begin{itemize}
+  \item Tiếp nhận thông tin khách hàng (mới hoặc cũ).
+  \item Chọn phòng và thời gian lưu trú dự kiến.
+  \item Tự động cập nhật trạng thái phòng sang "Occupied".
+  \end{itemize}
+\item \textbf{Check-out (Trả phòng):}
+  \begin{itemize}
+  \item Tính toán thời gian ở thực tế.
+  \item Tổng hợp chi phí phòng và các dịch vụ đi kèm.
+  \item Xuất hóa đơn và giải phóng phòng về trạng thái "Cleaning" hoặc "Vacant".
+  \end{itemize}
+\end{itemize}
+
+\subsection{Phân hệ Quản lý Tài chính và Thu chi (Finance \& Expense)}
+Giúp chủ khách sạn kiểm soát dòng tiền một cách minh bạch:
+\begin{itemize}
+\item \textbf{Quản lý thu chi:} Ghi nhận các khoản chi phí vận hành (điện, nước, sửa chữa) và các khoản thu ngoài tiền phòng.
+\item \textbf{Quản lý lương (Payroll):} Tự động tính toán lương nhân viên dựa trên mức lương cơ bản và các khoản phụ cấp/khấu trừ.
+\item \textbf{Báo cáo doanh thu:} Tổng hợp dữ liệu từ các hóa đơn đặt phòng và phiếu chi để đưa ra bức tranh tài chính tổng thể.
+\end{itemize}
+
+\subsection{Phân hệ Quản lý Nhân sự và Phân quyền (Staff \& Auth)}
+Đảm bảo an toàn hệ thống và hiệu quả làm việc của nhân viên:
+\begin{itemize}
+\item \textbf{Quản lý nhân viên:} Lưu trữ hồ sơ, vị trí công tác và thông tin đăng nhập.
+\item \textbf{Phân quyền (RBAC):} Giới hạn quyền truy cập dựa trên vai trò (Admin/Staff). Ví dụ: Chỉ Admin mới có quyền xem báo cáo tài chính và xóa dữ liệu.
+\item \textbf{Thảo luận nội bộ (Chat):} Kênh giao tiếp thời gian thực cho nhân viên trao đổi công việc ngay trên hệ thống.
+\end{itemize}
+
+\subsection{Phân hệ Quản lý Vật tư và Tiện ích (Inventory \& Utilities)}
+\begin{itemize}
+\item \textbf{Kho vật tư:} Theo dõi số lượng hàng tồn kho (đồ dùng tiêu hao, đồ dùng một lần).
+\item \textbf{Tiện ích phòng:} Quản lý các dịch vụ đi kèm từng loại phòng (WiFi, Minibar, Điều hòa).
+\end{itemize}
+
+\section{Thiết kế cơ sở dữ liệu chi tiết}
+Cơ sở dữ liệu \texttt{hotel\_management} được thiết kế theo chuẩn 3NF, sử dụng Storage Engine InnoDB để hỗ trợ giao dịch (Transactions) và ràng buộc toàn vẹn.
+
+\subsection{Đặc tả chi tiết các bảng dữ liệu}
+\paragraph{Bảng \texttt{rooms} (Danh mục phòng)}
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng rooms]
+CREATE TABLE `rooms` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(50) NOT NULL,
+  `type` VARCHAR(50) NOT NULL,
+  `price` VARCHAR(50) NOT NULL,
+  `status` VARCHAR(20) DEFAULT 'Vacant',
+  `electricity_price` DECIMAL(10, 2) DEFAULT 0.00,
+  `utilities` JSON DEFAULT NULL,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+\end{lstlisting}
+
+\paragraph{Bảng \texttt{guests} (Thông tin khách hàng)}
+Lưu trữ thông tin định danh để phục vụ việc khai báo tạm trú và chăm sóc khách hàng thân thiết.
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng guests]
+CREATE TABLE `guests` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `phone` VARCHAR(20),
+  `id_card` VARCHAR(50),
+  `address` TEXT,
+  `last_visit` DATE
+);
+\end{lstlisting}
+
+\paragraph{Bảng \texttt{bookings} (Thông tin lưu trú)}
+Đây là bảng cầu nối quan trọng nhất, liên kết giữa Khách hàng và Phòng.
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng bookings]
+CREATE TABLE `bookings` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `guest_id` INT NOT NULL,
+  `room_id` INT NOT NULL,
+  `check_in` DATE NOT NULL,
+  `check_out` DATE,
+  `total_price` DECIMAL(12, 2) DEFAULT 0.00,
+  `status` VARCHAR(20) DEFAULT 'Confirmed',
+  FOREIGN KEY (`guest_id`) REFERENCES `guests`(`id`),
+  FOREIGN KEY (`room_id`) REFERENCES `rooms`(`id`)
+);
+\end{lstlisting}
+
+\paragraph{Bảng \texttt{staff} (Nhân sự và Tài khoản)}
+Lưu trữ thông tin nhân viên và thông tin xác thực.
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng staff]
+CREATE TABLE `staff` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(255) NOT NULL,
+  `role` VARCHAR(20) NOT NULL, -- admin/staff
+  `username` VARCHAR(50) UNIQUE NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `salary` DECIMAL(15, 2)
+);
+\end{lstlisting}
+
+\paragraph{Bảng \texttt{expenses} (Quản lý thu chi)}
+Ghi lại mọi biến động dòng tiền không thuộc hóa đơn đặt phòng.
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng expenses]
+CREATE TABLE `expenses` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `type` ENUM('Income', 'Expense') NOT NULL,
+  `category` VARCHAR(100) NOT NULL,
+  `amount` DECIMAL(15, 2) NOT NULL,
+  `description` TEXT,
+  `date` DATE NOT NULL,
+  `staff_id` INT,
+  FOREIGN KEY (`staff_id`) REFERENCES `staff`(`id`)
+);
+\end{lstlisting}
+
+\paragraph{Bảng \texttt{payrolls} (Quản lý lương)}
+Lưu trữ kết quả tính lương hàng tháng cho nhân viên.
+\begin{lstlisting}[language=SQL, caption=Cấu trúc bảng payrolls]
+CREATE TABLE `payrolls` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `staff_id` INT NOT NULL,
+  `month` VARCHAR(7) NOT NULL, -- YYYY-MM
+  `base_salary` DECIMAL(15, 2) NOT NULL,
+  `bonus` DECIMAL(15, 2) DEFAULT 0,
+  `deductions` DECIMAL(15, 2) DEFAULT 0,
+  `final_amount` DECIMAL(15, 2) NOT NULL,
+  `status` ENUM('Pending', 'Paid') DEFAULT 'Pending',
+  FOREIGN KEY (`staff_id`) REFERENCES `staff`(`id`)
+);
+\end{lstlisting}
+
+\subsection{Sơ đồ mối quan hệ (ERD) và ràng buộc}
+Hệ thống sử dụng các ràng buộc khóa ngoại (Foreign Keys) với tùy chọn \texttt{ON DELETE CASCADE} tại một số bảng phụ thuộc để đảm bảo tính nhất quán dữ liệu. Mối quan hệ giữa \textit{Rooms} và \textit{Bookings} là mối quan hệ một - nhiều ($1-n$) theo thời gian, nhưng tại một thời điểm xác định, một phòng chỉ có thể thuộc về một booking đang hoạt động.
+
+\section{Thiết kế kiến trúc phần mềm thực tế}
+Dự án được xây dựng dựa trên sự kết hợp giữa mô hình MVC truyền thống và Repository Pattern hiện đại.
+
+\subsection{Cơ chế Routing và Front Controller}
+Tệp \texttt{public/index.php} đóng vai trò là cửa ngõ duy nhất. Quy trình định tuyến diễn ra như sau:
+\begin{enumerate}
+\item Phân tích \texttt{REQUEST\_URI} để tách lấy tên Controller và Action.
+\item Kiểm tra quyền truy cập thông qua Session. Nếu chưa đăng nhập và không phải trang Auth, điều hướng về \texttt{/login}.
+\item Khởi tạo Controller tương ứng và gọi phương thức (Action).
+\end{enumerate}
+
+\subsection{Tầng Controller cơ sở (Base Controller)}
+Lớp \texttt{App\textbackslash Controllers\textbackslash Controller} cung cấp các tiện ích chung cho tất cả các Controller con:
+\begin{itemize}
+    \item \textbf{Phương thức \texttt{render()}:} Sử dụng \texttt{ob\_start()} để đệm đầu ra, cho phép nhúng dữ liệu vào View và bọc nội dung vào tệp layout chính.
+    \item \textbf{Phương thức \texttt{checkAccess()}:} Thực hiện kiểm tra vai trò người dùng (RBAC) một cách tập trung.
+\end{itemize}
+
+\subsection{Thiết kế tầng Repository}
+Mỗi thực thể chính đều có một Interface định nghĩa các phương thức cần thiết. Việc triển khai cụ thể (ví dụ: \texttt{SqlRoomRepository}) sẽ chứa các câu lệnh SQL. 
+\begin{itemize}
+    \item \textbf{Lợi ích:} Khi cần thay đổi cấu trúc bảng hoặc chuyển sang cơ sở dữ liệu khác (như NoSQL), ta chỉ cần tạo một lớp thực thi mới mà không cần sửa đổi bất kỳ dòng mã nào trong Controller.
+\end{itemize}
+\section{Thiết kế giao diện người dùng (UI/UX)}
+Giao diện được thiết kế hướng tới sự tối giản, hiện đại và tối ưu cho công việc quản trị.
+
+\subsection{Cấu trúc Layout chung}
+Tệp \texttt{src/Views/layout/main.php} định nghĩa khung sườn của ứng dụng:
+\begin{itemize}
+\item \textbf{Sidebar:} Chứa hệ thống menu điều hướng được phân nhóm theo chức năng (Phân tích, Vận hành, Quản trị).
+\item \textbf{Header:} Hiển thị Breadcrumb, thông tin ngày tháng, thông báo và hồ sơ người dùng.
+\item \textbf{Main Content:} Khu vực hiển thị nội dung động của từng trang.
+\end{itemize}
+
+\subsection{Phong cách thiết kế "Modern Industrial"}
+\begin{itemize}
+\item \textbf{Màu sắc:} Sử dụng hệ màu Slate (Xám xanh) làm chủ đạo, tạo cảm giác chuyên nghiệp và bền bỉ.
+\item \textbf{Typography:} Sử dụng phông chữ "Inter" - một phông chữ hiện đại được tối ưu hóa cho hiển thị trên màn hình máy tính.
+\item \textbf{Micro-interactions:} Các hiệu ứng Page Load Transitions và Card Hover được thêm vào để tăng tính tương tác và làm cho ứng dụng trở nên "sống" hơn.
+\end{itemize}
+
+\section{Phân tích luồng dữ liệu (Data Flow Analysis)}
+\subsection{Luồng nghiệp vụ Đặt phòng (Booking Flow)}
+\begin{enumerate}
+\item Nhân viên chọn phòng trên Room Map $\rightarrow$ Chuyển đến trang Create Booking.
+\item Hệ thống truy vấn danh sách khách hàng từ \texttt{SqlGuestRepository} để hỗ trợ tìm kiếm nhanh.
+\item Khi nhấn "Lưu", \texttt{BookingController} thực hiện đồng thời:
+  \begin{itemize}
+  \item Gọi \texttt{SqlBookingRepository->create()} để lưu bản ghi mới.
+  \item Gọi \texttt{SqlRoomRepository->updateStatus()} để chuyển trạng thái phòng sang "Occupied".
+  \item Ghi log hoạt động thông qua \texttt{Logger}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Luồng nghiệp vụ Trả phòng (Check-out Flow)}
+\begin{enumerate}
+\item Hệ thống truy vấn thông tin Booking hiện tại và thông tin giá phòng.
+\item Tính toán \texttt{total\_price} dựa trên số đêm ở thực tế.
+\item Cập nhật trạng thái Booking thành "CheckedOut" và giải phóng phòng.
+\end{enumerate}
+
+\section{Thiết kế hệ thống báo cáo (Reporting Design)}
+Hệ thống báo cáo được thiết kế để tổng hợp dữ liệu từ nhiều nguồn:
+\begin{itemize}
+\item \textbf{Doanh thu phòng:} Tổng hợp từ bảng \texttt{bookings} với trạng thái "CheckedOut".
+\item \textbf{Lợi nhuận ròng:} Tính toán theo công thức: $\sum(\text{Doanh thu phòng}) + \sum(\text{Thu nhập khác}) - \sum(\text{Chi phí}) - \sum(\text{Lương nhân viên})$.
+\item \textbf{Thống kê mật độ:} Tính toán tỷ lệ phần trăm số ngày phòng được thuê so với tổng số ngày trong tháng.
+\end{itemize}
+
+\section{Thiết kế giao tiếp đa nền tảng (Future API Design)}
+Mặc dù phiên bản hiện tại sử dụng render phía máy chủ (SSR), kiến trúc Repository đã sẵn sàng để chuyển đổi sang mô hình RESTful API:
+\begin{itemize}
+\item \textbf{Endpoint mẫu:} \texttt{GET /api/rooms} trả về danh sách phòng dưới dạng JSON.
+\item \textbf{Cơ chế xác thực:} Có thể thay thế Session bằng JWT (JSON Web Token) tại tầng \texttt{Controller} mà không cần thay đổi logic tại tầng \texttt{Repository}.
+\end{itemize}
+
+\newpage

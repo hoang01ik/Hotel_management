@@ -165,4 +165,11 @@ class SqlExpenseRepository implements IExpenseRepository
         $stmt = $this->db->query("SELECT YEAR(expense_date) as year, SUM(amount) as total FROM expenses GROUP BY year");
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getCategoryStats(string $month): array
+    {
+        $stmt = $this->db->prepare("SELECT category, SUM(amount) as total FROM expenses WHERE expense_date LIKE ? AND type = 'Expense' GROUP BY category");
+        $stmt->execute([$month . '%']);
+        return $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
+    }
 }

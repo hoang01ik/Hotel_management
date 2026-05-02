@@ -21,16 +21,44 @@ class RoomController extends Controller
     {
         $type = $_GET['type'] ?? null;
         $status = $_GET['status'] ?? null;
+        $date = $_GET['date'] ?? null;
         $rooms = $this->roomRepo->getAll($type, $status);
 
         $data = [
             'title' => 'Quản lý phòng - LuxHome',
             'activePage' => 'rooms',
             'pageHeader' => 'Sơ đồ & Danh sách phòng',
-            'rooms' => $rooms
+            'rooms' => $rooms,
+            'preselectedDate' => $date
         ];
 
         $this->render('rooms.index', $data);
+    }
+
+    public function details(): void
+    {
+        $id = (int)($_GET['id'] ?? 0);
+        $room = $this->roomRepo->getById($id);
+        
+        if (!$room) {
+            header('Location: index.php?controller=room');
+            exit;
+        }
+
+        $bookingRepo = new \App\Repositories\SqlBookingRepository();
+        $history = $bookingRepo->getAll($id); // Filter by room_id
+        $inventory = $this->roomRepo->getRoomInventory($id);
+
+        $data = [
+            'title' => 'Chi tiết phòng ' . $room->name . ' - LuxHome',
+            'activePage' => 'rooms',
+            'pageHeader' => 'Thông tin chi tiết: Phòng ' . $room->name,
+            'room' => $room,
+            'history' => $history,
+            'inventory' => $inventory
+        ];
+
+        $this->render('rooms.details', $data);
     }
 
     public function create(): void
@@ -56,8 +84,13 @@ class RoomController extends Controller
                 null,
                 $_POST['name'],
                 $_POST['type'],
-                'Vacant',
                 $_POST['price'],
+                'Vacant',
+                (int)($_POST['floor'] ?? 1),
+                (int)($_POST['capacity'] ?? 2),
+                (float)($_POST['area'] ?? 0),
+                $_POST['description'] ?? '',
+                $_POST['image_url'] ?? '',
                 $_POST['utilities'] ?? []
             );
             $this->roomRepo->create($room);
@@ -112,6 +145,11 @@ class RoomController extends Controller
             $room->name = $_POST['name'];
             $room->type = $_POST['type'];
             $room->price = $_POST['price'];
+            $room->floor = (int)($_POST['floor'] ?? 1);
+            $room->capacity = (int)($_POST['capacity'] ?? 2);
+            $room->area = (float)($_POST['area'] ?? 0);
+            $room->description = $_POST['description'] ?? '';
+            $room->image_url = $_POST['image_url'] ?? '';
             $room->utilities = $_POST['utilities'] ?? [];
 
             $this->roomRepo->update($room);

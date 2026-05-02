@@ -49,7 +49,7 @@ class Logger
             $exception->getFile(),
             $exception->getLine()
         );
-        $session_data = $_SESSION;
+        $session_data = isset($_SESSION) ? $_SESSION : [];
         if (isset($session_data['user']['password'])) {
             $session_data['user']['password'] = '******';
         }

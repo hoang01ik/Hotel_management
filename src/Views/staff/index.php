@@ -102,13 +102,16 @@
                         <span style="font-size: 0.7rem; color: var(--slate-400); font-weight: 500;">Liên hệ trực tiếp</span>
                     </td>
                     <td>
-                        <span style="color: var(--slate-900); font-weight: 800; font-size: 0.9375rem;"><?= number_format($member->salary, 0, ',', '.') ?> <small style="font-weight: 500; opacity: 0.5;">đ</small></span>
+                        <span style="color: var(--slate-900); font-weight: 800; font-size: 0.9375rem;"><?= number_format((float)str_replace(',', '', $member->salary), 0, ',', '.') ?> <small style="font-weight: 500; opacity: 0.5;">đ</small></span>
                     </td>
                     <td>
                          <span style="color: var(--slate-500); font-size: 0.8125rem; font-weight: 600;"><?= date('d/m/Y', strtotime($member->join_date)) ?></span>
                     </td>
                     <td style="text-align: right; padding-right: 2rem;">
-                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                        <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                            <a href="/index.php?controller=staff&action=pay&id=<?= $member->id ?>" style="width: 34px; height: 34px; border-radius: 8px; background: #ecfdf5; border: 1px solid #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Trả lương">
+                                <i class="fas fa-money-bill-wave" style="font-size: 0.8rem;"></i>
+                            </a>
                             <a href="/index.php?controller=staff&action=edit&id=<?= $member->id ?>" style="width: 34px; height: 34px; border-radius: 8px; background: var(--slate-50); border: 1px solid var(--slate-200); color: var(--slate-600); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Chỉnh sửa">
                                 <i class="fas fa-pen" style="font-size: 0.8rem;"></i>
                             </a>

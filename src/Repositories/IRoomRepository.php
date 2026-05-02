@@ -12,4 +12,5 @@ interface IRoomRepository
     public function update(Room $room): void;
     public function updateStatus(int $id, string $status): void;
     public function delete(int $id): void;
+    public function getRoomInventory(int $roomId): array;
 }

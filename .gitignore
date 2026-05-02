@@ -1,1 +1,17 @@
 .gitnexus
+.agent/
+.claude/
+.gemini/
+.geminiignore
+logs/
+tmp/
+vendor/
+.env
+*.log
+docs/*.aux
+docs/*.log
+docs/*.out
+docs/*.toc
+docs/*.lof
+docs/*.lot
+docs/*.pdf

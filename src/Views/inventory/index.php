@@ -11,7 +11,7 @@
         </div>
         
         <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
-        <a href="/index.php?controller=inventory&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: 10px;">
+        <a href="index.php?controller=inventory&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: 10px;">
             <i class="fas fa-plus" style="font-size: 0.75rem;"></i> 
             <span>Nhập kho mới</span>
         </a>
@@ -93,10 +93,10 @@
                     <?php if (($_SESSION['user']['role'] ?? '') === 'admin'): ?>
                     <td style="text-align: right; padding-right: 2rem;">
                          <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                            <a href="/index.php?controller=inventory&action=edit&id=<?= $item->id ?>" style="width: 36px; height: 36px; border-radius: 10px; background: var(--slate-50); border: 1px solid var(--slate-200); color: var(--slate-600); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Chỉnh sửa">
+                            <a href="index.php?controller=inventory&action=edit&id=<?= $item->id ?>" style="width: 36px; height: 36px; border-radius: 10px; background: var(--slate-50); border: 1px solid var(--slate-200); color: var(--slate-600); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Chỉnh sửa">
                                 <i class="fas fa-pen" style="font-size: 0.85rem;"></i>
                             </a>
-                            <a href="/index.php?controller=inventory&action=delete&id=<?= $item->id ?>" onclick="return confirm('Bạn có chắc chắn muốn xóa vật tư này khỏi kho?')" style="width: 36px; height: 36px; border-radius: 10px; background: #fef2f2; border: 1px solid #fee2e2; color: var(--danger); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Xóa bản ghi">
+                            <a href="index.php?controller=inventory&action=delete&id=<?= $item->id ?>" onclick="return confirm('Bạn có chắc chắn muốn xóa vật tư này khỏi kho?')" style="width: 36px; height: 36px; border-radius: 10px; background: #fef2f2; border: 1px solid #fee2e2; color: var(--danger); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: 0.2s;" title="Xóa bản ghi">
                                 <i class="fas fa-trash-alt" style="font-size: 0.85rem;"></i>
                             </a>
                          </div>

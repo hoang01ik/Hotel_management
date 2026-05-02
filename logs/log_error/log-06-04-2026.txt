@@ -38,3 +38,63 @@
         "HTTP_USER_AGENT": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/146.0.0.0 Safari\/537.36"
     }
 }
+[09:13:24] [ERROR] [GET /index.php?controller=Dashboard] - Uncaught Exception: Division by zero in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\dashboard\index.php on line 33 {
+    "trace": "#0 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\Controller.php(18): require()\n#1 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\DashboardController.php(38): App\\Controllers\\Controller->render('dashboard.index', Array)\n#2 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\public\\index.php(28): App\\Controllers\\DashboardController->index(NULL)\n#3 {main}",
+    "previous": null,
+    "input": {
+        "controller": "Dashboard"
+    },
+    "session": {
+        "user": {
+            "id": 5,
+            "name": "Administrator",
+            "username": "admin",
+            "role": "admin"
+        }
+    },
+    "server": {
+        "SERVER_SOFTWARE": "PHP 8.2.12 Development Server",
+        "REMOTE_ADDR": "127.0.0.1",
+        "HTTP_USER_AGENT": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/146.0.0.0 Safari\/537.36"
+    }
+}
+[09:13:26] [ERROR] [GET /index.php?controller=Dashboard] - Uncaught Exception: Division by zero in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\dashboard\index.php on line 33 {
+    "trace": "#0 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\Controller.php(18): require()\n#1 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\DashboardController.php(38): App\\Controllers\\Controller->render('dashboard.index', Array)\n#2 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\public\\index.php(28): App\\Controllers\\DashboardController->index(NULL)\n#3 {main}",
+    "previous": null,
+    "input": {
+        "controller": "Dashboard"
+    },
+    "session": {
+        "user": {
+            "id": 5,
+            "name": "Administrator",
+            "username": "admin",
+            "role": "admin"
+        }
+    },
+    "server": {
+        "SERVER_SOFTWARE": "PHP 8.2.12 Development Server",
+        "REMOTE_ADDR": "127.0.0.1",
+        "HTTP_USER_AGENT": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/146.0.0.0 Safari\/537.36"
+    }
+}
+[09:13:30] [ERROR] [GET /index.php?controller=Dashboard] - Uncaught Exception: Division by zero in D:\PROJECT\DoAnCongNghePhanMem\QuanLyKhachSan\src\Views\dashboard\index.php on line 33 {
+    "trace": "#0 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\Controller.php(18): require()\n#1 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\src\\Controllers\\DashboardController.php(38): App\\Controllers\\Controller->render('dashboard.index', Array)\n#2 D:\\PROJECT\\DoAnCongNghePhanMem\\QuanLyKhachSan\\public\\index.php(28): App\\Controllers\\DashboardController->index(NULL)\n#3 {main}",
+    "previous": null,
+    "input": {
+        "controller": "Dashboard"
+    },
+    "session": {
+        "user": {
+            "id": 5,
+            "name": "Administrator",
+            "username": "admin",
+            "role": "admin"
+        }
+    },
+    "server": {
+        "SERVER_SOFTWARE": "PHP 8.2.12 Development Server",
+        "REMOTE_ADDR": "127.0.0.1",
+        "HTTP_USER_AGENT": "Mozilla\/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit\/537.36 (KHTML, like Gecko) Chrome\/146.0.0.0 Safari\/537.36"
+    }
+}

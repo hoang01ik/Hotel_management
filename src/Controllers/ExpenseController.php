@@ -61,13 +61,13 @@ class ExpenseController extends Controller
             );
             $this->expenseRepo->create($expense);
         }
-        header('Location: /index.php?controller=expense');
+        header('Location: /Expense');
         exit;
     }
 
-    public function edit(): void
+    public function edit($id = null): void
     {
-        $id = (int)($_GET['id'] ?? 0);
+        $id = (int)($id ?? $_GET['id'] ?? 0);
         $expense = $this->expenseRepo->getById($id);
 
         $data = [
@@ -94,17 +94,17 @@ class ExpenseController extends Controller
             );
             $this->expenseRepo->update($expense);
         }
-        header('Location: /index.php?controller=expense');
+        header('Location: /Expense');
         exit;
     }
 
-    public function delete(): void
+    public function delete($id = null): void
     {
-        $id = (int)($_GET['id'] ?? 0);
+        $id = (int)($id ?? $_GET['id'] ?? 0);
         if ($id > 0) {
             $this->expenseRepo->delete($id);
         }
-        header('Location: /index.php?controller=expense');
+        header('Location: /Expense');
         exit;
     }
 

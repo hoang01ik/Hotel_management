@@ -15,16 +15,36 @@ class SqlBookingRepository implements IBookingRepository
         $this->db = Database::getConnection();
     }
 
-    public function getAll(): array
+    public function getAll(?int $roomId = null, ?int $guestId = null, ?string $status = null): array
     {
-        // Join with guests and rooms to get names
-        $stmt = $this->db->query("
+        $sql = "
             SELECT b.*, g.name as guest_name, r.name as room_name 
             FROM bookings b
             JOIN guests g ON b.guest_id = g.id
             JOIN rooms r ON b.room_id = r.id
-            ORDER BY b.id DESC
-        ");
+            WHERE 1=1
+        ";
+        $params = [];
+
+        if ($roomId) {
+            $sql .= " AND b.room_id = ?";
+            $params[] = $roomId;
+        }
+
+        if ($guestId) {
+            $sql .= " AND b.guest_id = ?";
+            $params[] = $guestId;
+        }
+
+        if ($status) {
+            $sql .= " AND b.status = ?";
+            $params[] = $status;
+        }
+
+        $sql .= " ORDER BY b.id DESC";
+        
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
         $results = $stmt->fetchAll();
         
         $bookings = [];
@@ -112,9 +132,61 @@ class SqlBookingRepository implements IBookingRepository
         }
     }
 
+    public function updatePrice(int $id, float $totalPrice): void
+    {
+        $stmt = $this->db->prepare("UPDATE bookings SET total_price = ? WHERE id = ?");
+        $stmt->execute([$totalPrice, $id]);
+    }
+
+    public function autoCheckoutExpired(): int
+    {
+        $today = date('Y-m-d');
+        // Find bookings that are CheckedIn but check_out date is before today
+        $stmt = $this->db->prepare("
+            SELECT b.id, b.room_id, r.name as room_name 
+            FROM bookings b
+            JOIN rooms r ON b.room_id = r.id
+            WHERE b.status = 'CheckedIn' AND b.check_out < ?
+        ");
+        $stmt->execute([$today]);
+        $expired = $stmt->fetchAll();
+
+        foreach ($expired as $b) {
+            $this->updateStatus((int)$b['id'], 'CheckedOut');
+            
+            // Create a system notification
+            $notiStmt = $this->db->prepare("
+                INSERT INTO notifications (title, message, type) 
+                VALUES (?, ?, ?)
+            ");
+            $notiStmt->execute([
+                'Tự động trả phòng',
+                "Phòng {$b['room_name']} (Booking #{$b['id']}) đã hết hạn lưu trú và được hệ thống tự động Checkout. Vui lòng kiểm tra và dọn dẹp.",
+                'info'
+            ]);
+        }
+
+        return count($expired);
+    }
+
     public function delete(int $id): void
     {
         $stmt = $this->db->prepare("DELETE FROM bookings WHERE id = ?");
         $stmt->execute([$id]);
+    }
+
+    public function getTotalRevenueStats(?string $month = null): float
+    {
+        $sql = "SELECT SUM(total_price) as total FROM bookings WHERE status IN ('CheckedOut', 'CheckedIn')";
+        $params = [];
+        if ($month) {
+            $sql .= " AND (check_in LIKE ? OR check_out LIKE ?)";
+            $params[] = $month . "%";
+            $params[] = $month . "%";
+        }
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        $row = $stmt->fetch();
+        return (float)($row['total'] ?? 0);
     }
 }

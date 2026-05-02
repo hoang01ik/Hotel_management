@@ -9,12 +9,12 @@
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem;">
                 <div style="grid-column: span 2;">
                     <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Tên phòng / Số hiệu</label>
-                    <input type="text" name="name" required placeholder="Ví dụ: 101, Deluxe 01" style="font-size: 1rem; font-weight: 700; height: 52px; border-radius: 12px;">
+                    <input type="text" name="name" required placeholder="Ví dụ: 101, Deluxe 01" style="font-size: 1rem; font-weight: 700; height: 52px; border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
                 </div>
 
                 <div>
                     <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Phân loại phòng</label>
-                    <select name="type" style="height: 52px; font-weight: 600; border-radius: 12px; cursor: pointer;">
+                    <select name="type" style="height: 52px; font-weight: 600; border-radius: 12px; cursor: pointer; width: 100%; padding: 0 1rem; border: var(--border-main);">
                         <option value="Phòng đơn">Phòng đơn (Standard)</option>
                         <option value="Phòng đôi">Phòng đôi (Twin/Double)</option>
                         <option value="VIP Suite">VIP Suite (Executive)</option>
@@ -23,7 +23,32 @@
 
                 <div>
                     <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Giá thuê dự kiến (VNĐ / Đêm)</label>
-                    <input type="text" name="price" required placeholder="750.000" style="height: 52px; font-weight: 700; font-size: 1rem; color: var(--primary); border-radius: 12px;">
+                    <input type="text" name="price" required placeholder="750.000" style="height: 52px; font-weight: 700; font-size: 1rem; color: var(--primary); border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Tầng</label>
+                    <input type="number" name="floor" value="1" min="1" required style="height: 52px; font-weight: 700; border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Sức chứa (Người)</label>
+                    <input type="number" name="capacity" value="2" min="1" required style="height: 52px; font-weight: 700; border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Diện tích (m²)</label>
+                    <input type="number" step="0.1" name="area" placeholder="25.5" style="height: 52px; font-weight: 700; border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
+                </div>
+
+                <div>
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">URL Ảnh minh họa</label>
+                    <input type="text" name="image_url" placeholder="https://..." style="height: 52px; font-weight: 600; border-radius: 12px; width: 100%; padding: 0 1rem; border: var(--border-main);">
+                </div>
+
+                <div style="grid-column: span 2;">
+                    <label style="display: block; font-weight: 700; font-size: 0.75rem; color: var(--slate-400); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Mô tả ngắn</label>
+                    <textarea name="description" placeholder="Nhập mô tả chi tiết về phòng..." style="width: 100%; min-height: 100px; padding: 1rem; border: var(--border-main); border-radius: 12px; font-family: inherit; font-size: 0.875rem;"></textarea>
                 </div>
             </div>
 

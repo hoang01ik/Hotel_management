@@ -68,4 +68,23 @@ class SqlInventoryRepository implements IInventoryRepository
         $stmt = $this->db->prepare("DELETE FROM inventory WHERE id = ?");
         $stmt->execute([$id]);
     }
+
+    public function getLowStockItems(int $threshold): array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM inventory WHERE qty <= ? ORDER BY qty ASC");
+        $stmt->execute([$threshold]);
+        $results = $stmt->fetchAll();
+        
+        $items = [];
+        foreach ($results as $row) {
+            $items[] = new Inventory(
+                (int)$row['id'],
+                $row['name'],
+                (int)$row['qty'],
+                $row['unit'],
+                $row['status']
+            );
+        }
+        return $items;
+    }
 }

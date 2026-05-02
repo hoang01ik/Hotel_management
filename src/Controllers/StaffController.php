@@ -4,7 +4,9 @@ namespace App\Controllers;
 
 use App\Repositories\IStaffRepository;
 use App\Repositories\SqlStaffRepository;
+use App\Repositories\SqlExpenseRepository;
 use App\Models\Staff;
+use App\Models\Expense;
 
 class StaffController extends Controller
 {
@@ -62,9 +64,9 @@ class StaffController extends Controller
         exit;
     }
 
-    public function edit(): void
+    public function edit($id = null): void
     {
-        $id = (int)($_GET['id'] ?? 0);
+        $id = (int)($id ?? $_GET['id'] ?? 0);
         $member = $this->staffRepo->getById($id);
 
         $data = [
@@ -97,15 +99,66 @@ class StaffController extends Controller
                 $this->staffRepo->update($member);
             }
         }
-        header('Location: index.php?controller=staff');
+        header('Location: /Staff');
         exit;
-}
+    }
 
-    public function delete(): void
+    public function delete($id = null): void
     {
-        $id = (int)($_GET['id'] ?? 0);
+        $id = (int)($id ?? $_GET['id'] ?? 0);
         if ($id > 0) {
             $this->staffRepo->delete($id);
+        }
+        header('Location: /Staff');
+        exit;
+    }
+
+    public function pay($id = null): void
+    {
+        $id = (int)($id ?? $_GET['id'] ?? 0);
+        $member = $this->staffRepo->getById($id);
+
+        if (!$member) {
+            header('Location: index.php?controller=staff');
+            exit;
+        }
+
+        $data = [
+            'title' => 'Trả lương nhân viên - LuxHome',
+            'activePage' => 'staff',
+            'pageHeader' => 'Lập phiếu chi lương',
+            'member' => $member,
+            'currentMonth' => date('m/Y')
+        ];
+
+        $this->render('staff.pay', $data);
+    }
+
+    public function processPayment(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $id = (int)$_POST['staff_id'];
+            $member = $this->staffRepo->getById($id);
+            
+            if ($member) {
+                $expenseRepo = new SqlExpenseRepository();
+                $reason = $_POST['adjustment_reason'] ?? '';
+                $description = "Trả lương cho {$member->name} - Tháng {$_POST['month']}";
+                if (!empty($reason)) {
+                    $description .= "\nChi tiết điều chỉnh:\n" . $reason;
+                }
+                
+                $expense = new Expense(
+                    null,
+                    $_POST['payment_date'],
+                    'Lương nhân viên',
+                    (float)$_POST['amount'],
+                    $description,
+                    'Paid',
+                    'Expense'
+                );
+                $expenseRepo->create($expense);
+            }
         }
         header('Location: index.php?controller=staff');
         exit;

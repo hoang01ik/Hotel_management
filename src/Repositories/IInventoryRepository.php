@@ -11,4 +11,5 @@ interface IInventoryRepository
     public function create(Inventory $item): int;
     public function update(Inventory $item): void;
     public function delete(int $id): void;
+    public function getLowStockItems(int $threshold): array;
 }

@@ -1,0 +1,73 @@
+\chapter{XÂY DỰNG HỆ THỐNG}
+
+\section{Môi trường cài đặt và triển khai}
+\begin{itemize}
+\item \textbf{Hệ điều hành:} Windows 10/11 hoặc Linux (Ubuntu 20.04+).
+\item \textbf{Web Server:} Apache 2.4 với module \texttt{mod\_rewrite} được kích hoạt.
+\item \textbf{Ngôn ngữ:} PHP 8.2.
+\item \textbf{Cơ sở dữ liệu:} MySQL 8.0.
+\item \textbf{Công cụ phát triển:} VS Code, XAMPP/Laragon.
+\end{itemize}
+
+\section{Thực thi các thành phần cốt lõi}
+\subsection{Kết nối cơ sở dữ liệu (Database.php)}
+Lớp \texttt{Database} sử dụng Singleton Pattern để đảm bảo chỉ có một kết nối PDO duy nhất được tạo ra trong suốt vòng đời của một yêu cầu, giúp tiết kiệm tài nguyên hệ thống.
+
+\subsection{Tầng Controller cơ sở (Controller.php)}
+Cung cấp phương thức \texttt{render()} để trích xuất dữ liệu và nhúng vào các view template, đồng thời xử lý việc bọc (wrapping) nội dung vào layout chung.
+
+\section{Hiện thực hóa các chức năng chính}
+\subsection{Chức năng Sơ đồ phòng}
+Sử dụng logic truy vấn để lấy danh sách tất cả các phòng và phân loại theo trạng thái (Available, Occupied, Cleaning). Giao diện hiển thị dưới dạng các thẻ (cards) màu sắc để nhận diện nhanh.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.8\textwidth]{figures/room_map.png}
+\caption{Giao diện Sơ đồ phòng LuxHome}
+\label{fig:room_map}
+\end{figure}
+
+\subsection{Chức năng Quản lý đặt phòng (Booking)}
+Đây là luồng xử lý quan trọng nhất. Hệ thống tự động kiểm tra tính hợp lệ của ngày nhận/trả phòng và cập nhật trạng thái phòng ngay khi Check-in thành công.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.8\textwidth]{figures/booking_form.png}
+\caption{Giao diện lập phiếu Check-in}
+\label{fig:booking_form}
+\end{figure}
+
+\subsection{Hệ thống Báo cáo và Dashboard}
+Admin có thể xem các chỉ số KPI quan trọng như tỷ lệ lấp đầy phòng, doanh thu trong ngày và các khoản chi phí phát sinh.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.8\textwidth]{figures/dashboard.png}
+\caption{Giao diện Dashboard phân tích dữ liệu}
+\label{fig:dashboard}
+\end{figure}
+
+\section{Đánh giá kết quả đạt được}
+\subsection{Kết quả về mặt kỹ thuật}
+\begin{itemize}
+\item Mã nguồn sạch, tuân thủ tiêu chuẩn PSR.
+\item Hệ thống chạy mượt mà, không gặp lỗi rò rỉ bộ nhớ.
+\item Các lỗi SQL được xử lý triệt để qua tầng Repository.
+\end{itemize}
+
+\subsection{Kết quả về mặt thẩm mỹ và trải nghiệm}
+\begin{itemize}
+\item Giao diện đồng nhất, chuyên nghiệp.
+\item Các thao tác của nhân viên được tối ưu hóa (giảm số lần click chuột).
+\end{itemize}
+
+\section{Hướng dẫn cài đặt và sử dụng}
+\begin{enumerate}
+\item Clone mã nguồn từ repository.
+\item Tạo cơ sở dữ liệu \texttt{hotel\_management} và thực thi tệp \texttt{database\_setup.sql}.
+\item Cấu hình thông tin kết nối trong \texttt{src/Core/Database.php}.
+\item Truy cập thông qua địa chỉ \texttt{localhost} hoặc cấu hình Virtual Host.
+\item Tài khoản mặc định: \texttt{admin} / \texttt{admin123}.
+\end{enumerate}
+
+\newpage

@@ -28,13 +28,20 @@ class BookingController extends Controller
 
     public function index(): void
     {
-        $bookings = $this->bookingRepo->getAll();
+        $roomId = isset($_GET['room_id']) ? (int)$_GET['room_id'] : null;
+        $status = $_GET['status'] ?? null;
+        
+        $bookings = $this->bookingRepo->getAll($roomId, null, $status);
+        $rooms = $this->roomRepo->getAll();
 
         $data = [
             'title' => 'Quản lý đặt phòng - LuxHome',
             'activePage' => 'bookings',
             'pageHeader' => 'Danh sách lưu trú',
-            'bookings' => $bookings
+            'bookings' => $bookings,
+            'rooms' => $rooms,
+            'selectedRoomId' => $roomId,
+            'selectedStatus' => $status
         ];
 
         $this->render('bookings.index', $data);
@@ -43,10 +50,14 @@ class BookingController extends Controller
     public function create(): void
     {
         $roomId = (int)($_GET['room_id'] ?? 0);
+        $date = $_GET['date'] ?? date('Y-m-d');
+        
         $room = $this->roomRepo->getById($roomId);
         
         if (!$room) {
-            header('Location: index.php?controller=room&error=room_not_found');
+            // If room is not specified, we can either redirect to room list 
+            // but keep the date in session or redirect with the date as query param
+            header('Location: index.php?controller=room&date=' . urlencode($date));
             exit;
         }
 
@@ -57,7 +68,8 @@ class BookingController extends Controller
             'activePage' => 'bookings',
             'pageHeader' => 'Lập phiếu Check-in',
             'room' => $room,
-            'guests' => $guests
+            'guests' => $guests,
+            'preselectedDate' => $date
         ];
 
         $this->render('bookings.create', $data);
@@ -120,6 +132,9 @@ class BookingController extends Controller
         $booking = new Booking(0, $guestId, $roomId, $checkIn, $checkOut, $totalPrice, 'CheckedIn');
         $bookingId = $this->bookingRepo->create($booking);
 
+        // Update room status to Occupied
+        $this->roomRepo->updateStatus($roomId, 'Occupied');
+
         // Daily Projected Revenue (Accrual)
         for ($i = 0; $i < $days; $i++) {
             $accrualDate = date('Y-m-d', strtotime($checkIn . " + $i days"));
@@ -174,7 +189,7 @@ class BookingController extends Controller
             // Early checkout logic: Refund 40% of remaining days
             $remainingDays = $plannedDays - $actualDays;
             if ($remainingDays > 0) {
-                $refundAmount = ($remainingDays * dailyPrice) * 0.40;
+                $refundAmount = ($remainingDays * $dailyPrice) * 0.40;
                 $newTotalPrice = $booking->total_price - $refundAmount;
 
                 // Adjust future revenue records to 60% (since we keep 60% and refund 40%)
@@ -204,10 +219,10 @@ class BookingController extends Controller
 
         // Update Booking Status and Final Price
         $this->bookingRepo->updateStatus($id, 'CheckedOut');
+        $this->bookingRepo->updatePrice($id, $newTotalPrice);
         
-        // Finalize the record - if you have an updatePrice method in repo, call it
-        // For now we just use the status update. 
-        // Note: You may want to add an update() method to BookingRepository to save $newTotalPrice
+        // IMPORTANT: Reset room status to Vacant
+        $this->roomRepo->updateStatus($booking->room_id, 'Vacant');
         
         header('Location: index.php?controller=booking');
         exit;

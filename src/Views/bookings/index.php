@@ -1,12 +1,36 @@
-<div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2.5rem; gap: 2rem; flex-wrap: wrap;">
     <div>
         <h1 style="font-size: 1.75rem; font-weight: 700; color: var(--slate-900); letter-spacing: -0.03em;">Lịch sử đặt phòng</h1>
-        <p style="color: var(--slate-500); font-size: 0.875rem; margin-top: 0.25rem;">Quản lý hồ sơ đặt phòng, tình trạng nhận/trả phòng và doanh thu.</p>
+        <p style="color: var(--slate-500); font-size: 0.875rem; margin-top: 0.25rem;">Theo dõi hồ sơ lưu trú, thanh toán và lịch sử thuê phòng.</p>
     </div>
-    <a href="/index.php?controller=booking&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: var(--radius-sm);">
-        <i class="fas fa-plus" style="font-size: 0.75rem;"></i> 
-        <span>Tạo đặt phòng mới</span>
-    </a>
+    
+    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+        <form action="index.php" method="GET" style="display: flex; gap: 0.75rem; align-items: center; background: #fff; padding: 0.5rem; border-radius: 12px; border: var(--border-main); box-shadow: var(--shadow-sm);">
+            <input type="hidden" name="controller" value="booking">
+            <input type="hidden" name="action" value="index">
+            
+            <select name="room_id" onchange="this.form.submit()" style="border: none; background: transparent; font-size: 0.8125rem; font-weight: 600; color: var(--slate-700); padding: 0.25rem 0.5rem; outline: none; cursor: pointer;">
+                <option value="">Tất cả phòng</option>
+                <?php foreach ($rooms as $r): ?>
+                <option value="<?= $r->id ?>" <?= ($selectedRoomId == $r->id) ? 'selected' : '' ?>>Phòng <?= $r->name ?></option>
+                <?php endforeach; ?>
+            </select>
+            
+            <div style="width: 1px; height: 1.5rem; background: var(--slate-100);"></div>
+            
+            <select name="status" onchange="this.form.submit()" style="border: none; background: transparent; font-size: 0.8125rem; font-weight: 600; color: var(--slate-700); padding: 0.25rem 0.5rem; outline: none; cursor: pointer;">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Confirmed" <?= ($selectedStatus == 'Confirmed') ? 'selected' : '' ?>>Đã xác nhận</option>
+                <option value="CheckedIn" <?= ($selectedStatus == 'CheckedIn') ? 'selected' : '' ?>>Đang ở</option>
+                <option value="CheckedOut" <?= ($selectedStatus == 'CheckedOut') ? 'selected' : '' ?>>Đã trả phòng</option>
+            </select>
+        </form>
+
+        <a href="index.php?controller=booking&action=create" class="btn-premium" style="padding: 0.75rem 1.5rem; border-radius: 10px;">
+            <i class="fas fa-plus" style="font-size: 0.75rem;"></i> 
+            <span>Đặt phòng mới</span>
+        </a>
+    </div>
 </div>
 
 <div class="card">
@@ -76,7 +100,7 @@
                     <td style="text-align: right; padding-right: 2rem;">
                          <div style="display: flex; gap: 1rem; justify-content: flex-end; align-items: center;">
                             <?php if ($booking->status == 'CheckedIn'): ?>
-                            <a href="/index.php?controller=booking&action=checkout&id=<?= $booking->id ?>" style="color: #ef4444; text-decoration: none; font-size: 0.8125rem; font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 8px; background: #fef2f2; border: 1px solid #fee2e2;">Trả phòng</a>
+                            <a href="index.php?controller=booking&action=checkout&id=<?= $booking->id ?>" style="color: #ef4444; text-decoration: none; font-size: 0.8125rem; font-weight: 700; padding: 0.4rem 0.8rem; border-radius: 8px; background: #fef2f2; border: 1px solid #fee2e2;">Trả phòng</a>
                             <?php endif; ?>
                             <button class="btn-secondary" style="width: 32px; height: 32px; border-radius: 8px; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--slate-400);">
                                 <i class="fas fa-print" style="font-size: 0.875rem;"></i>
